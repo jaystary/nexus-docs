@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 956" width="1200" height="956" role="img" aria-labelledby="fig12-title fig12-desc">
+  <title id="fig12-title">Figure 12: Multi-Repo PIN Promotion, RiskClass 3 Gate, Argo CD Sync, and Verification Pipeline</title>
+  <desc id="fig12-desc">End-to-end delivery and verification pipeline showing nexus_v2 and nexus-workspaces feeding three SHA-256 PIN.json contracts into nexus_iac pin and age guards alongside independent nexus-enterprise and nexus-normen PRs, across four offline build-server CI verification levels with zero AWS credentials, through an owner-approval credential boundary into VPC CodeBuild ECR mirroring (make spiegel), the Forgejo RiskClass 3 two-approval cryptographic Gate, Argo CD v3.6.1 digest sync, and Level 5 live AWS eu-central-1 probes run on commit 471c766.</desc>
+
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <style>
+    text {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    }
+    .diagram-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .diagram-subtitle { font-size: 12px; font-weight: 400; fill: #475569; }
+    .zone-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px; }
+    .box-title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .box-title-red { font-size: 13px; font-weight: 700; fill: #991b1b; }
+    .box-tag { font-size: 11.5px; font-weight: 600; }
+    .box-body { font-size: 11.5px; font-weight: 400; fill: #334155; }
+    .pill-text { font-size: 11.5px; font-weight: 600; fill: #334155; }
+    .wall-title { font-size: 13px; font-weight: 700; fill: #b91c1c; letter-spacing: 0.3px; }
+    .wall-body { font-size: 11.5px; font-weight: 500; fill: #7f1d1d; }
+    .legend-text { font-size: 11.5px; font-weight: 500; fill: #334155; }
+  </style>
+
+  <!-- Explicit light publication canvas & subtle border -->
+  <rect x="0" y="0" width="100%" height="100%" fill="#ffffff" rx="10"/>
+  <rect x="1" y="1" width="1198" height="954" fill="none" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+
+  <!-- Header -->
+  <text x="600" y="34" text-anchor="middle" class="diagram-title">Figure 12: Multi-Repo PIN Promotion, RiskClass 3 Gate, Argo CD Sync, and Verification Pipeline</text>
+  <text x="600" y="54" text-anchor="middle" class="diagram-subtitle">Two-repo PIN.json contracts &amp; sibling PRs → offline CI (Levels 1–4, 0 AWS creds) → RiskClass 3 Gate &amp; Argo CD → Level 5 probe (471c766)</text>
+  <line x1="24" y1="66" x2="1176" y2="66" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 1: MULTI-REPO PIN.json PROMOTION & SUPPLY-CHAIN GUARDS          -->
+  <!-- ===================================================================== -->
+
+  <rect x="24" y="76" width="1152" height="196" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="42" y="96" class="zone-label" fill="#1d4ed8">STAGE 1 · TWO-REPO PIN.json CONTRACTS, SIBLING PRs &amp; SUPPLY-CHAIN GUARDS (OFFLINE GIT — ZERO FLOATING TAGS)</text>
+
+  <!-- Node 1A-PIN: Two PIN-Contract Upstream Repos -->
+  <g id="node-1a-pin">
+    <rect x="42" y="106" width="300" height="82" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="192" y="127" text-anchor="middle" class="box-title">PIN-Contract Repos (2)</text>
+    <line x1="58" y1="136" x2="326" y2="136" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="192" y="156" text-anchor="middle" class="box-body">nexus_v2@4b87c62 · workspaces@891ff69</text>
+    <text x="192" y="176" text-anchor="middle" class="box-body">Double-build OCI &amp; SHA-256 contracts</text>
+  </g>
+
+  <!-- Node 1A-SIB: Sibling Repos (No PIN.json into nexus_iac) -->
+  <g id="node-1a-sib">
+    <rect x="42" y="198" width="300" height="62" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="192" y="218" text-anchor="middle" class="box-title">Sibling Repos (No PIN.json)</text>
+    <line x1="58" y1="226" x2="326" y2="226" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="192" y="247" text-anchor="middle" class="box-body">enterprise@4cfae07 · normen@baea7a6</text>
+  </g>
+
+  <!-- Arrow 1A-pin -> 1B -->
+  <line x1="342" y1="147" x2="446" y2="147" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="348" y="119" width="96" height="22" rx="11" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="396" y="134" text-anchor="middle" class="pill-text">SHA-256 PRs</text>
+
+  <!-- Node 1B: Three PIN.json Contracts -->
+  <g id="node-1b">
+    <rect x="450" y="106" width="300" height="122" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="600" y="128" text-anchor="middle" class="box-title">Three PIN.json Contracts</text>
+    <line x1="466" y1="139" x2="734" y2="139" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="600" y="161" text-anchor="middle" class="box-body">schema/PIN.json (installation.schema)</text>
+    <text x="600" y="185" text-anchor="middle" class="box-body">layer-contract/PIN.json (boundary)</text>
+    <text x="600" y="209" text-anchor="middle" class="box-body">kernel-contract/PIN.json (0.2.14)</text>
+  </g>
+
+  <!-- Arrow 1B -> 1C -->
+  <line x1="750" y1="167" x2="854" y2="167" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="756" y="139" width="96" height="22" rx="11" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="804" y="154" text-anchor="middle" class="pill-text">verify pins</text>
+
+  <!-- Node 1C: nexus_iac Pin & Age Guards -->
+  <g id="node-1c">
+    <rect x="858" y="106" width="300" height="122" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="1008" y="128" text-anchor="middle" class="box-title">nexus_iac@45a2c4f Guards</text>
+    <line x1="874" y1="139" x2="1142" y2="139" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="1008" y="161" text-anchor="middle" class="box-body">check.py hashes pins before plan</text>
+    <text x="1008" y="185" text-anchor="middle" class="box-body">age.py (14d/7d) · consumers · drift</text>
+    <text x="1008" y="209" text-anchor="middle" class="box-body">Mismatch aborts plan &amp; blocks PR</text>
+  </g>
+
+  <!-- Note below 1B/1C clarifying sibling repo path -->
+  <text x="804" y="254" text-anchor="middle" class="box-body" fill="#64748b">Only nexus_v2 &amp; nexus-workspaces feed PIN.json; enterprise &amp; normen run independent Git PRs</text>
+
+  <!-- ===================================================================== -->
+  <!-- CHANNEL 1: STAGE 1 -> STAGE 2                                         -->
+  <!-- ===================================================================== -->
+
+  <!-- Sibling repos direct arrow to Stage 2 -->
+  <line x1="192" y1="260" x2="192" y2="310" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-purple)"/>
+  <rect x="204" y="280" width="128" height="22" rx="11" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="268" y="295" text-anchor="middle" class="pill-text">Sibling Git PRs</text>
+
+  <!-- Main PIN chain arrow to Stage 2 -->
+  <line x1="600" y1="272" x2="600" y2="310" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="616" y="280" width="290" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="761" y="295" text-anchor="middle" class="pill-text">Every repo PR runs offline CI (Levels 1–4)</text>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 2: BUILD-SERVER CI — VERIFICATION LEVELS 1-4 (ZERO AWS CREDS)   -->
+  <!-- ===================================================================== -->
+
+  <rect x="24" y="314" width="1152" height="202" rx="8" fill="#f8fafc" stroke="#c4b5fd" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="42" y="334" class="zone-label" fill="#6d28d9">STAGE 2 · BUILD-SERVER CI RUNNERS — VERIFICATION LEVELS 1–4 (ZERO AWS CREDENTIALS · AUTHORITATIVE CI)</text>
+
+  <!-- Level 1: Static Guards -->
+  <g id="node-t1">
+    <rect x="42" y="346" width="252" height="156" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="168" y="371" text-anchor="middle" class="box-title">Level 1 · Static Guards</text>
+    <text x="168" y="391" text-anchor="middle" class="box-tag" fill="#1d4ed8">make pre-ci · Zero AWS Mocks</text>
+    <line x1="58" y1="403" x2="278" y2="403" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="168" y="426" text-anchor="middle" class="box-body">guard.py · 16 roots · 41 runs</text>
+    <text x="168" y="450" text-anchor="middle" class="box-body">403 IaC · 238 ws · 666 ent</text>
+    <text x="168" y="474" text-anchor="middle" class="box-body">build-rules · SHACL · decl</text>
+  </g>
+
+  <!-- Arrow L1 -> L2 -->
+  <line x1="294" y1="424" x2="326" y2="424" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+
+  <!-- Level 2: Formal Proofs & SMT -->
+  <g id="node-t2">
+    <rect x="330" y="346" width="252" height="156" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="456" y="371" text-anchor="middle" class="box-title">Level 2 · Formal &amp; SMT</text>
+    <text x="456" y="391" text-anchor="middle" class="box-tag" fill="#6d28d9">Machine-Checked &amp; Dual Solver</text>
+    <line x1="346" y1="403" x2="566" y2="403" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="456" y="426" text-anchor="middle" class="box-body">Lean 4: 812+64 thms (0 sorry)</text>
+    <text x="456" y="450" text-anchor="middle" class="box-body">Kani: 44+12 proofs · Quint/TLC</text>
+    <text x="456" y="474" text-anchor="middle" class="box-body">Z3+cvc5 Pflichten · 50k DRT</text>
+  </g>
+
+  <!-- Arrow L2 -> L3 -->
+  <line x1="582" y1="424" x2="614" y2="424" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+
+  <!-- Level 3: Live Local Containers -->
+  <g id="node-t3">
+    <rect x="618" y="346" width="252" height="156" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="744" y="371" text-anchor="middle" class="box-title">Level 3 · Local Containers</text>
+    <text x="744" y="391" text-anchor="middle" class="box-tag" fill="#6d28d9">Real Binaries · --network=none</text>
+    <line x1="634" y1="403" x2="854" y2="403" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="744" y="426" text-anchor="middle" class="box-body">PG18 FORCE RLS + BINDING_V2</text>
+    <text x="744" y="450" text-anchor="middle" class="box-body">agentgateway v1.7.0 PreRouting</text>
+    <text x="744" y="474" text-anchor="middle" class="box-body">intake-broker mTLS · SPIFFE</text>
+  </g>
+
+  <!-- Arrow L3 -> L4 -->
+  <line x1="870" y1="424" x2="902" y2="424" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+
+  <!-- Level 4: Playwright Visual & A11y -->
+  <g id="node-t4">
+    <rect x="906" y="346" width="252" height="156" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="1032" y="371" text-anchor="middle" class="box-title">Level 4 · Playwright E2E</text>
+    <text x="1032" y="391" text-anchor="middle" class="box-tag" fill="#b45309">Werkbank + BFF · Chromium</text>
+    <line x1="922" y1="403" x2="1142" y2="403" stroke="#fde68a" stroke-width="1"/>
+    <text x="1032" y="426" text-anchor="middle" class="box-body">4 E2E suites · 320/1440px</text>
+    <text x="1032" y="450" text-anchor="middle" class="box-body">axe-core WCAG AA (3 themes)</text>
+    <text x="1032" y="474" text-anchor="middle" class="box-body">5 personas · Vier-Augen 403</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CHANNEL 2: STAGE 2 -> CREDENTIAL & GOVERNANCE BOUNDARY WALL           -->
+  <!-- ===================================================================== -->
+
+  <line x1="600" y1="516" x2="600" y2="552" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <rect x="616" y="525" width="250" height="22" rx="11" fill="#ffffff" stroke="#fca5a5" stroke-width="1"/>
+  <text x="741" y="540" text-anchor="middle" class="pill-text">All 4 offline CI levels green (0 drift)</text>
+
+  <!-- ===================================================================== -->
+  <!-- HARD CREDENTIAL & OWNER-APPROVAL BOUNDARY WALL (RED)                  -->
+  <!-- ===================================================================== -->
+
+  <g id="node-wall">
+    <rect x="24" y="556" width="1152" height="72" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="600" y="581" text-anchor="middle" class="wall-title">CREDENTIAL &amp; GOVERNANCE BOUNDARY — ZERO AWS CREDS ON CI RUNNERS · OWNER APPROVAL REQUIRED</text>
+    <line x1="44" y1="592" x2="1156" y2="592" stroke="#fecaca" stroke-width="1"/>
+    <text x="216" y="614" text-anchor="middle" class="wall-body">Levels 1–4 Green · 0 Waivers · 0 Drift</text>
+    <line x1="408" y1="600" x2="408" y2="620" stroke="#fca5a5" stroke-width="1"/>
+    <text x="600" y="614" text-anchor="middle" class="wall-body">Coordinator Runs AWS Only After Owner Approval</text>
+    <line x1="792" y1="600" x2="792" y2="620" stroke="#fca5a5" stroke-width="1"/>
+    <text x="984" y="614" text-anchor="middle" class="wall-body">Zero Direct main Pushes · GitOps PRs Only</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CHANNEL 3: BOUNDARY WALL -> STAGE 3                                   -->
+  <!-- ===================================================================== -->
+
+  <line x1="600" y1="628" x2="600" y2="664" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="616" y="637" width="260" height="22" rx="11" fill="#ffffff" stroke="#86efac" stroke-width="1"/>
+  <text x="746" y="652" text-anchor="middle" class="pill-text">Owner approves AWS delivery &amp; probe</text>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 3: LIVE AWS DELIVERY, RISKCLASS 3 GATE, ARGO CD SYNC & LEVEL 5  -->
+  <!-- ===================================================================== -->
+
+  <rect x="24" y="668" width="1152" height="224" rx="8" fill="#f8fafc" stroke="#86efac" stroke-width="1.3"/>
+  <text x="42" y="688" class="zone-label" fill="#15803d">STAGE 3 · LIVE AWS eu-central-1 DELIVERY, RISKCLASS 3 TWO-APPROVAL GATE &amp; LEVEL-5 PROBE (PRIVATE VPC · ECR DIGESTS)</text>
+
+  <!-- Node 3A: make spiegel ECR Mirror -->
+  <g id="node-3a">
+    <rect x="42" y="700" width="236" height="178" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="160" y="725" text-anchor="middle" class="box-title">make spiegel ECR Mirror</text>
+    <text x="160" y="745" text-anchor="middle" class="box-tag" fill="#b45309">VPC CodeBuild · crane ×4</text>
+    <line x1="58" y1="757" x2="262" y2="757" stroke="#fde68a" stroke-width="1"/>
+    <text x="160" y="779" text-anchor="middle" class="box-body">Checks ERWARTET SHA-256</text>
+    <text x="160" y="803" text-anchor="middle" class="box-body">40 catalog (39 in 164 s probe)</text>
+    <text x="160" y="827" text-anchor="middle" class="box-body">images-aus-ecr digest policy</text>
+    <text x="160" y="851" text-anchor="middle" class="box-body">No ECR pull-through cache</text>
+  </g>
+
+  <!-- Arrow 3A -> 3B -->
+  <line x1="278" y1="789" x2="308" y2="789" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+
+  <!-- Node 3B: Forgejo RiskClass 3 Gate (HARD GATE) -->
+  <g id="node-3b">
+    <rect x="312" y="700" width="286" height="178" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="455" y="725" text-anchor="middle" class="box-title-red">Forgejo RiskClass 3 Gate</text>
+    <text x="455" y="745" text-anchor="middle" class="box-tag" fill="#dc2626">evidenz.code.approved &gt;= 2 (SoD)</text>
+    <line x1="328" y1="757" x2="582" y2="757" stroke="#fecaca" stroke-width="1"/>
+    <text x="455" y="779" text-anchor="middle" class="box-body">Forgejo 15.0.11 HMAC webhook</text>
+    <text x="455" y="803" text-anchor="middle" class="box-body">controller pre-checks (W43–48)</text>
+    <text x="455" y="827" text-anchor="middle" class="box-body">POST /v1/gate (SPIFFE mTLS)</text>
+    <text x="455" y="851" text-anchor="middle" class="box-body">authority-no-grant · KMS sign</text>
+  </g>
+
+  <!-- Arrow 3B -> 3C -->
+  <line x1="598" y1="789" x2="628" y2="789" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <!-- Node 3C: Argo CD v3.6.1 Digest Sync -->
+  <g id="node-3c">
+    <rect x="632" y="700" width="238" height="178" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="751" y="725" text-anchor="middle" class="box-title">Argo CD v3.6.1 Sync</text>
+    <text x="751" y="745" text-anchor="middle" class="box-tag" fill="#15803d">7 Apps · Digest GitOps</text>
+    <line x1="648" y1="757" x2="854" y2="757" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="751" y="779" text-anchor="middle" class="box-body">Application/host (wave -2 KRL)</text>
+    <text x="751" y="803" text-anchor="middle" class="box-body">kernel + installation apps</text>
+    <text x="751" y="827" text-anchor="middle" class="box-body">8/8 core-* live (32 spec)</text>
+    <text x="751" y="851" text-anchor="middle" class="box-body">11/12 Terragrunt: 0 diff</text>
+  </g>
+
+  <!-- Arrow 3C -> 3D -->
+  <line x1="870" y1="789" x2="900" y2="789" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <!-- Node 3D: Level 5 Live AWS Probe -->
+  <g id="node-3d">
+    <rect x="904" y="700" width="254" height="178" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="1031" y="725" text-anchor="middle" class="box-title">Level 5 · Live AWS Probe</text>
+    <text x="1031" y="745" text-anchor="middle" class="box-tag" fill="#15803d">Probed 471c766 · eu-central-1</text>
+    <line x1="920" y1="757" x2="1142" y2="757" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="1031" y="779" text-anchor="middle" class="box-body">v2@125cc96f · ws@93587201</text>
+    <text x="1031" y="803" text-anchor="middle" class="box-body">59m 0-drift · KMS 4c · C2SP</text>
+    <text x="1031" y="827" text-anchor="middle" class="box-body">S3 412 WORM · 10/10 Mimir</text>
+    <text x="1031" y="851" text-anchor="middle" class="box-body">No PgBouncer/rule_store/D17</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- LEGEND STRIP                                                          -->
+  <!-- ===================================================================== -->
+
+  <g id="legend">
+    <rect x="24" y="906" width="1152" height="34" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+    <rect x="44" y="916" width="14" height="14" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="66" y="927" class="legend-text">PIN Contracts &amp; Static Guards</text>
+
+    <rect x="268" y="916" width="14" height="14" rx="3" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="290" y="927" class="legend-text">Sibling PRs, Proofs &amp; Containers</text>
+
+    <rect x="524" y="916" width="14" height="14" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+    <text x="546" y="927" class="legend-text">Playwright UI &amp; ECR Mirroring</text>
+
+    <rect x="752" y="916" width="14" height="14" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+    <text x="774" y="927" class="legend-text">Trust &amp; RiskClass 3 Gates</text>
+
+    <rect x="954" y="916" width="14" height="14" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="976" y="927" class="legend-text">Argo CD &amp; Live Probe (471c766)</text>
+  </g>
+</svg>

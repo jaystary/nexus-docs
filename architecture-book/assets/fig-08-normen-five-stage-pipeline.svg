@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 912" width="1260" height="912" role="img" aria-labelledby="fig08-title fig08-desc">
+  <title id="fig08-title">Figure 08: Five-Stage nexus-normen Pipeline, Zero-Egress Boundary, and Fleet Impact</title>
+  <desc id="fig08-desc">Five-stage nexus-normen pipeline isolating Stages 1 through 3 inside a zero-egress confinement perimeter (seccomp-bpf normativ-leser with HIGH-16 to HIGH-19 guards, OSCAL 1.2.3 deduplication, and Z3+cvc5 solver decisions compiling 4-branch SQL), while Stage 4 opens one controlled TLS 1.3 link to PG18 rule_store and declared Stage 5 (Regelwerk-Pflege, unbound worker crate) defines four-Hold governance into isolated Store 3, Store 1, and Store 2 outputs.</desc>
+
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <style>
+    text {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    }
+    .diagram-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .diagram-subtitle { font-size: 12px; font-weight: 400; fill: #475569; }
+    .zone-label { font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
+    .stage-badge { font-size: 11px; font-weight: 700; letter-spacing: 0.35px; }
+    .box-title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .box-tag { font-size: 11.5px; font-weight: 600; }
+    .box-body { font-size: 11.5px; font-weight: 400; fill: #334155; }
+    .artifact-text { font-size: 11px; font-weight: 600; fill: #334155; }
+    .pill-text { font-size: 11px; font-weight: 600; fill: #334155; }
+    .wall-title { font-size: 13px; font-weight: 700; fill: #b91c1c; letter-spacing: 0.3px; }
+    .wall-body { font-size: 11.5px; font-weight: 500; fill: #7f1d1d; }
+    .cut-badge { font-size: 11px; font-weight: 700; fill: #b91c1c; }
+    .legend-text { font-size: 11.5px; font-weight: 500; fill: #334155; }
+  </style>
+
+  <!-- Canvas Background & Subtle Publication Border -->
+  <rect x="0" y="0" width="100%" height="100%" fill="#ffffff" rx="10"/>
+  <rect x="1" y="1" width="1258" height="910" fill="none" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+
+  <!-- Header -->
+  <text x="630" y="36" text-anchor="middle" class="diagram-title">Figure 08: Five-Stage nexus-normen Pipeline, Zero-Egress Boundary, and Fleet Impact</text>
+  <text x="630" y="56" text-anchor="middle" class="diagram-subtitle">Stages 1–3 offline zero-egress (normativ-leser → OSCAL 1.2.3 → Z3+cvc5) → Stage 4 TLS 1.3 PG18 → Stage 5 4-Hold governance</text>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 1: UNTRUSTED INPUTS & OFFLINE EXECUTION CONTRACT                 -->
+  <!-- ===================================================================== -->
+
+  <!-- Untrusted Intake Container -->
+  <rect x="20" y="72" width="748" height="142" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="36" y="91" class="zone-label" fill="#1d4ed8">UNTRUSTED NORMATIVE INPUTS (PRE-CONFINEMENT)</text>
+
+  <!-- Node I1: Stacked Legal & Policy Corpus -->
+  <g id="node-legal-corpus">
+    <rect x="36" y="100" width="344" height="102" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="208" y="125" text-anchor="middle" class="box-title">Stacked Legal &amp; Policy Corpus</text>
+    <line x1="52" y1="137" x2="364" y2="137" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="208" y="160" text-anchor="middle" class="box-body">gesetz &gt; tarif &gt; betrieb &gt; vertrag</text>
+    <text x="208" y="184" text-anchor="middle" class="box-body">LegalDocML.de · PDF · OOXML · BSI OSCAL</text>
+  </g>
+
+  <!-- Node I2: Contract Fleets & Templates -->
+  <g id="node-fleet-templates">
+    <rect x="408" y="100" width="344" height="102" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="580" y="125" text-anchor="middle" class="box-title">Contract Fleets &amp; Templates</text>
+    <line x1="424" y1="137" x2="736" y2="137" stroke="#fde68a" stroke-width="1"/>
+    <text x="580" y="160" text-anchor="middle" class="box-body">Hardware-DSSE OSCAL 1.2.3 catalogs</text>
+    <text x="580" y="184" text-anchor="middle" class="box-body">Born-digital &amp; scanned contract PDFs</text>
+  </g>
+
+  <!-- Node P0: Offline Execution & Schema Contract -->
+  <g id="node-offline-contract">
+    <rect x="796" y="72" width="444" height="142" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="814" y="96" class="zone-label" fill="#b91c1c">OFFLINE &amp; SCHEMA CONTRACT</text>
+    <line x1="814" y1="108" x2="1222" y2="108" stroke="#fecaca" stroke-width="1"/>
+    <text x="814" y="133" class="wall-body">• Stages 1–3: 0 sockets · synth-vertraulich: 0 hosted AI</text>
+    <text x="814" y="161" class="wall-body">• 10 closed Draft 2020-12 JSON Schemas (RFC 8785)</text>
+    <text x="814" y="189" class="wall-body">• Exact ints ±2^53 (0 floats) · Deterministic replay</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 2: STAGES 1-3 ZERO-EGRESS + STAGE 4 TLS 1.3 + STAGE 5 GOVERNANCE -->
+  <!-- ===================================================================== -->
+
+  <!-- Zero-Egress Confinement Perimeter (STAGES 1-3 ONLY!) -->
+  <rect x="20" y="260" width="730" height="268" rx="8" fill="#f8fafc" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="7 4"/>
+  <text x="738" y="279" text-anchor="end" class="zone-label" fill="#b91c1c">ZERO-EGRESS PERIMETER — STAGES 1–3 ONLY (OFFLINE · ZERO SOCKETS)</text>
+
+  <!-- Controlled Network / Governance Perimeter (STAGES 4-5 OUTSIDE ZERO-SOCKETS) -->
+  <rect x="758" y="260" width="482" height="268" rx="8" fill="#f8fafc" stroke="#16a34a" stroke-width="1.4"/>
+  <text x="1226" y="279" text-anchor="end" class="zone-label" fill="#15803d">STAGE 4 (ONE PG18 TLS 1.3 LINK) &amp; STAGE 5 GOVERNANCE</text>
+
+  <!-- Routing Channel 1: Band 1 -> Stage 1 (drawn before stage boxes) -->
+  <path d="M 112 202 L 112 288" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="56" y="226" width="112" height="20" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="112" y="240" text-anchor="middle" class="pill-text">Raw documents</text>
+
+  <path d="M 454 202 L 454 236 L 210 236 L 210 288" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <rect x="252" y="226" width="160" height="20" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1"/>
+  <text x="332" y="240" text-anchor="middle" class="pill-text">Templates &amp; fleet PDFs</text>
+
+  <!-- Stage-to-Stage Horizontal Connectors -->
+  <line x1="252" y1="401" x2="275" y2="401" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+  <line x1="495" y1="401" x2="518" y2="401" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+  <line x1="738" y1="401" x2="761" y2="401" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+  <line x1="981" y1="401" x2="1004" y2="401" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+
+  <!-- Stage 1: normativ-leser (Blue) -->
+  <g id="stage-1">
+    <rect x="36" y="292" width="216" height="218" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="144" y="313" text-anchor="middle" class="stage-badge" fill="#1d4ed8">STAGE 1 · EXTRACTION</text>
+    <text x="144" y="335" text-anchor="middle" class="box-title">normativ-leser</text>
+    <line x1="50" y1="347" x2="238" y2="347" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="144" y="369" text-anchor="middle" class="box-body">seccomp-bpf + PEP 578</text>
+    <text x="144" y="393" text-anchor="middle" class="box-body">HIGH-16 / 17 / 18 / 19</text>
+    <text x="144" y="417" text-anchor="middle" class="box-body">template_matcher (Band A/B/C)</text>
+    <text x="144" y="441" text-anchor="middle" class="box-body">deviation_gate (no ä↔a)</text>
+    <rect x="48" y="462" width="192" height="30" rx="5" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="144" y="481" text-anchor="middle" class="artifact-text">normative-ast / delta v1</text>
+  </g>
+
+  <!-- Stage 2: OSCAL 1.2.3 Dedup (Amber) -->
+  <g id="stage-2">
+    <rect x="279" y="292" width="216" height="218" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+    <text x="387" y="313" text-anchor="middle" class="stage-badge" fill="#b45309">STAGE 2 · PROVENANCE</text>
+    <text x="387" y="335" text-anchor="middle" class="box-title">OSCAL 1.2.3 Dedup</text>
+    <line x1="293" y1="347" x2="481" y2="347" stroke="#fde68a" stroke-width="1"/>
+    <text x="387" y="369" text-anchor="middle" class="box-body">Vertical sparse (94–99%)</text>
+    <text x="387" y="393" text-anchor="middle" class="box-body">Horizontal leaf bundles</text>
+    <text x="387" y="417" text-anchor="middle" class="box-body">Ed25519 DSSE · KRL</text>
+    <text x="387" y="441" text-anchor="middle" class="box-body">RFC 9943 SCITT · Art. 17</text>
+    <rect x="291" y="462" width="192" height="30" rx="5" fill="#ffffff" stroke="#fde68a" stroke-width="1"/>
+    <text x="387" y="481" text-anchor="middle" class="artifact-text">oscal-leaf · lineage/v1</text>
+  </g>
+
+  <!-- Stage 3: Z3 + cvc5 Compiler (Purple) -->
+  <g id="stage-3">
+    <rect x="522" y="292" width="216" height="218" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="630" y="313" text-anchor="middle" class="stage-badge" fill="#6d28d9">STAGE 3 · SOLVER DECISION</text>
+    <text x="630" y="335" text-anchor="middle" class="box-title">Z3 + cvc5 Compiler</text>
+    <line x1="536" y1="347" x2="724" y2="347" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="630" y="369" text-anchor="middle" class="box-body">Tarjan SCC · T1–T4 sweep</text>
+    <text x="630" y="393" text-anchor="middle" class="box-body">Pflichten (offen == 0)</text>
+    <text x="630" y="417" text-anchor="middle" class="box-body">QF_LIA cohorts (12–200)</text>
+    <text x="630" y="441" text-anchor="middle" class="box-body">Compiles 4-branch SQL</text>
+    <rect x="534" y="462" width="192" height="30" rx="5" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="630" y="481" text-anchor="middle" class="artifact-text">proof-cache · 2-of-2 DSSE</text>
+  </g>
+
+  <!-- Stage 4: PG18 FORCE RLS (Green) -->
+  <g id="stage-4">
+    <rect x="765" y="292" width="216" height="218" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="873" y="313" text-anchor="middle" class="stage-badge" fill="#15803d">STAGE 4 · RULE STORE</text>
+    <text x="873" y="335" text-anchor="middle" class="box-title">PG18 FORCE RLS</text>
+    <line x1="779" y1="347" x2="967" y2="347" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="873" y="369" text-anchor="middle" class="box-body">Rust normen-ingest TLS 1.3</text>
+    <text x="873" y="393" text-anchor="middle" class="box-body">Runs 4-branch SQL · 33 roles</text>
+    <text x="873" y="417" text-anchor="middle" class="box-body">BINDING_V2 HMAC seal</text>
+    <text x="873" y="441" text-anchor="middle" class="box-body">28 tbl (8 eval_source=false)</text>
+    <rect x="777" y="462" width="192" height="30" rx="5" fill="#ffffff" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="873" y="481" text-anchor="middle" class="artifact-text">rule_store + vertrag.*</text>
+  </g>
+
+  <!-- Stage 5: 4-Hold Release (Purple · Declared / Unbound Worker) -->
+  <g id="stage-5">
+    <rect x="1008" y="292" width="216" height="218" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <text x="1116" y="313" text-anchor="middle" class="stage-badge" fill="#6d28d9">STAGE 5 · DECLARED (UNBOUND)</text>
+    <text x="1116" y="335" text-anchor="middle" class="box-title">4-Hold Release</text>
+    <line x1="1022" y1="347" x2="1210" y2="347" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="1116" y="369" text-anchor="middle" class="box-body">Regelwerk-Pflege H1–H4</text>
+    <text x="1116" y="393" text-anchor="middle" class="box-body">capability_pack · offline tests</text>
+    <text x="1116" y="417" text-anchor="middle" class="box-body">3-way SoD · Tarifvorrang</text>
+    <text x="1116" y="441" text-anchor="middle" class="box-body">Isolated origin · add-only</text>
+    <rect x="1020" y="462" width="192" height="30" rx="5" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="1116" y="481" text-anchor="middle" class="artifact-text">Store 2 closure + Store 1</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- ROUTING CHANNEL 2: PIPELINE -> FAIL-CLOSED WALL (ZERO CROSSINGS)      -->
+  <!-- ===================================================================== -->
+
+  <!-- Arrow A: Stage 3 -> Left (Tier 3 Fleet Impact) -->
+  <path d="M 572 510 L 572 554 L 204 554 L 204 578" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <rect x="298" y="544" width="180" height="20" rx="10" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/>
+  <text x="388" y="558" text-anchor="middle" class="pill-text">QF_LIA + 4-branch SQL</text>
+
+  <!-- Arrow B: Stage 4 -> Center (Tier 1 rule_store) -->
+  <path d="M 873 510 L 873 554 L 606 554 L 606 578" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="652" y="544" width="176" height="20" rx="10" fill="#ffffff" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="740" y="558" text-anchor="middle" class="pill-text">BINDING_V2 · FORCE RLS</text>
+
+  <!-- Arrow C: Stage 5 -> Right (Tier 2 Signed Closure) -->
+  <path d="M 1056 510 L 1056 578" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <rect x="964" y="544" width="184" height="20" rx="10" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/>
+  <text x="1056" y="558" text-anchor="middle" class="pill-text">Hold 4 · unfiltered DSSE</text>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 3: FAIL-CLOSED VERIFICATION & ISOLATION WALL (RED)               -->
+  <!-- ===================================================================== -->
+
+  <g id="node-fail-closed-wall">
+    <rect x="20" y="582" width="1220" height="76" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="630" y="607" text-anchor="middle" class="wall-title">FAIL-CLOSED VERIFICATION &amp; ISOLATION WALL — ZERO PARTIAL ARTIFACTS</text>
+    <line x1="36" y1="618" x2="1224" y2="618" stroke="#fecaca" stroke-width="1"/>
+    <text x="172" y="642" text-anchor="middle" class="wall-body">seccomp-bpf (33 syscalls) · Band-C Hold</text>
+    <line x1="325" y1="627" x2="325" y2="649" stroke="#fca5a5" stroke-width="1"/>
+    <text x="477" y="642" text-anchor="middle" class="wall-body">O9: offen == 0 · 2-of-2 CI DSSE · 0 FN</text>
+    <line x1="630" y1="627" x2="630" y2="649" stroke="#fca5a5" stroke-width="1"/>
+    <text x="782" y="642" text-anchor="middle" class="wall-body">8 tables eval_source=false · CRIT-07</text>
+    <line x1="935" y1="627" x2="935" y2="649" stroke="#fca5a5" stroke-width="1"/>
+    <text x="1087" y="642" text-anchor="middle" class="wall-body">3-way SoD · Isolated origin · add-only</text>
+  </g>
+
+  <!-- Routing Channel 3: Fail-Closed Wall -> Band 4 Three-Store Outputs -->
+  <line x1="204" y1="658" x2="204" y2="686" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="606" y1="658" x2="606" y2="686" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="1056" y1="658" x2="1056" y2="686" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 4: THREE-STORE VERIFIED OUTPUTS & STORE-1/STORE-2 ISOLATION CUT  -->
+  <!-- ===================================================================== -->
+
+  <!-- Output 1: Store 3 vertrag.* & Fleet Impact -->
+  <g id="output-tier-3">
+    <rect x="20" y="690" width="368" height="154" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="204" y="715" text-anchor="middle" class="box-title">Store 3: vertrag.* &amp; Fleet Impact</text>
+    <text x="204" y="735" text-anchor="middle" class="box-tag" fill="#15803d">10 vertrag tables · Bitemporal FORCE RLS</text>
+    <line x1="36" y1="747" x2="372" y2="747" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="204" y="770" text-anchor="middle" class="box-body">template_instances + entity_intensional_attrs</text>
+    <text x="204" y="796" text-anchor="middle" class="box-body">effective_cohort_map · zero contract churn</text>
+    <text x="204" y="822" text-anchor="middle" class="box-body">Art. 17 subject_key_vault · 0 FN fleet SQL</text>
+  </g>
+
+  <!-- Output 2: Store 1 PG18 rule_store & Normen-Linse -->
+  <g id="output-tier-1">
+    <rect x="416" y="690" width="380" height="154" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="606" y="715" text-anchor="middle" class="box-title">Store 1: PG18 rule_store &amp; Lens</text>
+    <text x="606" y="735" text-anchor="middle" class="box-tag" fill="#15803d">8 Normative Tables: evaluation_source = false</text>
+    <line x1="432" y1="747" x2="780" y2="747" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="606" y="770" text-anchor="middle" class="box-body">28 DB tables (Slice 1 + Track 6) · 38 partitions</text>
+    <text x="606" y="796" text-anchor="middle" class="box-body">Normen-Linse · CRIT-07 (overallCompliant = null)</text>
+    <text x="606" y="822" text-anchor="middle" class="box-body">horizon_scan (T-30/T-7/T-0) · 4 bits/day cap</text>
+  </g>
+
+  <!-- Hard Isolation Cut between Store 1 (rule_store) and Store 2 (kernel-node) -->
+  <g id="tier1-tier2-cut">
+    <line x1="834" y1="694" x2="834" y2="840" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="802" y="748" width="64" height="38" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+    <text x="834" y="764" text-anchor="middle" class="cut-badge">NO RLS</text>
+    <text x="834" y="779" text-anchor="middle" class="cut-badge">FEED</text>
+  </g>
+
+  <!-- Output 3: Store 2 Signed Regelwerk Bundle (kernel-node) -->
+  <g id="output-tier-2">
+    <rect x="872" y="690" width="368" height="154" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="1056" y="715" text-anchor="middle" class="box-title">Store 2: Signed Regelwerk Bundle</text>
+    <text x="1056" y="735" text-anchor="middle" class="box-tag" fill="#15803d">kernel-node · Unfiltered ArcSwap Closure</text>
+    <line x1="888" y1="747" x2="1224" y2="747" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="1056" y="770" text-anchor="middle" class="box-body">Full hardware-DSSE closure · 0 RLS views</text>
+    <text x="1056" y="796" text-anchor="middle" class="box-body">Mode C deterministic 16-byte DtNode</text>
+    <text x="1056" y="822" text-anchor="middle" class="box-body">RFC 9943 SCITT receipt · Three-line C2SP</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 5: LEGEND STRIP                                                  -->
+  <!-- ===================================================================== -->
+
+  <g id="legend">
+    <rect x="20" y="860" width="1220" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+
+    <rect x="74" y="871" width="14" height="14" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="96" y="882" class="legend-text">Intake &amp; Zero-Egress Extraction</text>
+
+    <rect x="322" y="871" width="14" height="14" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+    <text x="344" y="882" class="legend-text">Templates &amp; OSCAL / Crypto</text>
+
+    <rect x="546" y="871" width="14" height="14" rx="3" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="568" y="882" class="legend-text">SMT Decisions &amp; Declared 4-Hold</text>
+
+    <rect x="792" y="871" width="14" height="14" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="814" y="882" class="legend-text">PG18 RLS &amp; Store Outputs</text>
+
+    <rect x="1014" y="871" width="14" height="14" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
+    <text x="1036" y="882" class="legend-text">Zero-Egress (1–3) / Fail-Closed</text>
+  </g>
+</svg>

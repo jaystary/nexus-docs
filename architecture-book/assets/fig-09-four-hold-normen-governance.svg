@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 938" width="1200" height="938" role="img" aria-labelledby="fig09-title fig09-desc">
+  <title id="fig09-title">Figure 09: Four-Hold Three-Way Separation-of-Duties Workflow in Regelwerk-Pflege</title>
+  <desc id="fig09-desc">Four-Hold three-way separation-of-duties workflow in Regelwerk-Pflege from zero-egress intake and Slot A, B1, and B2 slotting through Hold 1 to Hold 4 sign-offs and add-only meta-governance to unfiltered Store-2 runtime closures separated by an evaluation_source = false hard wall from Store-1 PostgreSQL 18 rule_store and planned dynamic Sidebar discovery.</desc>
+
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      }
+      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12px; font-weight: 400; fill: #475569; }
+      .band-hdr { font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px; }
+      .band-meta { font-size: 11.5px; font-weight: 500; fill: #475569; }
+      .box-title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .tag-blue { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .tag-purple { font-size: 11.5px; font-weight: 600; fill: #6d28d9; }
+      .tag-amber { font-size: 11.5px; font-weight: 600; fill: #b45309; }
+      .tag-green { font-size: 11.5px; font-weight: 600; fill: #15803d; }
+      .body { font-size: 11.5px; font-weight: 400; fill: #334155; }
+      .sub { font-size: 11.5px; font-weight: 400; fill: #475569; }
+      .pill-blue { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .pill-purple { font-size: 11.5px; font-weight: 600; fill: #6d28d9; }
+      .pill-amber { font-size: 11.5px; font-weight: 600; fill: #b45309; }
+      .pill-green { font-size: 11.5px; font-weight: 600; fill: #15803d; }
+      .pill-red { font-size: 11.5px; font-weight: 700; fill: #b91c1c; }
+      .pill-white { font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+      .wall-title { font-size: 13px; font-weight: 700; fill: #991b1b; }
+      .wall-eq { font-size: 13px; font-weight: 700; fill: #dc2626; }
+      .wall-body { font-size: 11.5px; font-weight: 500; fill: #7f1d1d; }
+      .meta-bar-txt { font-size: 11.5px; font-weight: 600; fill: #991b1b; }
+      .legend-txt { font-size: 11.5px; font-weight: 500; fill: #334155; }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background & Subtle Outer Border -->
+  <rect width="100%" height="100%" fill="#ffffff" rx="10"/>
+  <rect x="1" y="1" width="1198" height="936" fill="none" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="4" height="40" rx="2" fill="#7c3aed"/>
+  <text x="38" y="36" class="title">Figure 09: Four-Hold Three-Way Separation-of-Duties Workflow in Regelwerk-Pflege</text>
+  <text x="38" y="56" class="subtitle">Zero-egress intake &amp; Slot A/B1/B2 slotting → Hold 1–4 (author != signer != approver) → evaluation_source = false wall &amp; planned Sidebar</text>
+  <line x1="24" y1="68" x2="1176" y2="68" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 1: ZERO-EGRESS INTAKE & SLOT A / B1 / B2 SLOTTING                -->
+  <!-- ===================================================================== -->
+  <rect x="24" y="78" width="1152" height="186" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="97" class="band-hdr" fill="#1e3a8a">1. ZERO-EGRESS INTAKE &amp; SLOT A / B1 / B2 SLOTTING</text>
+  <text x="1160" y="97" text-anchor="end" class="band-meta">betrieb/regelwerk-routing · template_matcher.py · wasm-core/1 (maxRiskClass: 2 · tokens: 0)</text>
+
+  <!-- Band 1 Internal Routing Trunk: Intake -> Slot A / B1 / B2 -->
+  <path d="M 171 146 L 171 122 L 1031 122" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="459" y1="122" x2="459" y2="143" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <line x1="745" y1="122" x2="745" y2="143" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <line x1="1031" y1="122" x2="1031" y2="143" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+
+  <!-- Pill on Trunk -->
+  <rect x="235" y="111" width="160" height="22" rx="11" fill="#ffffff" stroke="#2563eb" stroke-width="1.1"/>
+  <text x="315" y="126" text-anchor="middle" class="pill-blue">normative-ast/v1</text>
+
+  <!-- Node 1: Zero-Egress Intake -->
+  <g id="node-intake">
+    <rect x="40" y="146" width="262" height="104" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="171" y="170" text-anchor="middle" class="box-title">Zero-Egress Intake</text>
+    <line x1="56" y1="181" x2="286" y2="181" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="171" y="203" text-anchor="middle" class="tag-blue">normativ-leser · seccomp-bpf</text>
+    <text x="171" y="227" text-anchor="middle" class="sub">normen-intake (plan) · SIGSYS</text>
+  </g>
+
+  <!-- Node 2: Slot A (Existing Update) -->
+  <g id="node-mode-a">
+    <rect x="330" y="146" width="258" height="104" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="459" y="170" text-anchor="middle" class="box-title">Slot A: Rule Update</text>
+    <line x1="346" y1="181" x2="572" y2="181" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="459" y="203" text-anchor="middle" class="tag-purple">AST diff (HIGH-19) · Ob. 10</text>
+    <text x="459" y="227" text-anchor="middle" class="sub">SemVer bump (add) · 1 PR</text>
+  </g>
+
+  <!-- Node 3: Slot B1 (New Family) -->
+  <g id="node-mode-b1">
+    <rect x="616" y="146" width="258" height="104" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="745" y="170" text-anchor="middle" class="box-title">Slot B1: New Family</text>
+    <line x1="632" y1="181" x2="858" y2="181" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="745" y="203" text-anchor="middle" class="tag-purple">Existing schicht · DataClass</text>
+    <text x="745" y="227" text-anchor="middle" class="sub">Publishes 1.0.0 + herkunft</text>
+  </g>
+
+  <!-- Node 4: Slot B2 (New Category) -->
+  <g id="node-mode-b2">
+    <rect x="902" y="146" width="258" height="104" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="1031" y="170" text-anchor="middle" class="box-title">Slot B2: New Category</text>
+    <line x1="918" y1="181" x2="1144" y2="181" stroke="#fde68a" stroke-width="1"/>
+    <text x="1031" y="203" text-anchor="middle" class="tag-amber">Needs base-repo wiring</text>
+    <text x="1031" y="227" text-anchor="middle" class="sub">Catalog only · MED-10</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 2: FOUR-HOLD 3-WAY SoD PIPELINE (REGELWERK-PFLEGE)               -->
+  <!-- ===================================================================== -->
+  <rect x="24" y="310" width="1152" height="284" rx="8" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="6 3"/>
+  <text x="600" y="330" text-anchor="middle" class="band-hdr" fill="#5b21b6">2. FOUR-HOLD 3-WAY SoD PIPELINE (REGELWERK-PFLEGE · capability_pack / unbound worker)</text>
+
+  <!-- Channel 1 Arrows (Band 1 -> Band 2) drawn cleanly over container border -->
+  <!-- Slot A + Slot B1 merge -> Hold 1 -->
+  <path d="M 745 250 L 745 287 L 168 287 L 168 341" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <line x1="459" y1="250" x2="459" y2="287" stroke="#7c3aed" stroke-width="1.8"/>
+  <circle cx="459" cy="287" r="3" fill="#7c3aed"/>
+
+  <rect x="228" y="276" width="198" height="22" rx="11" fill="#ffffff" stroke="#7c3aed" stroke-width="1.1"/>
+  <text x="327" y="291" text-anchor="middle" class="pill-purple">Slot A / B1 → Hold 1</text>
+
+  <!-- Slot B2 early catalog-only exit -->
+  <line x1="1031" y1="250" x2="1031" y2="273" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-amber)"/>
+  <rect x="916" y="276" width="230" height="22" rx="11" fill="#fffbeb" stroke="#d97706" stroke-width="1.1"/>
+  <text x="1031" y="291" text-anchor="middle" class="pill-amber">Catalog-only exit (MED-10)</text>
+
+  <!-- Node 5: Hold 1 (Triage & Scope) -->
+  <g id="node-hold-1">
+    <rect x="40" y="344" width="256" height="190" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="168" y="368" text-anchor="middle" class="box-title">Hold 1: Triage &amp; Scope</text>
+    <text x="168" y="387" text-anchor="middle" class="tag-blue">triage-und-scope-hold</text>
+    <rect x="56" y="397" width="224" height="22" rx="11" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+    <text x="168" y="412" text-anchor="middle" class="pill-blue">AUTHOR: regelautor / tarif</text>
+    <line x1="56" y1="430" x2="280" y2="430" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="56" y="450" class="body">• A/B/C/D triage &amp; blast map</text>
+    <text x="56" y="472" class="body">• Ob. 10 unchanged freeze</text>
+    <text x="56" y="494" class="body">• Sticky flags block bypass</text>
+    <text x="56" y="516" class="tag-blue">Signs: scope-spec.dsse.json</text>
+  </g>
+
+  <!-- Arrow Hold 1 -> Hold 2 -->
+  <line x1="296" y1="439" x2="325" y2="439" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Node 6: Hold 2 (Draft & Vignettes) -->
+  <g id="node-hold-2">
+    <rect x="328" y="344" width="256" height="190" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="456" y="368" text-anchor="middle" class="box-title">Hold 2: Draft &amp; Vignettes</text>
+    <text x="456" y="387" text-anchor="middle" class="tag-amber" style="font-size:10.5px">menschlicher-entwurf / klaerungs-hold</text>
+    <rect x="344" y="397" width="224" height="22" rx="11" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+    <text x="456" y="412" text-anchor="middle" class="pill-amber">EXPERT: blind pre-diff seal</text>
+    <line x1="344" y1="430" x2="568" y2="430" stroke="#fde68a" stroke-width="1"/>
+    <text x="344" y="450" class="body">• Mode C CEL / Kata synth-*</text>
+    <text x="344" y="472" class="body">• ≤ 5 Z3 cards (≥ 6 redraft)</text>
+    <text x="344" y="494" class="body">• 2/3 cal · 1/3 holdout seal</text>
+    <text x="344" y="516" class="tag-amber">HMAC: holdout-seal/v1</text>
+  </g>
+
+  <!-- Arrow Hold 2 -> Hold 3 -->
+  <line x1="584" y1="439" x2="613" y2="439" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Node 7: Hold 3 (Domain Sign-Off) -->
+  <g id="node-hold-3">
+    <rect x="616" y="344" width="256" height="190" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="744" y="368" text-anchor="middle" class="box-title">Hold 3: Domain Sign-Off</text>
+    <text x="744" y="387" text-anchor="middle" class="tag-purple">fach-freigabe-hold</text>
+    <rect x="632" y="397" width="224" height="22" rx="11" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+    <text x="744" y="412" text-anchor="middle" class="pill-purple">SIGNER != author (+ BR § 87)</text>
+    <line x1="632" y1="430" x2="856" y2="430" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="632" y="450" class="body">• 3-pane diff · 300-DPI PNG</text>
+    <text x="632" y="472" class="body">• OSCAL 1.2.3 (page, bbox)</text>
+    <text x="632" y="494" class="body">• Z3 + cvc5 (offen == 0)</text>
+    <text x="632" y="516" class="tag-purple">Signs: freigabe.dsse.json</text>
+  </g>
+
+  <!-- Arrow Hold 3 -> Hold 4 -->
+  <line x1="872" y1="439" x2="901" y2="439" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Node 8: Hold 4 (Vier-Augen Release) -->
+  <g id="node-hold-4">
+    <rect x="904" y="344" width="256" height="190" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="1032" y="368" text-anchor="middle" class="box-title">Hold 4: Vier-Augen Release</text>
+    <text x="1032" y="387" text-anchor="middle" class="tag-green">veroeffentlichen-act</text>
+    <rect x="920" y="397" width="224" height="22" rx="11" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+    <text x="1032" y="412" text-anchor="middle" class="pill-green">APPROVER != author, signer</text>
+    <line x1="920" y1="430" x2="1144" y2="430" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="920" y="450" class="body">• isolatedConfirmationOrigin</text>
+    <text x="920" y="472" class="body">• No MCP/CLI · excludes BR</text>
+    <text x="920" y="494" class="body">• T_cp · Tier2SignedClosure</text>
+    <text x="920" y="516" class="tag-green">Tarifvorrang (§ 77 Abs. 3)</text>
+  </g>
+
+  <!-- Hold 4 -> Meta-Governance Gate Arrow -->
+  <line x1="1032" y1="534" x2="1032" y2="553" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Add-Only Meta-Governance Gate Bar -->
+  <g id="node-meta-governance">
+    <rect x="40" y="556" width="1120" height="28" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+    <text x="600" y="574" text-anchor="middle" class="meta-bar-txt">meta_governance.py: add-only SemVer · 1 target/PR · blocks symlinks &amp; self-edits (capability_pack/, gate/, policies/, regelwerk-routing)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 3: STORE 2 vs evaluation_source = false WALL vs STORE 1 & SIDEBAR -->
+  <!-- ===================================================================== -->
+
+  <!-- Panel 3A Container: Store 2 Runtime -->
+  <rect x="24" y="656" width="304" height="220" rx="8" fill="#f8fafc" stroke="#86efac" stroke-width="1.3"/>
+  <text x="38" y="674" class="band-hdr" fill="#166534">3A. STORE 2 RUNTIME</text>
+
+  <!-- Panel 3B Container: Store 1 Rule Store & Planned Sidebar Discovery -->
+  <rect x="558" y="656" width="618" height="220" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="1162" y="674" text-anchor="end" class="band-hdr" fill="#1e3a8a">3B. STORE 1 RULE STORE &amp; PLANNED SIDEBAR</text>
+
+  <!-- Channel 2 Inter-Band Release Arrows (Zero Crossings) -->
+  <!-- Path 1 (Green): Hold 4 / Meta-Gov -> Store 2 Runtime -->
+  <path d="M 930 584 L 930 612 L 250 612 L 250 683" fill="none" stroke="#16a34a" stroke-width="1.9" marker-end="url(#arrow-green)"/>
+  <rect x="356" y="601" width="244" height="22" rx="11" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.1"/>
+  <text x="478" y="616" text-anchor="middle" class="pill-green">Store-2 DSSE closure → ArcSwap</text>
+
+  <!-- Path 2 (Blue): Hold 4 / Meta-Gov -> Store 1 rule_store -->
+  <path d="M 1040 584 L 1040 638 L 705 638 L 705 683" fill="none" stroke="#2563eb" stroke-width="1.9" marker-end="url(#arrow-blue)"/>
+  <rect x="754" y="627" width="236" height="22" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="1.1"/>
+  <text x="872" y="642" text-anchor="middle" class="pill-blue">normen-ingest (BINDING_V2)</text>
+
+  <!-- Node 9: Store 2 kernel-node Runtime -->
+  <g id="node-tier2-runtime">
+    <rect x="38" y="686" width="276" height="178" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="176" y="710" text-anchor="middle" class="box-title">Store 2: kernel-node</text>
+    <text x="176" y="730" text-anchor="middle" class="tag-green">Unfiltered DSSE · ArcSwap</text>
+    <line x1="54" y1="742" x2="298" y2="742" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="54" y="765" class="body">• kern.journal + S3 WORM</text>
+    <text x="54" y="790" class="body">• 16-byte DtNode · Mode C</text>
+    <text x="54" y="815" class="body">• gesetz &gt; tarif &gt; betrieb</text>
+    <text x="54" y="840" class="tag-green">Zero RLS-filtered evals</text>
+  </g>
+
+  <!-- Node 10: evaluation_source = false HARD RED WALL -->
+  <g id="node-eval-wall">
+    <rect x="352" y="656" width="182" height="220" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 4"/>
+    <rect x="369" y="668" width="148" height="24" rx="12" fill="#dc2626"/>
+    <text x="443" y="684" text-anchor="middle" class="pill-white">HARD BLOCK WALL</text>
+    <text x="443" y="718" text-anchor="middle" class="wall-title">evaluation_source</text>
+    <text x="443" y="738" text-anchor="middle" class="wall-eq">= false</text>
+    <line x1="369" y1="750" x2="517" y2="750" stroke="#fca5a5" stroke-width="1.2"/>
+    <text x="443" y="772" text-anchor="middle" class="wall-body">CHECK: 8/28 tbl (23514)</text>
+    <text x="443" y="794" text-anchor="middle" class="wall-body">No kern DB CONNECT</text>
+    <text x="443" y="816" text-anchor="middle" class="wall-body">CRIT-07: null oracle</text>
+    <rect x="369" y="836" width="148" height="24" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+    <text x="443" y="852" text-anchor="middle" class="pill-red">NO S1 → S2 EVAL</text>
+  </g>
+
+  <!-- Node 11: Store 1 PG18 rule_store -->
+  <g id="node-tier1-rulestore">
+    <rect x="572" y="686" width="266" height="178" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="705" y="710" text-anchor="middle" class="box-title">Store 1: PG18 rule_store</text>
+    <text x="705" y="730" text-anchor="middle" class="tag-blue">28 FORCE RLS (8 eval=false)</text>
+    <line x1="588" y1="742" x2="822" y2="742" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="588" y="765" class="body">• OSCAL 1.2.3 graph + ingest</text>
+    <text x="588" y="790" class="body">• Normen-Linse (CRIT-07 null)</text>
+    <text x="588" y="815" class="body">• horizon_scan (4-bit/day cap)</text>
+    <text x="588" y="840" class="tag-blue">normen-api (planned, RO)</text>
+  </g>
+
+  <!-- Arrow Store 1 rule_store -> Planned Dynamic Sidebar Discovery -->
+  <line x1="838" y1="775" x2="893" y2="775" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-purple)"/>
+  <text x="867" y="762" text-anchor="middle" class="pill-purple">mTLS</text>
+  <text x="867" y="794" text-anchor="middle" class="sub">plan</text>
+
+  <!-- Node 12: Planned Dynamic Sidebar Discovery -->
+  <g id="node-sidebar-discovery">
+    <rect x="896" y="686" width="266" height="178" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <text x="1029" y="710" text-anchor="middle" class="box-title">Dynamic Sidebar (Planned)</text>
+    <text x="1029" y="730" text-anchor="middle" class="tag-purple">Opt-in: components.normen</text>
+    <line x1="912" y1="742" x2="1146" y2="742" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="912" y="765" class="body">• Go BFF: -module-manifest</text>
+    <text x="912" y="790" class="body">• sitzung.komponenten[]</text>
+    <text x="912" y="815" class="body">• Sidebar.tsx &amp; Connect Portal</text>
+    <text x="912" y="840" class="tag-purple">404 if off · modular rollout</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- LEGEND STRIP                                                          -->
+  <!-- ===================================================================== -->
+  <g id="legend">
+    <rect x="24" y="888" width="1152" height="34" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+    <rect x="38" y="898" width="14" height="14" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="58" y="909" class="legend-txt">Intake, Hold 1 &amp; Store 1</text>
+
+    <rect x="228" y="898" width="14" height="14" rx="3" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="248" y="909" class="legend-txt">Slot A/B1 &amp; Hold 3</text>
+
+    <rect x="394" y="898" width="14" height="14" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+    <text x="414" y="909" class="legend-txt">Slot B2 &amp; Hold 2</text>
+
+    <rect x="546" y="898" width="14" height="14" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="566" y="909" class="legend-txt">Hold 4 &amp; Store 2 Runtime</text>
+
+    <rect x="756" y="898" width="14" height="14" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
+    <text x="776" y="909" class="legend-txt">Hard Walls &amp; Meta-Gov</text>
+
+    <rect x="954" y="898" width="14" height="14" rx="3" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="4 2"/>
+    <text x="974" y="909" class="legend-txt">Planned / Unbound</text>
+  </g>
+</svg>

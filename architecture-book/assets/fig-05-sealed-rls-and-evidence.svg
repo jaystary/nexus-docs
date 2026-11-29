@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 790" width="1220" height="790" role="img" aria-labelledby="fig05-title fig05-desc">
+  <title id="fig05-title">Figure 05: Rule Sealing, 16-Byte DtNode, Sealed PostgreSQL 18 RLS, and Evidence Pipeline</title>
+  <desc id="fig05-desc">Architecture diagram tracking governed rule sealing and execution across three trust boundaries: Cell Compute (Slow Statutory Floors, Fast EpochSealer with ArcSwap, 16-Byte DtNode Arena, kernel-node and kernel-shell), Sealed PostgreSQL 18 FORCE RLS (schema-pg-adapter writes Bestand through transaction-mode PgBouncer; kernel-shell writes kern.journal directly or through session-mode pgbouncer-journal when journalSessionPool is on) and kernel-node writes S3 WORM blobs directly, plus Evidence Core and declared off-host replay-verifier in disjoint AWS Witness Account D17.</desc>
+
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12px; font-weight: 400; fill: #475569; }
+      .zone-label { font-size: 12px; font-weight: 700; letter-spacing: 0.3px; text-anchor: end; }
+      .box-title { font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .box-title-lg { font-size: 13.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .box-sub { font-size: 11.5px; font-weight: 400; fill: #334155; text-anchor: middle; }
+      .box-sub-muted { font-size: 11.5px; font-weight: 400; fill: #475569; text-anchor: middle; }
+      .arrow-lbl { font-size: 11.5px; font-weight: 600; fill: #334155; text-anchor: middle; }
+      .arrow-lbl-muted { font-size: 11.5px; font-weight: 500; fill: #475569; text-anchor: middle; }
+      .pill-red { font-size: 11.5px; font-weight: 700; fill: #b91c1c; text-anchor: middle; }
+      .pill-amber { font-size: 11.5px; font-weight: 700; fill: #92400e; text-anchor: middle; }
+      .pill-slate { font-size: 11.5px; font-weight: 600; fill: #334155; text-anchor: middle; }
+      .badge-red { font-size: 11px; font-weight: 700; fill: #dc2626; text-anchor: middle; }
+      .legend-txt { font-size: 11.5px; font-weight: 500; fill: #334155; }
+    </style>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background & Subtle Outer Border -->
+  <rect x="0" y="0" width="1220" height="790" fill="#ffffff" rx="10"/>
+  <rect x="1" y="1" width="1218" height="788" fill="none" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+
+  <!-- Header -->
+  <text x="24" y="36" class="font title">Figure 05: Rule Sealing, 16-Byte DtNode, Sealed PostgreSQL 18 RLS, and Evidence Pipeline</text>
+  <text x="24" y="57" class="font subtitle">Governed execution across three trust boundaries: Cell Compute (NC-3), Sealed PG18 / S3 WORM Storage, and Declared Off-Host Witness (D17)</text>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 1: TRUST BOUNDARY 1 — CELL COMPUTE & TWO-SPEED EVALUATION        -->
+  <!-- ===================================================================== -->
+  <rect x="20" y="74" width="1076" height="182" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="1076" y="96" class="font zone-label" fill="#1e3a8a">TRUST BOUNDARY 1 · CELL COMPUTE — TWO-SPEED EPOCH SEALER (NC-3) &amp; 16-BYTE DtNode</text>
+
+  <!-- Band 1 Arrows (drawn before boxes/labels) -->
+  <line x1="257" y1="176" x2="311" y2="176" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <text x="285" y="164" class="font arrow-lbl">floors</text>
+
+  <line x1="530" y1="176" x2="584" y2="176" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <text x="558" y="164" class="font arrow-lbl">epochs</text>
+
+  <line x1="803" y1="176" x2="857" y2="176" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="831" y="164" class="font arrow-lbl">verdict</text>
+
+  <!-- Box 1: Slow Statutory Floors (Purple) -->
+  <g id="node-slow-floors">
+    <rect x="40" y="112" width="217" height="128" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.75"/>
+    <line x1="52" y1="148" x2="245" y2="148" stroke="#7c3aed" stroke-opacity="0.25" stroke-width="1"/>
+    <text x="148.5" y="136" class="font box-title">Slow Statutory Floors</text>
+    <text x="148.5" y="170" class="font box-sub">Kind::KeyAuthority</text>
+    <text x="148.5" y="194" class="font box-sub">Kind::Gate closures</text>
+    <text x="148.5" y="218" class="font box-sub-muted">required-tracks.dsse</text>
+  </g>
+
+  <!-- Box 2: Fast EpochSealer (Purple) -->
+  <g id="node-epoch-sealer">
+    <rect x="313" y="112" width="217" height="128" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.75"/>
+    <line x1="325" y1="148" x2="518" y2="148" stroke="#7c3aed" stroke-opacity="0.25" stroke-width="1"/>
+    <text x="421.5" y="136" class="font box-title">Fast EpochSealer</text>
+    <text x="421.5" y="170" class="font box-sub">500 ms–1 s micro-batch</text>
+    <text x="421.5" y="194" class="font box-sub">epoche/{factory} CAS</text>
+    <text x="421.5" y="218" class="font box-sub-muted">ArcSwap&lt;RuleDirectory&gt;</text>
+  </g>
+
+  <!-- Box 3: 16-Byte DtNode Arena (Blue) -->
+  <g id="node-dtnode">
+    <rect x="586" y="112" width="217" height="128" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.75"/>
+    <line x1="598" y1="148" x2="791" y2="148" stroke="#2563eb" stroke-opacity="0.25" stroke-width="1"/>
+    <text x="694.5" y="136" class="font box-title">16-Byte DtNode Arena</text>
+    <text x="694.5" y="170" class="font box-sub">no_std kernel-core</text>
+    <text x="694.5" y="194" class="font box-sub">&lt; 5 µs p50 · 5k rules (prop.)</text>
+    <text x="694.5" y="218" class="font box-sub-muted">Schicht &amp; Relax_F</text>
+  </g>
+
+  <!-- Box 4: kernel-node & kernel-shell Runtime (Blue) -->
+  <g id="node-kernel-node">
+    <rect x="859" y="112" width="217" height="128" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.75"/>
+    <line x1="871" y1="148" x2="1064" y2="148" stroke="#2563eb" stroke-opacity="0.25" stroke-width="1"/>
+    <text x="967.5" y="136" class="font box-title">kernel-node / kernel-shell</text>
+    <text x="967.5" y="170" class="font box-sub">Folds Lauf · writes S3 WORM</text>
+    <text x="967.5" y="194" class="font box-sub">Signs C4 · writes kern.journal</text>
+    <text x="967.5" y="218" class="font box-sub-muted">/readyz witness gate</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 2: TRUST BOUNDARY 2 — SEALED PERSISTENCE & S3 WORM STORAGE       -->
+  <!-- ===================================================================== -->
+  <rect x="20" y="308" width="1076" height="182" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="212" y="328" class="font zone-label" style="text-anchor: start;" fill="#166534">TRUST BOUNDARY 2 · SEALED PG18 FORCE RLS &amp; S3 WORM</text>
+
+  <!-- Inter-Band 1 -> 2 Arrows (3 distinct actor paths, ZERO crossings!) -->
+  <!-- 1A: kernel-node -> schema-pg-adapter (Bestand effects only) -->
+  <path d="M 885 240 L 885 262 Q 885 270 877 270 L 196 270 Q 188 270 188 278 L 188 344" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <rect x="224" y="258" width="326" height="22" rx="11" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="387" y="273" class="font pill-red">SPIFFE mTLS + C4 assertion (Bestand only)</text>
+
+  <!-- 1B: kernel-shell -> PG18 kern.journal (or session-mode pgbouncer-journal when active) -->
+  <path d="M 945 240 L 945 288 Q 945 296 937 296 L 616 296 Q 608 296 608 304 L 608 344" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <rect x="616" y="285" width="318" height="22" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="775" y="300" class="font arrow-lbl" fill="#1d4ed8">kernel-shell → kern DB (or pgbouncer-journal)</text>
+
+  <!-- 1C: kernel-node -> S3 WORM kern_blobs (direct write from kernel-node!) -->
+  <line x1="1015" y1="240" x2="1015" y2="344" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-green)"/>
+  <rect x="954" y="314" width="122" height="22" rx="11" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="1015" y="329" class="font arrow-lbl" fill="#15803d">S3 blobs · SHA-256</text>
+
+  <!-- Band 2 Internal Arrow (adapter -> PG18 Bestand only) -->
+  <line x1="336" y1="410" x2="410" y2="410" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="373" y="397" class="font arrow-lbl">Bestand</text>
+  <text x="373" y="427" class="font arrow-lbl-muted">30s (prop.)</text>
+
+  <!-- Box 5: schema-pg-adapter & PgBouncer (tx) (Green) -->
+  <g id="node-adapter">
+    <rect x="40" y="346" width="296" height="128" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.75"/>
+    <line x1="52" y1="382" x2="324" y2="382" stroke="#16a34a" stroke-opacity="0.25" stroke-width="1"/>
+    <text x="188" y="370" class="font box-title-lg">schema-pg-adapter &amp; PgBouncer (tx)</text>
+    <text x="188" y="403" class="font box-sub">Client: statement_cache_capacity(0)</text>
+    <text x="188" y="427" class="font box-sub">PgBouncer: max_prepared_statements=0</text>
+    <text x="188" y="451" class="font box-sub-muted">DISCARD ALL · Bestand effects only</text>
+  </g>
+
+  <!-- Box 6: PostgreSQL 18 FORCE RLS (Green) -->
+  <g id="node-pg18">
+    <rect x="412" y="346" width="318" height="128" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.75"/>
+    <line x1="424" y1="382" x2="718" y2="382" stroke="#16a34a" stroke-opacity="0.25" stroke-width="1"/>
+    <text x="571" y="370" class="font box-title-lg">PostgreSQL 18 (Bestand + kern)</text>
+    <text x="571" y="403" class="font box-sub">Bestand: BINDING_V2 FORCE RLS InitPlan</text>
+    <text x="571" y="427" class="font box-sub">einzel · Art. 9 besonders guard</text>
+    <text x="571" y="451" class="font box-sub-muted">kern.journal (optional session pool)</text>
+  </g>
+
+  <!-- Box 7: S3 WORM kern_blobs (Green) -->
+  <g id="node-worm-s3">
+    <rect x="806" y="346" width="270" height="128" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.75"/>
+    <line x1="818" y1="382" x2="1064" y2="382" stroke="#16a34a" stroke-opacity="0.25" stroke-width="1"/>
+    <text x="941" y="370" class="font box-title-lg">S3 WORM kern_blobs</text>
+    <text x="941" y="403" class="font box-sub">kernel-node writes (If-None-Match: *)</text>
+    <text x="941" y="427" class="font box-sub">x-amz-checksum-sha256</text>
+    <text x="941" y="451" class="font box-sub-muted">365 d COMPLIANCE Lock (prod)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 3: EVIDENCE CORE (CELL) & DISJOINT AWS WITNESS ACCOUNT (D17)     -->
+  <!-- ===================================================================== -->
+  <!-- Left Panel: Evidence Core (Cell Account) -->
+  <rect x="20" y="540" width="504" height="182" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="508" y="562" class="font zone-label" fill="#92400e">EVIDENCE CORE · CELL ACCOUNT</text>
+
+  <!-- Right Panel: Trust Boundary 3 — Disjoint AWS Witness Account (D17) -->
+  <rect x="592" y="540" width="504" height="182" rx="10" fill="#fef2f2" fill-opacity="0.45" stroke="#dc2626" stroke-width="1.75" stroke-dasharray="6 4"/>
+  <text x="1080" y="562" class="font zone-label" fill="#b91c1c">TRUST BOUNDARY 3 · DISJOINT WITNESS (D17)</text>
+
+  <!-- Red Vertical Account Cut Wall between Cell Account and D17 Witness Account -->
+  <line x1="558" y1="568" x2="558" y2="722" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="528" y="548" width="60" height="20" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.25"/>
+  <text x="558" y="562" class="font badge-red">D17 CUT</text>
+
+  <!-- Inter-Band 2 -> 3 Arrows -->
+  <!-- 2A: PostgreSQL 18 kern.journal -> RFC 6962 & SCITT Export -->
+  <path d="M 490 474 L 490 505 Q 490 515 480 515 L 158 515 Q 148 515 148 525 L 148 576" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <rect x="216" y="503" width="206" height="24" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.25"/>
+  <text x="319" y="519" class="font pill-amber">RFC 8785 journal hash chain</text>
+
+  <!-- 2B: WORM S3 kern_blobs -> replay-verifier (D17) -->
+  <path d="M 960 474 L 960 505 Q 960 515 950 515 L 730 515 Q 720 515 720 525 L 720 576" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <rect x="740" y="503" width="200" height="24" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.25"/>
+  <text x="840" y="519" class="font pill-red">Read-only S3 + KMS Decrypt</text>
+
+  <!-- Band 3 Internal & Cross-Wall Arrows -->
+  <line x1="260" y1="642" x2="294" y2="642" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <text x="278" y="630" class="font arrow-lbl">root</text>
+
+  <line x1="508" y1="642" x2="606" y2="642" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <rect x="518" y="608" width="80" height="24" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.25"/>
+  <text x="558" y="624" class="font pill-amber">C2SP note</text>
+
+  <line x1="832" y1="642" x2="866" y2="642" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <text x="850" y="630" class="font arrow-lbl">pass</text>
+
+  <!-- Box 8: RFC 6962 & SCITT Export (Amber) -->
+  <g id="node-rfc6962-scitt">
+    <rect x="36" y="578" width="224" height="128" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.75"/>
+    <line x1="48" y1="614" x2="248" y2="614" stroke="#d97706" stroke-opacity="0.25" stroke-width="1"/>
+    <text x="148" y="602" class="font box-title">RFC 6962 &amp; SCITT Export</text>
+    <text x="148" y="636" class="font box-sub">kernel-core/merkle + shell</text>
+    <text x="148" y="660" class="font box-sub">DecisionLineageProof/v1</text>
+    <text x="148" y="684" class="font box-sub-muted">Blinded daily CBOR/COSE</text>
+  </g>
+
+  <!-- Box 9: Three-Line C2SP Checkpoint (Amber) -->
+  <g id="node-c2sp">
+    <rect x="296" y="578" width="212" height="128" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.75"/>
+    <line x1="308" y1="614" x2="496" y2="614" stroke="#d97706" stroke-opacity="0.25" stroke-width="1"/>
+    <text x="402" y="602" class="font box-title">Three-Line C2SP Checkpoint</text>
+    <text x="402" y="636" class="font box-sub">kernel-shell Signer (KMS)</text>
+    <text x="402" y="660" class="font box-sub">Ed25519 (probed 125cc96f)</text>
+    <text x="402" y="684" class="font box-sub-muted">4b87c62 unprobed · 0 ext.</text>
+  </g>
+
+  <!-- Box 10: replay-verifier (D17) (Dashed: Declared / Wave 4) -->
+  <g id="node-replay-verifier">
+    <rect x="608" y="578" width="224" height="128" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.75" stroke-dasharray="6 4"/>
+    <line x1="620" y1="614" x2="820" y2="614" stroke="#d97706" stroke-opacity="0.25" stroke-width="1"/>
+    <text x="720" y="602" class="font box-title">replay-verifier (D17)</text>
+    <text x="720" y="636" class="font box-sub">Embeds no_std kernel-core</text>
+    <text x="720" y="660" class="font box-sub">Replays fold &amp; pre-DPIA</text>
+    <text x="720" y="684" class="font box-sub-muted">Declared · offline (Wave 4)</text>
+  </g>
+
+  <!-- Box 11: Witness KMS & Cosign (Dashed: Declared / Wave 4) -->
+  <g id="node-witness-cosign">
+    <rect x="868" y="578" width="212" height="128" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.75" stroke-dasharray="6 4"/>
+    <line x1="880" y1="614" x2="1068" y2="614" stroke="#7c3aed" stroke-opacity="0.25" stroke-width="1"/>
+    <text x="974" y="602" class="font box-title">Witness KMS &amp; Cosign</text>
+    <text x="974" y="635" class="font box-sub">Ed25519 verified only</text>
+    <text x="974" y="659" class="font box-sub">ML-DSA-44 (framing only)</text>
+    <text x="974" y="683" class="font box-sub-muted">365 d WORM (prop. · W4)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- RIGHT RETURN CHANNEL: WITNESSED C2SP HEAD -> /readyz ROLLBACK GATE    -->
+  <!-- ===================================================================== -->
+  <path d="M 1080 642 L 1148 642 Q 1158 642 1158 632 L 1158 186 Q 1158 176 1148 176 L 1078 176" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-red)"/>
+  <rect x="1106" y="381" width="104" height="58" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.25"/>
+  <text x="1158" y="397" class="font pill-red">C2SP head</text>
+  <text x="1158" y="414" class="font pill-red">→ /readyz</text>
+  <text x="1158" y="431" class="font pill-red">503 if behind</text>
+
+  <!-- ===================================================================== -->
+  <!-- LEGEND STRIP                                                          -->
+  <!-- ===================================================================== -->
+  <rect x="20" y="736" width="1180" height="38" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.25"/>
+
+  <rect x="44" y="748" width="14" height="14" rx="3" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="66" y="759" class="font legend-txt">Governance &amp; Sealing</text>
+
+  <rect x="234" y="748" width="14" height="14" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="256" y="759" class="font legend-txt">Pure core &amp; I/O shell</text>
+
+  <rect x="424" y="748" width="14" height="14" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="446" y="759" class="font legend-txt">Sealed PG18 &amp; S3 WORM</text>
+
+  <rect x="634" y="748" width="14" height="14" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="656" y="759" class="font legend-txt">RFC 6962 / C2SP / SCITT</text>
+
+  <rect x="844" y="748" width="14" height="14" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="866" y="759" class="font legend-txt">Boundary / Declared (Wave 4)</text>
+</svg>

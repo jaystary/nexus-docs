@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 880" width="1140" height="880" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Figure 03: Seven-Layer Nexus Verification Pyramid</title>
+  <desc id="diagram-desc">Seven-layer Nexus verification pyramid rising from Pure core no_std construction limits, static link guards, dual-solver Z3 and cvc5 SMT obligations, machine-checked Lean 4 and Aeneas proofs, Kani bounded harnesses (44 kernel plus 12 workspace) with 56 killed kernel mutants and 50,000-seed kernel-drt, across the formal proof boundary into Quint/TLC protocol models, fault simulation, and live PostgreSQL 18, Kata, and Playwright Visual E2E mapped strictly to the five book claim levels.</desc>
+
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-8%" width="108%" height="124%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrowUp" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="7" markerHeight="7" orient="0">
+      <path d="M 1 9 L 5 1 L 9 9 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Explicit light publication canvas -->
+  <rect x="0" y="0" width="1140" height="880" rx="10" fill="#ffffff"/>
+  <rect x="0.75" y="0.75" width="1138.5" height="878.5" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="570" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Figure 03: Seven-Layer Nexus Verification Pyramid</text>
+    <text x="570" y="59" text-anchor="middle" font-size="12.5" fill="#475569">From Pure core no_std construction limits and formal proofs to live E2E and signed runtime certificates</text>
+    <line x1="28" y1="73" x2="1112" y2="73" stroke="#e2e8f0" stroke-width="1"/>
+
+    <!-- Column headers -->
+    <text x="73" y="95" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#475569">TRUST SCOPE</text>
+    <text x="520" y="95" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#475569">VERIFICATION LAYERS (L1 BASE → L7 RUNTIME)</text>
+    <text x="1011" y="95" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#475569">5 CLAIM LEVELS</text>
+  </g>
+
+  <!-- Subtle architectural pyramid backdrop silhouette -->
+  <polygon points="236,100 804,100 890,800 150,800" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="5,5"/>
+
+  <!-- Left column: Trust Scope brackets & labels -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <!-- Upper scope: I/O shell & Live Runtime (L7-L6) -->
+    <path d="M 144 114 L 134 114 L 134 274 L 144 274 M 134 194 L 126 194" fill="none" stroke="#16a34a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="73" y="172" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">I/O shell &amp;</text>
+    <text x="73" y="189" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Live Runtime</text>
+    <text x="73" y="208" text-anchor="middle" font-size="11.5" fill="#475569">Concurrent</text>
+    <text x="73" y="223" text-anchor="middle" font-size="11.5" fill="#475569">State &amp; Cloud</text>
+
+    <!-- Lower scope: Static, Proof & Bounded Core (L5-L1) -->
+    <path d="M 144 332 L 134 332 L 134 786 L 144 786 M 134 559 L 126 559" fill="none" stroke="#7c3aed" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="73" y="537" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Static, Proof</text>
+    <text x="73" y="554" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">&amp; Core Checks</text>
+    <text x="73" y="573" text-anchor="middle" font-size="11.5" fill="#475569">Pure core, SMT</text>
+    <text x="73" y="588" text-anchor="middle" font-size="11.5" fill="#475569">&amp; Harnesses</text>
+  </g>
+
+  <!-- Upward progression arrows between pyramid layers -->
+  <g stroke="#64748b" stroke-width="1.6" fill="none">
+    <line x1="520" y1="715" x2="520" y2="700" marker-end="url(#arrowUp)"/>
+    <line x1="520" y1="617" x2="520" y2="602" marker-end="url(#arrowUp)"/>
+    <line x1="520" y1="519" x2="520" y2="504" marker-end="url(#arrowUp)"/>
+    <line x1="520" y1="421" x2="520" y2="406" marker-end="url(#arrowUp)"/>
+    <line x1="520" y1="203" x2="520" y2="188" marker-end="url(#arrowUp)"/>
+  </g>
+
+  <!-- Right-side horizontal leader lines from pyramid tiers to Claim Level badges -->
+  <g fill="none" stroke-width="1.5" stroke-dasharray="4,3">
+    <line x1="790" y1="145" x2="906" y2="145" stroke="#16a34a"/>
+    <line x1="803" y1="243" x2="906" y2="243" stroke="#d97706"/>
+    <line x1="816" y1="363" x2="906" y2="363" stroke="#d97706"/>
+    <line x1="829" y1="461" x2="906" y2="461" stroke="#7c3aed"/>
+    <line x1="842" y1="559" x2="906" y2="559" stroke="#7c3aed"/>
+    <path d="M 855 657 L 887 657 L 887 755 L 868 755 M 887 706 L 906 706" stroke="#2563eb"/>
+  </g>
+
+  <!-- Seven Pyramid Layers (L7 Top down to L1 Base) -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+
+    <!-- Layer 7 (Top): Live E2E & Signed Runtime Certificates -->
+    <g filter="url(#cardShadow)">
+      <rect x="250" y="108" width="540" height="74" rx="8" fill="#f0fdf4"/>
+      <path d="M 258 108 A 8 8 0 0 0 250 116 V 174 A 8 8 0 0 0 258 182 Z" fill="#16a34a"/>
+      <rect x="250" y="108" width="540" height="74" rx="8" fill="none" stroke="#16a34a" stroke-width="1.75"/>
+    </g>
+    <text x="524" y="137" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">L7 · Live E2E &amp; Signed Runtime Certificates</text>
+    <text x="524" y="160" text-anchor="middle" font-size="11.5" fill="#334155">Live PG18 + Kata + Playwright Visual E2E · DSSE · C2SP · SCITT · WORM</text>
+
+    <!-- Layer 6: Quint / TLC Models & Fault Simulation -->
+    <g filter="url(#cardShadow)">
+      <rect x="237" y="206" width="566" height="74" rx="8" fill="#fffbeb"/>
+      <path d="M 245 206 A 8 8 0 0 0 237 214 V 272 A 8 8 0 0 0 245 280 Z" fill="#d97706"/>
+      <rect x="237" y="206" width="566" height="74" rx="8" fill="none" stroke="#d97706" stroke-width="1.75"/>
+    </g>
+    <text x="524" y="235" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">L6 · Quint / TLC Models &amp; Fault Simulation</text>
+    <text x="524" y="258" text-anchor="middle" font-size="11.5" fill="#334155">3 Quint models (5 invariants, 8 bad fail) · kernel-sim · PG18 SIGKILL</text>
+
+    <!-- Hard Formal Proof Boundary Wall (Red) -->
+    <g>
+      <line x1="28" y1="303" x2="228" y2="303" stroke="#dc2626" stroke-width="1.75" stroke-dasharray="7,5"/>
+      <line x1="812" y1="303" x2="1112" y2="303" stroke="#dc2626" stroke-width="1.75" stroke-dasharray="7,5"/>
+      <rect x="228" y="290" width="584" height="26" rx="13" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="520" y="307" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">FORMAL PROOF BOUNDARY · Pure core &amp; Bounded Proofs  |  Concurrent I/O shell &amp; Runtime</text>
+    </g>
+
+    <!-- Layer 5: Kani + 56 Mutants & 50k DRT -->
+    <g filter="url(#cardShadow)">
+      <rect x="224" y="326" width="592" height="74" rx="8" fill="#fffbeb"/>
+      <path d="M 232 326 A 8 8 0 0 0 224 334 V 392 A 8 8 0 0 0 232 400 Z" fill="#d97706"/>
+      <rect x="224" y="326" width="592" height="74" rx="8" fill="none" stroke="#d97706" stroke-width="1.75"/>
+    </g>
+    <text x="524" y="355" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">L5 · Kani (44 + 12 Proofs, 56 Mutants) &amp; 50k DRT</text>
+    <text x="524" y="378" text-anchor="middle" font-size="11.5" fill="#334155">Kani 0.68.0 (44 kernel + 12 workspace; 56 kernel mutants fail) · 50k kernel-drt</text>
+
+    <!-- Layer 4: Machine-Checked Lean 4 & Aeneas Proofs -->
+    <g filter="url(#cardShadow)">
+      <rect x="211" y="424" width="618" height="74" rx="8" fill="#faf5ff"/>
+      <path d="M 219 424 A 8 8 0 0 0 211 432 V 490 A 8 8 0 0 0 219 498 Z" fill="#7c3aed"/>
+      <rect x="211" y="424" width="618" height="74" rx="8" fill="none" stroke="#7c3aed" stroke-width="1.75"/>
+    </g>
+    <text x="524" y="453" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">L4 · Machine-Checked Lean 4 &amp; Aeneas Proofs</text>
+    <text x="524" y="476" text-anchor="middle" font-size="11.5" fill="#334155">Lean 4 v4.35.0: 812 modell/ + 64 Charon/Aeneas beweis/ theorems · 0 sorry</text>
+
+    <!-- Layer 3: Dual-Solver Z3 + cvc5 SMT Gate -->
+    <g filter="url(#cardShadow)">
+      <rect x="198" y="522" width="644" height="74" rx="8" fill="#faf5ff"/>
+      <path d="M 206 522 A 8 8 0 0 0 198 530 V 588 A 8 8 0 0 0 206 596 Z" fill="#7c3aed"/>
+      <rect x="198" y="522" width="644" height="74" rx="8" fill="none" stroke="#7c3aed" stroke-width="1.75"/>
+    </g>
+    <text x="524" y="551" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">L3 · Dual-Solver Z3 + cvc5 SMT Gate</text>
+    <text x="524" y="574" text-anchor="middle" font-size="11.5" fill="#334155">Pflichten: Z3 5.4.1 + cvc5 1.4.2 · 12 SMT obligations + PF-S9 · offen == 0</text>
+
+    <!-- Layer 2: Static link, Contract & Neutrality Guards -->
+    <g filter="url(#cardShadow)">
+      <rect x="185" y="620" width="670" height="74" rx="8" fill="#eff6ff"/>
+      <path d="M 193 620 A 8 8 0 0 0 185 628 V 686 A 8 8 0 0 0 193 694 Z" fill="#2563eb"/>
+      <rect x="185" y="620" width="670" height="74" rx="8" fill="none" stroke="#2563eb" stroke-width="1.75"/>
+    </g>
+    <text x="524" y="649" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">L2 · Static link, Contract &amp; Neutrality Guards</text>
+    <text x="524" y="672" text-anchor="middle" font-size="11.5" fill="#334155">link (Plan-C1–C4) · decl RFC 8785 · SHACL · Rule-1 · 6 closed UI archetypes · PIN.json</text>
+
+    <!-- Layer 1 (Base): Pure core no_std Construction Limits -->
+    <g filter="url(#cardShadow)">
+      <rect x="172" y="718" width="696" height="74" rx="8" fill="#eff6ff"/>
+      <path d="M 180 718 A 8 8 0 0 0 172 726 V 784 A 8 8 0 0 0 180 792 Z" fill="#2563eb"/>
+      <rect x="172" y="718" width="696" height="74" rx="8" fill="none" stroke="#2563eb" stroke-width="1.75"/>
+    </g>
+    <text x="524" y="747" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">L1 · Pure core no_std Construction Limits</text>
+    <text x="524" y="770" text-anchor="middle" font-size="11.5" fill="#334155">kernel-core &amp; kernel-load (49,506 lines; 124,265 workspace-wide) · wasm32v1-none</text>
+  </g>
+
+  <!-- Right Column: Five Strict Claim Level Badges (mapped strictly to Appendix B.3) -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+
+    <!-- Badge L7: Tested -->
+    <g filter="url(#cardShadow)">
+      <rect x="906" y="108" width="210" height="74" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    </g>
+    <text x="1011" y="137" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Tested</text>
+    <text x="1011" y="159" text-anchor="middle" font-size="11.5" fill="#475569">Live E2E &amp; Signed Certs</text>
+
+    <!-- Badge L6: Model Checked -->
+    <g filter="url(#cardShadow)">
+      <rect x="906" y="206" width="210" height="74" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    </g>
+    <text x="1011" y="235" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Model Checked</text>
+    <text x="1011" y="257" text-anchor="middle" font-size="11.5" fill="#475569">TLC + Fault Sim Tested</text>
+
+    <!-- Badge L5: Checked within bounds -->
+    <g filter="url(#cardShadow)">
+      <rect x="906" y="326" width="210" height="74" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    </g>
+    <text x="1011" y="355" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Checked (Bounds)</text>
+    <text x="1011" y="377" text-anchor="middle" font-size="11.5" fill="#475569">Kani + 50k DRT Tested</text>
+
+    <!-- Badge L4: Proved -->
+    <g filter="url(#cardShadow)">
+      <rect x="906" y="424" width="210" height="74" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    </g>
+    <text x="1011" y="453" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Proved</text>
+    <text x="1011" y="475" text-anchor="middle" font-size="11.5" fill="#475569">Unbounded · 0 sorry</text>
+
+    <!-- Badge L3: Decided -->
+    <g filter="url(#cardShadow)">
+      <rect x="906" y="522" width="210" height="74" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    </g>
+    <text x="1011" y="551" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Decided</text>
+    <text x="1011" y="573" text-anchor="middle" font-size="11.5" fill="#475569">Dual-Solver · 0 waivers</text>
+
+    <!-- Badge L1-L2: Tested (Static & Compile-Time) -->
+    <g filter="url(#cardShadow)">
+      <rect x="906" y="620" width="210" height="172" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    </g>
+    <text x="1011" y="692" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Tested</text>
+    <text x="1011" y="714" text-anchor="middle" font-size="11.5" fill="#475569">Compile-Time &amp; Static</text>
+    <text x="1011" y="732" text-anchor="middle" font-size="11.5" fill="#475569">Pure core &amp; CI Guards</text>
+  </g>
+
+  <!-- Crisp connection port dots on pyramid right edges & claim badge left edges -->
+  <g stroke="#ffffff" stroke-width="1.4">
+    <circle cx="790" cy="145" r="3.8" fill="#16a34a"/>
+    <circle cx="906" cy="145" r="3.4" fill="#16a34a"/>
+    <circle cx="803" cy="243" r="3.8" fill="#d97706"/>
+    <circle cx="906" cy="243" r="3.4" fill="#d97706"/>
+    <circle cx="816" cy="363" r="3.8" fill="#d97706"/>
+    <circle cx="906" cy="363" r="3.4" fill="#d97706"/>
+    <circle cx="829" cy="461" r="3.8" fill="#7c3aed"/>
+    <circle cx="906" cy="461" r="3.4" fill="#7c3aed"/>
+    <circle cx="842" cy="559" r="3.8" fill="#7c3aed"/>
+    <circle cx="906" cy="559" r="3.4" fill="#7c3aed"/>
+    <circle cx="855" cy="657" r="3.8" fill="#2563eb"/>
+    <circle cx="868" cy="755" r="3.8" fill="#2563eb"/>
+    <circle cx="906" cy="706" r="3.4" fill="#2563eb"/>
+  </g>
+
+  <!-- Bottom Legend Strip -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="28" y="816" width="1084" height="42" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+
+    <!-- Item 1: Blue -->
+    <rect x="48" y="830" width="14" height="14" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="70" y="841" font-size="11.5" fill="#334155">Static &amp; Construction (L1–L2)</text>
+
+    <!-- Item 2: Purple -->
+    <rect x="268" y="830" width="14" height="14" rx="3" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="290" y="841" font-size="11.5" fill="#334155">Formal Proofs &amp; SMT (L3–L4)</text>
+
+    <!-- Item 3: Amber -->
+    <rect x="488" y="830" width="14" height="14" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="510" y="841" font-size="11.5" fill="#334155">Bounded, DRT &amp; Protocol (L5–L6)</text>
+
+    <!-- Item 4: Green -->
+    <rect x="734" y="830" width="14" height="14" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="756" y="841" font-size="11.5" fill="#334155">Live E2E &amp; Runtime Certs (L7)</text>
+
+    <!-- Item 5: Red Boundary -->
+    <line x1="958" y1="837" x2="982" y2="837" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="990" y="841" font-size="11.5" font-weight="600" fill="#b91c1c">Proof Boundary</text>
+  </g>
+</svg>

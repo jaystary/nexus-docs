@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 884" width="1160" height="884" role="img" aria-labelledby="fig06-title fig06-desc">
+  <title id="fig06-title">Figure 06: Five-Stage Enterprise Capability Compilation Pipeline (decl, build, emit-schema, lower, bind)</title>
+  <desc id="fig06-desc">Offline deterministic compilation pipeline from Tier-3 RDF/SHACL ontology, 22 authored YAML capabilities (21 bound; regelwerk-pflege unbound), and 40 signed rule-set files plus Tier-4 installation inputs through decl, build, emit-schema, lower, and bind behind a fail-closed verification wall to PostgreSQL 18 DDL, 17 wasm-core/1 carriers, and 21 bound capabilities.</desc>
+
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <style>
+    text {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    }
+    .diagram-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .diagram-subtitle { font-size: 12px; font-weight: 400; fill: #475569; }
+    .zone-label { font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
+    .box-title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .box-tag { font-size: 11.5px; font-weight: 600; }
+    .box-body { font-size: 11.5px; font-weight: 400; fill: #334155; }
+    .pill-text { font-size: 11px; font-weight: 600; fill: #334155; }
+    .wall-title { font-size: 13px; font-weight: 700; fill: #b91c1c; letter-spacing: 0.3px; }
+    .wall-body { font-size: 11.5px; font-weight: 500; fill: #7f1d1d; }
+    .legend-text { font-size: 11.5px; font-weight: 500; fill: #334155; }
+  </style>
+
+  <!-- Canvas background & subtle frame -->
+  <rect x="0" y="0" width="100%" height="100%" fill="#ffffff" rx="10"/>
+  <rect x="1" y="1" width="1158" height="882" fill="none" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+
+  <!-- Header -->
+  <text x="580" y="36" text-anchor="middle" class="diagram-title">Figure 06: Five-Stage Enterprise Capability Compilation Pipeline (decl, build, emit-schema, lower, bind)</text>
+  <text x="580" y="56" text-anchor="middle" class="diagram-subtitle">Tier-3 ontology, 22 authored capabilities (21 bound), and 40 rule-set files → 5 offline stages → PG18 DDL, 17 wasm-core/1, and bundle</text>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 1: AUTHORED SOURCES (TIER-3 BLUE + TIER-4 AMBER)                 -->
+  <!-- ===================================================================== -->
+
+  <!-- Tier-3 container -->
+  <rect x="24" y="72" width="812" height="168" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="40" y="90" class="zone-label" fill="#1d4ed8">TIER-3 AUTHORED SOURCES — nexus-enterprise (ZERO INSTALLATION NAMES)</text>
+
+  <!-- Node S1: YAML Capabilities -->
+  <g id="node-s1">
+    <rect x="40" y="100" width="244" height="128" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="162" y="126" text-anchor="middle" class="box-title">YAML Capabilities</text>
+    <line x1="56" y1="138" x2="268" y2="138" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="162" y="160" text-anchor="middle" class="box-body">22 authored (21 bound) · Befugnis</text>
+    <text x="162" y="182" text-anchor="middle" class="box-body">4 Bindung · 9 Zeitplan</text>
+    <text x="162" y="204" text-anchor="middle" class="box-body">17 Rust wasm32 worker crates</text>
+  </g>
+
+  <!-- Node S2: Signed Regelwerke -->
+  <g id="node-s2">
+    <rect x="308" y="100" width="244" height="128" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="430" y="126" text-anchor="middle" class="box-title">Signed Regelwerke</text>
+    <line x1="324" y1="138" x2="536" y2="138" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="430" y="160" text-anchor="middle" class="box-body">40 rule sets (DSSE signed)</text>
+    <text x="430" y="182" text-anchor="middle" class="box-body">10 de · 30 betrieb rule-set files</text>
+    <text x="430" y="204" text-anchor="middle" class="box-body">OSCAL 1.2.3 provenance</text>
+  </g>
+
+  <!-- Node S3: RDF / SHACL Ontology -->
+  <g id="node-s3">
+    <rect x="576" y="100" width="244" height="128" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="698" y="126" text-anchor="middle" class="box-title">RDF / SHACL Ontology</text>
+    <line x1="592" y1="138" x2="804" y2="138" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="698" y="160" text-anchor="middle" class="box-body">7 Turtle · 6 closed shapes</text>
+    <text x="698" y="182" text-anchor="middle" class="box-body">43 actions · 6 catalogs</text>
+    <text x="698" y="204" text-anchor="middle" class="box-body">5-level DataClass lattice</text>
+  </g>
+
+  <!-- Tier-4 container -->
+  <rect x="860" y="72" width="276" height="168" rx="8" fill="#fffdf5" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="876" y="90" class="zone-label" fill="#b45309">TIER-4 INSTALLATION</text>
+
+  <!-- Node S4: Installation Inputs -->
+  <g id="node-s4">
+    <rect x="876" y="100" width="244" height="128" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="998" y="126" text-anchor="middle" class="box-title">Installation Inputs</text>
+    <line x1="892" y1="138" x2="1104" y2="138" stroke="#fde68a" stroke-width="1"/>
+    <text x="998" y="160" text-anchor="middle" class="box-body">installation.yaml · streams/</text>
+    <text x="998" y="182" text-anchor="middle" class="box-body">units · accounts · tombstones</text>
+    <text x="998" y="204" text-anchor="middle" class="box-body">Late-bound only in bind</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 2: FIVE-STAGE DETERMINISTIC PIPELINE (PURPLE)                    -->
+  <!-- ===================================================================== -->
+
+  <!-- Pipeline container -->
+  <rect x="24" y="296" width="1112" height="202" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="688" y="316" text-anchor="middle" class="zone-label" fill="#475569">OFFLINE DETERMINISTIC GENERATOR (python3 -S · RFC 8785 · ZERO CLOCK / RNG)</text>
+
+  <!-- Routing Channel 1: Band 1 -> Band 2 (zero crossings) -->
+  <!-- Arrow 1: S1 -> 1. decl -->
+  <path d="M 140 228 L 140 326" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="97" y="246" width="86" height="20" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="140" y="260" text-anchor="middle" class="pill-text">YAML files</text>
+
+  <!-- Arrow 2: S2 -> 1. decl -->
+  <path d="M 430 228 L 430 256 L 196 256 L 196 326" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="247" y="246" width="132" height="20" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="313" y="260" text-anchor="middle" class="pill-text">DSSE YAML → decl</text>
+
+  <!-- Arrow 3: S3 -> 2. build -->
+  <path d="M 698 228 L 698 278 L 360 278 L 360 326" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="478" y="268" width="120" height="20" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="538" y="282" text-anchor="middle" class="pill-text">.ttl → pySHACL</text>
+
+  <!-- Arrow 4: S4 -> 5. bind -->
+  <path d="M 1020 228 L 1020 326" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <rect x="968" y="256" width="104" height="20" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1"/>
+  <text x="1020" y="270" text-anchor="middle" class="pill-text">Tier-4 merge</text>
+
+  <!-- Stage 1: decl -->
+  <g id="stage-1">
+    <rect x="44" y="330" width="192" height="154" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="140" y="356" text-anchor="middle" class="box-title">1. decl</text>
+    <text x="140" y="376" text-anchor="middle" class="box-tag" fill="#6d28d9">Check 1 · Canonical</text>
+    <line x1="60" y1="388" x2="220" y2="388" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="140" y="410" text-anchor="middle" class="box-body">Strict YAML subset</text>
+    <text x="140" y="434" text-anchor="middle" class="box-body">RFC 8785 JSON + SHA</text>
+    <text x="140" y="458" text-anchor="middle" class="box-body">No floats or &gt; ±2^53</text>
+  </g>
+
+  <!-- Stage 2: build -->
+  <g id="stage-2">
+    <rect x="264" y="330" width="192" height="154" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="360" y="356" text-anchor="middle" class="box-title">2. build</text>
+    <text x="360" y="376" text-anchor="middle" class="box-tag" fill="#6d28d9">Checks 1–8 · Verify</text>
+    <line x1="280" y1="388" x2="440" y2="388" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="360" y="410" text-anchor="middle" class="box-body">pySHACL · taint · guard</text>
+    <text x="360" y="434" text-anchor="middle" class="box-body">Pflichten (Z3 + cvc5)</text>
+    <text x="360" y="458" text-anchor="middle" class="box-body">A-OB2/A-OB4 · OSCAL</text>
+  </g>
+
+  <!-- Stage 3: emit-schema -->
+  <g id="stage-3">
+    <rect x="484" y="330" width="192" height="154" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="580" y="356" text-anchor="middle" class="box-title">3. emit-schema</text>
+    <text x="580" y="376" text-anchor="middle" class="box-tag" fill="#6d28d9">SQL &amp; Catalog Emit</text>
+    <line x1="500" y1="388" x2="660" y2="388" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="580" y="410" text-anchor="middle" class="box-body">schema-bundle.json</text>
+    <text x="580" y="434" text-anchor="middle" class="box-body">PG18 migrationSql</text>
+    <text x="580" y="458" text-anchor="middle" class="box-body">FORCE RLS · C8 indexes</text>
+  </g>
+
+  <!-- Stage 4: lower -->
+  <g id="stage-4">
+    <rect x="704" y="330" width="192" height="154" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="800" y="356" text-anchor="middle" class="box-title">4. lower</text>
+    <text x="800" y="376" text-anchor="middle" class="box-tag" fill="#6d28d9">lower.py · Rights</text>
+    <line x1="720" y1="388" x2="880" y2="388" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="800" y="410" text-anchor="middle" class="box-body">authority.json → CEL</text>
+    <text x="800" y="434" text-anchor="middle" class="box-body">Map S/L/F/R/B/W rows</text>
+    <text x="800" y="458" text-anchor="middle" class="box-body">Drop A and L/alle</text>
+  </g>
+
+  <!-- Stage 5: bind -->
+  <g id="stage-5">
+    <rect x="924" y="330" width="192" height="154" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="1020" y="356" text-anchor="middle" class="box-title">5. bind</text>
+    <text x="1020" y="376" text-anchor="middle" class="box-tag" fill="#6d28d9">Checks 1, 6, 7, 9, 10</text>
+    <line x1="940" y1="388" x2="1100" y2="388" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="1020" y="410" text-anchor="middle" class="box-body">Merge Tier-4 + Helm</text>
+    <text x="1020" y="434" text-anchor="middle" class="box-body">Patch CONFIG_SLOT</text>
+    <text x="1020" y="458" text-anchor="middle" class="box-body">kernel-node check</text>
+  </g>
+
+  <!-- Stage-to-stage horizontal arrows -->
+  <line x1="236" y1="407" x2="260" y2="407" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <line x1="456" y1="407" x2="480" y2="407" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <line x1="676" y1="407" x2="700" y2="407" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <line x1="896" y1="407" x2="920" y2="407" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+
+  <!-- ===================================================================== -->
+  <!-- ROUTING CHANNEL 2: PIPELINE -> FAIL-CLOSED VERIFICATION WALL          -->
+  <!-- ===================================================================== -->
+
+  <!-- Arrow A: 3. emit-schema -> Left gate -->
+  <path d="M 550 484 L 550 524 L 200 524 L 200 552" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="294" y="514" width="162" height="20" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="375" y="528" text-anchor="middle" class="pill-text">migrationSql + catalogs</text>
+
+  <!-- Arrow B: 5. bind -> Center gate -->
+  <path d="M 960 484 L 960 524 L 580 524 L 580 552" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="694" y="514" width="152" height="20" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="770" y="528" text-anchor="middle" class="pill-text">CONFIG_SLOT .wasm</text>
+
+  <!-- Arrow C: 5. bind -> Right gate -->
+  <path d="M 1048 484 L 1048 552" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="986" y="510" width="124" height="20" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1048" y="524" text-anchor="middle" class="pill-text">Helm + manifests</text>
+
+  <!-- ===================================================================== -->
+  <!-- FAIL-CLOSED VERIFICATION WALL (RED)                                   -->
+  <!-- ===================================================================== -->
+
+  <g id="node-wall">
+    <rect x="24" y="556" width="1112" height="74" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="580" y="581" text-anchor="middle" class="wall-title">FAIL-CLOSED VERIFICATION WALL — ZERO PARTIAL ARTIFACTS ON ERROR</text>
+    <line x1="44" y1="592" x2="1116" y2="592" stroke="#fecaca" stroke-width="1"/>
+    <text x="200" y="614" text-anchor="middle" class="wall-body">guard · INV9-MULTI-WRITER · SPECTRE-TAINT</text>
+    <line x1="390" y1="600" x2="390" y2="621" stroke="#fca5a5" stroke-width="1"/>
+    <text x="580" y="614" text-anchor="middle" class="wall-body">verify_wasm.py (≤ 700 KiB · 0 imports · 4 ABI)</text>
+    <line x1="770" y1="600" x2="770" y2="621" stroke="#fca5a5" stroke-width="1"/>
+    <text x="960" y="614" text-anchor="middle" class="wall-body">kernel-node check · make determinism (SHA-256)</text>
+  </g>
+
+  <!-- Routing Channel 3: Verification Wall -> Band 3 Outputs -->
+  <line x1="200" y1="630" x2="200" y2="656" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <line x1="580" y1="630" x2="580" y2="656" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <line x1="960" y1="630" x2="960" y2="656" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 3: VERIFIED RUNTIME ARTIFACTS (GREEN)                            -->
+  <!-- ===================================================================== -->
+
+  <!-- Output 1: PostgreSQL 18 DDL -->
+  <g id="output-1">
+    <rect x="24" y="660" width="352" height="154" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="200" y="686" text-anchor="middle" class="box-title">PostgreSQL 18 DDL</text>
+    <text x="200" y="706" text-anchor="middle" class="box-tag" fill="#15803d">migrationSql · schema-bundle.json</text>
+    <line x1="42" y1="718" x2="358" y2="718" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="200" y="740" text-anchor="middle" class="box-body">FORCE RLS · 5 NOBYPASSRLS roles</text>
+    <text x="200" y="764" text-anchor="middle" class="box-body">siegel.siegel_ok · btree_gist · _id</text>
+    <text x="200" y="788" text-anchor="middle" class="box-body">C8 indexes · 6 synced catalogs</text>
+  </g>
+
+  <!-- Output 2: wasm-core/1 Carriers -->
+  <g id="output-2">
+    <rect x="404" y="660" width="352" height="154" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="580" y="686" text-anchor="middle" class="box-title">wasm-core/1 Carriers (17)</text>
+    <text x="580" y="706" text-anchor="middle" class="box-tag" fill="#15803d">Rust 1.99.1 · wasmtime 50.0.1 worker</text>
+    <line x1="422" y1="718" x2="738" y2="718" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="580" y="740" text-anchor="middle" class="box-body">≤ 700 KiB · zero host imports</text>
+    <text x="580" y="764" text-anchor="middle" class="box-body">ABI: memory, alloc, describe, decide</text>
+    <text x="580" y="788" text-anchor="middle" class="box-body">64p · 20M fuel · 1 s (prop.; def. 16p/100k)</text>
+  </g>
+
+  <!-- Output 3: 21 Bound Capabilities & Bundle -->
+  <g id="output-3">
+    <rect x="784" y="660" width="352" height="154" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="960" y="686" text-anchor="middle" class="box-title">21 Bound Capabilities &amp; Bundle</text>
+    <text x="960" y="706" text-anchor="middle" class="box-tag" fill="#15803d">4 dispatch/1 + 17 wasm-core/1 (1 unbound)</text>
+    <line x1="802" y1="718" x2="1118" y2="718" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="960" y="740" text-anchor="middle" class="box-body">enterprise.generated.yaml · budgets</text>
+    <text x="960" y="764" text-anchor="middle" class="box-body">org/applicability.json · org/bindings</text>
+    <text x="960" y="788" text-anchor="middle" class="box-body">adapters/ · schedulers/ (9) · bff/</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- LEGEND STRIP                                                          -->
+  <!-- ===================================================================== -->
+
+  <g id="legend">
+    <rect x="24" y="832" width="1112" height="34" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+    <rect x="96" y="842" width="14" height="14" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="118" y="853" class="legend-text">Tier-3 Authored Sources</text>
+
+    <rect x="302" y="842" width="14" height="14" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+    <text x="324" y="853" class="legend-text">Tier-4 Installation Inputs</text>
+
+    <rect x="514" y="842" width="14" height="14" rx="3" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="536" y="853" class="legend-text">Offline Compiler Stages</text>
+
+    <rect x="720" y="842" width="14" height="14" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+    <text x="742" y="853" class="legend-text">Fail-Closed Gates</text>
+
+    <rect x="894" y="842" width="14" height="14" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="916" y="853" class="legend-text">Verified Runtime Outputs</text>
+  </g>
+</svg>

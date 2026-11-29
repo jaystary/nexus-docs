@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 864" width="1120" height="864" role="img" aria-labelledby="fig04-title fig04-desc">
+  <title id="fig04-title">Figure 04: Durable Lauf Lifecycle, Gate Passage, and Hold Pauses</title>
+  <desc id="fig04-desc">Durable Lauf journal-folded state machine (7 phases grouped into 5 stage nodes), RiskClass 0-3 Gate, Hold v1/v2 and planned Hold v3 WebAuthn HTTP path with Vier-Augen separation of duties, Dual-Clock isolation, and Mode A/C containment.</desc>
+
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      }
+      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12px; font-weight: 400; fill: #475569; }
+      .band-hdr { font-size: 11.5px; font-weight: 700; fill: #334155; letter-spacing: 0.4px; }
+      .band-meta { font-size: 11.5px; font-weight: 500; fill: #475569; }
+      .box-title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .box-title-red { font-size: 13.5px; font-weight: 700; fill: #991b1b; }
+      .box-code-blue { font-size: 12px; font-weight: 600; fill: #1d4ed8; }
+      .box-code-amber { font-size: 12px; font-weight: 600; fill: #b45309; }
+      .box-code-green { font-size: 12px; font-weight: 600; fill: #15803d; }
+      .box-code-red { font-size: 12px; font-weight: 600; fill: #dc2626; }
+      .sub { font-size: 11.5px; font-weight: 400; fill: #475569; }
+      .body { font-size: 11.5px; font-weight: 400; fill: #334155; }
+      .body-red { font-size: 11.5px; font-weight: 600; fill: #b91c1c; }
+      .pill-blue { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .pill-purple { font-size: 11.5px; font-weight: 600; fill: #6d28d9; }
+      .pill-amber { font-size: 11.5px; font-weight: 600; fill: #b45309; }
+      .pill-green { font-size: 11.5px; font-weight: 600; fill: #15803d; }
+      .pill-red { font-size: 11.5px; font-weight: 700; fill: #b91c1c; }
+      .legend-txt { font-size: 11.5px; font-weight: 500; fill: #334155; }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background & Border -->
+  <rect width="100%" height="100%" fill="#ffffff" rx="10"/>
+  <rect x="1" y="1" width="1118" height="862" fill="none" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="4" height="40" rx="2" fill="#2563eb"/>
+  <text x="38" y="36" class="title">Figure 04: Durable Lauf Lifecycle, Gate Passage, and Hold Pauses</text>
+  <text x="38" y="56" class="subtitle">Journal-folded state machine (7 phases grouped into 5 nodes), RiskClass 0–3 Gate, Vier-Augen SoD, Dual-Clock, and Mode A/C</text>
+  <line x1="24" y1="68" x2="1096" y2="68" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 1: DURABLE LAUF STATE MACHINE                                    -->
+  <!-- ===================================================================== -->
+  <rect x="24" y="78" width="1072" height="178" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="98" class="band-hdr">1. DURABLE LAUF LIFECYCLE (7 PHASES IN 5 VISUAL STAGES)</text>
+  <text x="1080" y="98" text-anchor="end" class="band-meta">CAS: UNIQUE (chain, chain_seq) · Crash recovery folds 1..head through pending</text>
+
+  <!-- Wait/Inline -> Decide feedback loop -->
+  <path d="M 566 138 L 566 118 L 338 118 L 338 136" fill="none" stroke="#d97706" stroke-width="1.7" marker-end="url(#arrow-amber)"/>
+  <rect x="372" y="107" width="160" height="22" rx="11" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
+  <text x="452" y="122" text-anchor="middle" class="pill-amber">ereignis.zugestellt</text>
+
+  <!-- Node 1: Begin -->
+  <rect x="40" y="138" width="166" height="100" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="123" y="164" text-anchor="middle" class="box-title">1. Begin</text>
+  <text x="123" y="190" text-anchor="middle" class="box-code-blue">lauf.begonnen</text>
+  <text x="123" y="214" text-anchor="middle" class="sub">Pins epoch &amp; Task</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="206" y1="188" x2="233" y2="188" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Node 2: Decide -->
+  <rect x="236" y="138" width="204" height="100" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="338" y="164" text-anchor="middle" class="box-title">2. Decide</text>
+  <text x="338" y="190" text-anchor="middle" class="box-code-blue">aufruf.entschieden</text>
+  <text x="338" y="214" text-anchor="middle" class="sub">dispatch/1 · wasm-core/1</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="440" y1="188" x2="467" y2="188" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Node 3: Wait / Inline -->
+  <rect x="470" y="138" width="192" height="100" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="566" y="164" text-anchor="middle" class="box-title">3. Wait / Inline</text>
+  <text x="566" y="190" text-anchor="middle" class="box-code-amber">wartet · read · batch</text>
+  <text x="566" y="214" text-anchor="middle" class="sub">Inbox &lt;= 128 · A9 auth</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="662" y1="188" x2="689" y2="188" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Node 4: Effect Passage (X4) -->
+  <rect x="692" y="138" width="212" height="100" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="798" y="164" text-anchor="middle" class="box-title">4. Effect (X4)</text>
+  <text x="798" y="190" text-anchor="middle" class="box-code-blue">wirkung.beabsichtigt</text>
+  <text x="798" y="214" text-anchor="middle" class="sub">wirkung.versucht CAS</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="904" y1="188" x2="931" y2="188" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <!-- Node 5: End / Stop -->
+  <rect x="934" y="138" width="146" height="100" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="1007" y="164" text-anchor="middle" class="box-title">5. End / Stop</text>
+  <text x="1007" y="190" text-anchor="middle" class="box-code-green">lauf.beendet</text>
+  <text x="1007" y="214" text-anchor="middle" class="sub">or lauf.gestoppt</text>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 2: GATE & RISK CLASSES 0-3  +  HOLD v1/v2/v3 & VIER-AUGEN SoD    -->
+  <!-- ===================================================================== -->
+
+  <!-- Panel 2A Container -->
+  <rect x="24" y="308" width="402" height="284" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="328" class="band-hdr">2A. GATE &amp; RISK CLASSES 0–3</text>
+
+  <!-- Node 6: Gate Policy Evaluator -->
+  <rect x="40" y="338" width="370" height="100" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="225" y="362" text-anchor="middle" class="box-title">Gate Evaluator (CEL, F1–F4 · No AI)</text>
+  <text x="225" y="385" text-anchor="middle" class="sub">Grades act, use, release, fork, mode (Inv. 5)</text>
+  <rect x="50" y="401" width="174" height="24" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1"/>
+  <text x="137" y="417" text-anchor="middle" class="pill-green">Offen: gate.entschieden</text>
+  <rect x="234" y="401" width="166" height="24" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+  <text x="317" y="417" text-anchor="middle" class="pill-red">Error/miss: Verletzt</text>
+
+  <!-- Arrow Node 6 -> Node 7 (classify) -->
+  <line x1="225" y1="438" x2="225" y2="459" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
+  <text x="235" y="454" class="sub">classify()</text>
+
+  <!-- Node 7: Risk Classes 0-3 Card -->
+  <rect x="40" y="462" width="370" height="114" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+  <!-- Row C0 -->
+  <rect x="50" y="471" width="32" height="20" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1"/>
+  <text x="66" y="485" text-anchor="middle" class="pill-green">C0</text>
+  <text x="92" y="485" class="body">Reversible · standing consent (O21–O24)</text>
+  <!-- Row C1 -->
+  <rect x="50" y="497" width="32" height="20" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <text x="66" y="511" text-anchor="middle" class="pill-blue">C1</text>
+  <text x="92" y="511" class="body">Undo window · reviewed release consent</text>
+  <!-- Row C2 -->
+  <rect x="50" y="523" width="32" height="20" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
+  <text x="66" y="537" text-anchor="middle" class="pill-amber">C2</text>
+  <text x="92" y="537" class="body">Write / fork / unknown (F3) · Vier-Augen</text>
+  <!-- Row C3 -->
+  <rect x="50" y="549" width="32" height="20" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+  <text x="66" y="563" text-anchor="middle" class="pill-red">C3</text>
+  <text x="92" y="563" class="body">Kernel / Gate keys · Strict Vier-Augen</text>
+
+  <!-- Panel 2B Container -->
+  <rect x="478" y="308" width="618" height="284" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="494" y="328" class="band-hdr">2B. HOLD v1/v2 &amp; PLANNED v3</text>
+  <text x="1080" y="328" text-anchor="end" class="band-hdr">VIER-AUGEN · ATOMIC</text>
+
+  <!-- Node 8: Hold v1/v2 (live) + v3 WebAuthn (dashed inner planned box) -->
+  <rect x="494" y="338" width="348" height="114" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="668" y="360" text-anchor="middle" class="box-title">Hold v1/v2 (live) &amp; Hold v3 (library only)</text>
+  <text x="508" y="381" class="body">• v1/v2 (GO-5): Byte-stable + N11c; Phase-1 reviewId</text>
+  <rect x="504" y="391" width="328" height="54" rx="5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="514" y="408" class="pill-purple">v3 WebAuthn (N65a, planned HTTP · I/O shell):</text>
+  <text x="514" y="425" class="body">require_uv = (risk_class &gt;= 2 || four_eyes)</text>
+  <text x="514" y="440" class="sub">Dynamic linking · 6 dispositions · rev bump</text>
+
+  <!-- Arrow Node 8 -> Node 9 -->
+  <line x1="668" y1="452" x2="668" y2="473" stroke="#7c3aed" stroke-width="1.7" marker-end="url(#arrow-purple)"/>
+
+  <!-- Node 9: Vier-Augen SoD (live) & Cohort Guard (N65b lib, no HTTP route yet) -->
+  <rect x="494" y="476" width="348" height="100" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="668" y="500" text-anchor="middle" class="box-title">Vier-Augen SoD &amp; Cohort (N65b)</text>
+  <text x="508" y="523" class="body">• Live SoD: bans starter, parent use, forker</text>
+  <text x="508" y="544" class="sub">• Cohort (lib, no HTTP): hold.kohorte.erweitert</text>
+  <text x="508" y="565" class="sub">• QueueCapacity (lib) → DeferredQueueFull</text>
+
+  <!-- Arrow Node 9 -> Node 10 -->
+  <line x1="842" y1="526" x2="863" y2="526" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <!-- Node 10: Atomic Answer Commit -->
+  <rect x="866" y="338" width="214" height="238" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="973" y="366" text-anchor="middle" class="box-title">Atomic Answer</text>
+  <rect x="899" y="378" width="148" height="22" rx="11" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="973" y="393" text-anchor="middle" class="pill-green">First-Winner CAS</text>
+  <line x1="884" y1="414" x2="1062" y2="414" stroke="#bbf7d0" stroke-width="1.2"/>
+  <text x="882" y="436" class="body">• frage.beantwortet</text>
+  <text x="882" y="459" class="sub">• webauthn.verwendet (plan)</text>
+  <text x="882" y="482" class="body">• Hold &amp; Run chains</text>
+  <text x="882" y="505" class="body">• Late: hold-answered</text>
+  <text x="882" y="528" class="body">• Stale: hold-superseded</text>
+  <text x="882" y="551" class="body">• BetrVG date-only UTC</text>
+
+  <!-- Horizontal Arrow Gate (2A) -> Hold (2B) -->
+  <line x1="410" y1="396" x2="491" y2="396" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-purple)"/>
+  <rect x="427" y="358" width="50" height="32" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.1" stroke-dasharray="4,2"/>
+  <text x="452" y="372" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6d28d9">v3 plan</text>
+  <text x="452" y="384" text-anchor="middle" font-size="8.5" fill="#475569">C2+||SoD</text>
+
+  <!-- Inter-band Vertical Arrows (Band 1 <-> Band 2) drawn on top of containers -->
+  <!-- Arrow 1: Decide -> Gate -->
+  <line x1="338" y1="238" x2="338" y2="335" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="266" y="271" width="144" height="22" rx="11" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="338" y="286" text-anchor="middle" class="pill-blue">act / use / fork</text>
+
+  <!-- Arrow 2: Effect -> Hold -->
+  <line x1="720" y1="238" x2="720" y2="335" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="654" y="271" width="132" height="22" rx="11" fill="#ffffff" stroke="#7c3aed" stroke-width="1"/>
+  <text x="720" y="286" text-anchor="middle" class="pill-purple">consent / unklar</text>
+
+  <!-- Arrow 3: Atomic Answer -> Effect -->
+  <line x1="884" y1="338" x2="884" y2="241" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="812" y="271" width="144" height="22" rx="11" fill="#ffffff" stroke="#16a34a" stroke-width="1"/>
+  <text x="884" y="286" text-anchor="middle" class="pill-green">frage.beantwortet</text>
+
+  <!-- ===================================================================== -->
+  <!-- INTER-BAND GUARDRAIL INDICATORS (BAND 3 -> BAND 2)                    -->
+  <!-- ===================================================================== -->
+  <line x1="360" y1="624" x2="360" y2="595" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-green)"/>
+  <text x="370" y="613" class="pill-green">Key windows &amp; epoch freshness</text>
+
+  <line x1="878" y1="624" x2="878" y2="595" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+  <text x="888" y="613" class="pill-red">Mode C blocks AI · Gate exits</text>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 3: DUAL-CLOCK SEPARATION (N61) & MODE A/C CONTAINMENT (N29/N65d) -->
+  <!-- ===================================================================== -->
+
+  <!-- Panel 3A: Dual-Clock Separation -->
+  <rect x="24" y="624" width="522" height="184" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="644" class="band-hdr">3A. DUAL-CLOCK SEPARATION (N61 — HARD WALL)</text>
+
+  <!-- Node 11: BusinessClock -->
+  <rect x="40" y="656" width="218" height="136" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="149" y="680" text-anchor="middle" class="box-title">BusinessClock</text>
+  <text x="149" y="700" text-anchor="middle" class="box-code-amber">SimClock only in bau / exp</text>
+  <text x="52" y="726" class="body">• Deadlines &amp; day_boundary</text>
+  <text x="52" y="748" class="body">• Timers in (due, chain)</text>
+  <text x="52" y="770" class="body-red">• prod + sim → Boot block</text>
+
+  <!-- Hard Wall Barrier between clocks -->
+  <line x1="285" y1="656" x2="285" y2="792" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
+  <rect x="261" y="713" width="48" height="22" rx="11" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="285" y="728" text-anchor="middle" class="pill-red">WALL</text>
+
+  <!-- Node 12: SecurityClock -->
+  <rect x="312" y="656" width="218" height="136" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="421" y="680" text-anchor="middle" class="box-title">SecurityClock</text>
+  <text x="421" y="700" text-anchor="middle" class="box-code-green">Real SystemClock Only</text>
+  <text x="324" y="726" class="body">• JWT exp/nbf &amp; SPIFFE</text>
+  <text x="324" y="748" class="body">• Key windows &amp; epoch age</text>
+  <text x="324" y="770" class="body">• Mode C latch &amp; N65d exit</text>
+
+  <!-- Panel 3B: Mode A/C Containment -->
+  <rect x="574" y="624" width="522" height="184" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="590" y="644" class="band-hdr">3B. MODE A/C CONTAINMENT &amp; INCIDENT EXIT (N29, N65d)</text>
+
+  <!-- Node 13: Mode A / Mode B -->
+  <rect x="590" y="656" width="182" height="100" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="681" y="682" text-anchor="middle" class="box-title">Mode A / Mode B</text>
+  <text x="681" y="706" text-anchor="middle" class="box-code-blue">AI active / restricted</text>
+  <text x="681" y="730" text-anchor="middle" class="sub">agent-step + fallback</text>
+
+  <!-- Failure Latch Arrow Mode A/B -> Mode C -->
+  <line x1="772" y1="714" x2="869" y2="714" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <rect x="774" y="675" width="94" height="32" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+  <text x="821" y="689" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">3 fails / 90 s</text>
+  <text x="821" y="702" text-anchor="middle" font-size="9.5" fill="#991b1b">(proposal)</text>
+  <text x="821" y="734" text-anchor="middle" class="body-red">or corrupt</text>
+
+  <!-- Node 14: Mode C Containment -->
+  <rect x="872" y="656" width="208" height="100" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="976" y="682" text-anchor="middle" class="box-title-red">Mode C (CLOSED)</text>
+  <text x="976" y="706" text-anchor="middle" class="box-code-red">Zero AI ports (Inv. 8)</text>
+  <text x="976" y="730" text-anchor="middle" class="sub">modus.ausgefallen · H0 runs</text>
+
+  <!-- N65d Gated Return Path Mode C -> Mode A/B -->
+  <path d="M 976 756 L 976 784 L 681 784 L 681 759" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="710" y="773" width="236" height="22" rx="11" fill="#ffffff" stroke="#16a34a" stroke-width="1"/>
+  <text x="828" y="788" text-anchor="middle" class="pill-green">N65d: signed incident_resolution</text>
+
+  <!-- ===================================================================== -->
+  <!-- LEGEND STRIP                                                          -->
+  <!-- ===================================================================== -->
+  <rect x="24" y="820" width="1072" height="30" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <rect x="40" y="828" width="14" height="14" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="60" y="839" class="legend-txt">Lauf &amp; Gate</text>
+
+  <rect x="160" y="828" width="14" height="14" rx="3" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="180" y="839" class="legend-txt">Hold v1/v2</text>
+
+  <rect x="274" y="828" width="14" height="14" rx="3" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="4,2"/>
+  <text x="294" y="839" class="legend-txt">Planned HTTP (Hold v3 WebAuthn)</text>
+
+  <rect x="520" y="828" width="14" height="14" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="540" y="839" class="legend-txt">Wait, C2, SoD, SimClock</text>
+
+  <rect x="706" y="828" width="14" height="14" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.3"/>
+  <text x="726" y="839" class="legend-txt">Commit &amp; SecurityClock</text>
+
+  <rect x="892" y="828" width="14" height="14" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="912" y="839" class="legend-txt">Hard Block, C3, Mode C</text>
+</svg>

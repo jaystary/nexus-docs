@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 710" width="1180" height="710" role="img" aria-labelledby="fig02-title fig02-desc">
+  <title id="fig02-title">Figure 02: End-to-End Request Paths, Authority Checks, and Cryptographic Evidence Chain</title>
+  <desc id="fig02-desc">Traces two ingress lanes: Browser through apps-login into BFF, and CLI and MCP through agentgateway and apps/mcp into BFF, then into kernel-node, schema-pg-adapter, PG18 FORCE RLS, kern.journal, S3 WORM, C2SP checkpoints, and declared off-host replay-verifier.</desc>
+
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  </style>
+
+  <!-- Clean light publication canvas -->
+  <rect x="0" y="0" width="1180" height="710" fill="#ffffff" rx="10"/>
+  <rect x="1" y="1" width="1178" height="708" fill="none" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+
+  <!-- Header -->
+  <text x="24" y="34" font-size="18" font-weight="700" fill="#0f172a">Figure 02: End-to-End Request Paths, Authority Checks, and Cryptographic Evidence Chain</text>
+  <text x="24" y="54" font-size="12" fill="#475569">Two ingress lanes (Browser → apps-login → BFF; Agent/CLI → agentgateway → apps/mcp → BFF) into kernel-node, PG18 RLS, and evidence</text>
+  <line x1="22" y1="65" x2="1158" y2="65" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Subtle Plane Lane Headers -->
+  <text x="309" y="81" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.8" fill="#1d4ed8">PRESENTATION &amp; EDGE INGRESS</text>
+  <line x1="22" y1="87" x2="596" y2="87" stroke="#bfdbfe" stroke-width="2"/>
+
+  <text x="786" y="81" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.8" fill="#6d28d9">AUTHORITY &amp; EXECUTION CORE</text>
+  <line x1="686" y1="87" x2="886" y2="87" stroke="#ddd6fe" stroke-width="2"/>
+
+  <text x="1070" y="81" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.8" fill="#b45309">SEALED STORAGE PLANE</text>
+  <line x1="982" y1="87" x2="1158" y2="87" stroke="#fde68a" stroke-width="2"/>
+
+  <!-- ===================================================================== -->
+  <!-- ROW 1: END-TO-END REQUEST & AUTHORITY SPINE (LEFT TO RIGHT)           -->
+  <!-- ===================================================================== -->
+
+  <!-- Col 1a: Browser (Werkbank) -->
+  <g id="node-browser">
+    <rect x="22" y="102" width="178" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="111" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Browser (Werkbank)</text>
+    <text x="111" y="156" text-anchor="middle" font-size="11.5" fill="#334155">PKCE · First-party</text>
+    <text x="111" y="178" text-anchor="middle" font-size="11.5" fill="#475569">RiskClass 2/3 Holds</text>
+  </g>
+
+  <!-- Col 1b: CLI (nexus) & MCP -->
+  <g id="node-cli-mcp">
+    <rect x="22" y="226" width="178" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="111" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">CLI (nexus) &amp; MCP</text>
+    <text x="111" y="280" text-anchor="middle" font-size="11.5" fill="#334155">10 meta-tools · PKCE</text>
+    <text x="111" y="302" text-anchor="middle" font-size="11.5" fill="#475569">RiskClass 0/1 · RFC 8705</text>
+  </g>
+
+  <!-- Arrows: Col 1 -> Col 2 (two distinct lanes) -->
+  <line x1="200" y1="152" x2="228" y2="152" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="200" y1="276" x2="228" y2="276" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Col 2a: Browser Lane (apps-login) -->
+  <g id="node-apps-login">
+    <rect x="230" y="102" width="150" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="305" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">apps-login</text>
+    <text x="305" y="150" text-anchor="middle" font-size="11" fill="#334155">oauth2-proxy v7.15.6</text>
+    <text x="305" y="170" text-anchor="middle" font-size="11" fill="#334155">PKCE S256 · cookie</text>
+    <text x="305" y="190" text-anchor="middle" font-size="11" fill="#1e40af">Browser HTTPS lane</text>
+  </g>
+
+  <!-- Col 2b: Agent / CLI Gateway -->
+  <g id="node-agentgateway">
+    <rect x="230" y="226" width="150" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="305" y="250" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">agentgateway</text>
+    <text x="305" y="272" text-anchor="middle" font-size="11" fill="#334155">v1.7.0 · JWKS</text>
+    <text x="305" y="292" text-anchor="middle" font-size="11" fill="#334155">RFC 9728 · /mcp</text>
+    <text x="305" y="312" text-anchor="middle" font-size="11" fill="#1e40af">Scrubs auth headers</text>
+  </g>
+
+  <!-- Arrows: Col 2a -> Col 3a (BFF) & Col 2b -> Col 3b (apps/mcp) -->
+  <line x1="380" y1="152" x2="432" y2="152" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="406" y="143" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e40af">HTTPS</text>
+
+  <line x1="380" y1="276" x2="432" y2="276" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="415" y="267" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e40af">/mcp</text>
+
+  <!-- Col 3a: BFF (apps/bff) + Check 1 -->
+  <g id="node-bff">
+    <rect x="434" y="102" width="162" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <!-- Check 1 Badge -->
+    <rect x="446" y="89" width="138" height="22" rx="11" fill="#16a34a"/>
+    <text x="515" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">① OIDC Exchange</text>
+    <text x="515" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">BFF (apps/bff)</text>
+    <text x="515" y="150" text-anchor="middle" font-size="11" fill="#334155">34 routes · loopback UI</text>
+    <text x="515" y="168" text-anchor="middle" font-size="11" fill="#334155">Zero shadow · CSRF</text>
+    <rect x="446" y="176" width="138" height="20" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+    <text x="515" y="190" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b91c1c">Decides zero rights</text>
+  </g>
+
+  <!-- Col 3b: apps/mcp (Streamable HTTP -> dials BFF -bff) -->
+  <g id="node-mcp">
+    <rect x="434" y="236" width="162" height="90" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="515" y="257" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">apps/mcp (10 tools)</text>
+    <text x="515" y="276" text-anchor="middle" font-size="10.5" fill="#334155">RFC 8705 cnf.x5t#S256</text>
+    <text x="515" y="294" text-anchor="middle" font-size="10.5" fill="#334155">0 Hold ans · 0 RiskClass 2/3</text>
+    <rect x="446" y="302" width="138" height="18" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+    <text x="515" y="314.5" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">CLI never dials BFF</text>
+  </g>
+
+  <!-- Upward arrow: apps/mcp -> BFF (-bff required) -->
+  <line x1="492" y1="236" x2="492" y2="205" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="434" y="209" width="116" height="20" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="492" y="222.5" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">-bff (cnf.x5t#S256)</text>
+
+  <!-- Arrow: Col 3a (BFF) -> Col 4 (kernel-node) -->
+  <line x1="596" y1="152" x2="684" y2="152" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="600" y="114" width="82" height="32" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="641" y="128" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">Bearer JWT</text>
+  <text x="641" y="141" text-anchor="middle" font-size="10.5" fill="#334155">only</text>
+
+  <rect x="600" y="164" width="82" height="34" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="641" y="179" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">401 blocks</text>
+  <text x="641" y="192" text-anchor="middle" font-size="10.5" fill="#991b1b">caller-both</text>
+
+  <!-- Col 4: kernel-node & kernel-core + Check 2 -->
+  <g id="node-kernel">
+    <rect x="686" y="106" width="200" height="216" rx="9" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+    <!-- Check 2 Badge -->
+    <rect x="704" y="93" width="164" height="24" rx="12" fill="#16a34a"/>
+    <text x="786" y="109" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">② Live authorize (A9)</text>
+
+    <text x="786" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">kernel-node</text>
+    <text x="786" y="158" text-anchor="middle" font-size="11.5" fill="#475569">51 routes · Pure core + I/O shell</text>
+
+    <!-- Inner Card A: kernel-core::authorize -->
+    <rect x="699" y="170" width="174" height="58" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2"/>
+    <text x="786" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">kernel-core::authorize</text>
+    <text x="786" y="214" text-anchor="middle" font-size="11.5" fill="#334155">RBAC · OrgUnit · 403</text>
+
+    <!-- Inner Card B: Lauf, Gate, Hold -->
+    <rect x="699" y="240" width="174" height="68" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2"/>
+    <text x="786" y="261" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">Lauf · Gate · Hold</text>
+    <text x="786" y="280" text-anchor="middle" font-size="11.5" fill="#334155">RiskClass 0–3 · Regeln</text>
+    <text x="786" y="298" text-anchor="middle" font-size="11.5" fill="#475569">Vier-Augen · Ed25519</text>
+  </g>
+
+  <!-- Arrow: Col 4 -> Col 5 -->
+  <line x1="886" y1="214" x2="980" y2="214" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <rect x="890" y="164" width="88" height="36" rx="5" fill="#ffffff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="934" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5b21b6">SPIFFE mTLS</text>
+  <text x="934" y="193" text-anchor="middle" font-size="11.5" fill="#334155">HTTP/2 (h2)</text>
+
+  <rect x="890" y="228" width="88" height="36" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="934" y="243" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">C4 &amp; Gate</text>
+  <text x="934" y="257" text-anchor="middle" font-size="11.5" fill="#166534">receipt</text>
+
+  <!-- Col 5: schema-pg-adapter + Check 3 -->
+  <g id="node-adapter">
+    <rect x="982" y="124" width="176" height="180" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <!-- Check 3 Badge -->
+    <rect x="998" y="111" width="144" height="24" rx="12" fill="#16a34a"/>
+    <text x="1070" y="127" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">③ Receipt &amp; Seal</text>
+    <text x="1070" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">schema-pg-adapter</text>
+    <text x="1070" y="182" text-anchor="middle" font-size="11.5" fill="#334155">Checks C4 &amp; Ed25519</text>
+    <text x="1070" y="204" text-anchor="middle" font-size="11.5" fill="#334155">Opens SealedTx</text>
+    <text x="1070" y="226" text-anchor="middle" font-size="11.5" fill="#334155">HMAC-SHA-256 ctx</text>
+    <text x="1070" y="248" text-anchor="middle" font-size="11.5" fill="#475569">stmt_cache = 0</text>
+    <rect x="998" y="266" width="144" height="24" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+    <text x="1070" y="282" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">30s BINDING_V2 (prop.)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- MIDDLE CHANNEL: TRUST INPUTS, JOURNAL APPEND, AND SEALED TX           -->
+  <!-- ===================================================================== -->
+
+  <!-- Keycloak -> Callers (OIDC PKCE) -->
+  <path d="M 250 398 V 364 H 111 V 328" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-green)"/>
+  <rect x="141" y="353" width="78" height="22" rx="4" fill="#ffffff" stroke="#86efac" stroke-width="1"/>
+  <text x="180" y="368" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">OIDC PKCE</text>
+
+  <!-- Keycloak -> agentgateway (JWKS) -->
+  <line x1="305" y1="398" x2="305" y2="328" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-green)"/>
+  <rect x="279" y="353" width="52" height="22" rx="4" fill="#ffffff" stroke="#86efac" stroke-width="1"/>
+  <text x="305" y="368" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">JWKS</text>
+
+  <!-- Keycloak -> BFF (RFC 8693, planar corridor below apps/mcp and up x=618 -> BFF bottom) -->
+  <path d="M 364 398 V 340 H 618 V 216 H 556 V 204" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-green)"/>
+  <rect x="358" y="345" width="70" height="22" rx="4" fill="#ffffff" stroke="#86efac" stroke-width="1"/>
+  <text x="393" y="360" text-anchor="middle" font-size="11" font-weight="600" fill="#15803d">RFC 8693</text>
+
+  <!-- SPIRE -> BFF (X.509-SVID, planar outer corridor y=356 -> x=652 -> y=209 -> BFF bottom-right) -->
+  <path d="M 548 398 V 356 H 652 V 209 H 582 V 204" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-green)"/>
+  <rect x="615" y="266" width="70" height="22" rx="4" fill="#ffffff" stroke="#86efac" stroke-width="1"/>
+  <text x="650" y="281" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803d">X.509-SVID</text>
+
+  <!-- SPIRE -> kernel-node (Workload SVID) -->
+  <path d="M 578 398 V 368 H 722 V 324" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-green)"/>
+  <rect x="600" y="360" width="100" height="22" rx="4" fill="#ffffff" stroke="#86efac" stroke-width="1"/>
+  <text x="650" y="375" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">Workload SVID</text>
+
+  <!-- kernel-node -> kern.journal & WORM -->
+  <line x1="806" y1="322" x2="806" y2="396" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <rect x="752" y="347" width="108" height="24" rx="4" fill="#ffffff" stroke="#f59e0b" stroke-width="1"/>
+  <text x="806" y="363" text-anchor="middle" font-size="11.5" font-weight="600" fill="#92400e">CAS · RFC 8785</text>
+
+  <!-- schema-pg-adapter -> PG18 FORCE RLS -->
+  <line x1="1070" y1="304" x2="1070" y2="396" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <rect x="1000" y="330" width="140" height="36" rx="5" fill="#ffffff" stroke="#f59e0b" stroke-width="1"/>
+  <text x="1070" y="345" text-anchor="middle" font-size="11.5" font-weight="600" fill="#92400e">PgBouncer (tx)</text>
+  <text x="1070" y="359" text-anchor="middle" font-size="11" fill="#78350f">BINDING_V2 (30s, prop.)</text>
+
+  <!-- ===================================================================== -->
+  <!-- ROW 2: FAIL-CLOSED WALLS, IDENTITY TRUST ROOT, AND PERSISTENCE        -->
+  <!-- ===================================================================== -->
+
+  <!-- Col 1, Row 2: Fail-Closed Walls -->
+  <g id="node-fail-closed">
+    <rect x="22" y="398" width="178" height="126" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="111" y="426" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">Fail-Closed Walls</text>
+    <text x="38" y="452" font-size="11.5" fill="#7f1d1d">• 401 OIDC + mTLS mix</text>
+    <text x="38" y="476" font-size="11.5" fill="#7f1d1d">• 403 default deny (A9)</text>
+    <text x="38" y="500" font-size="11.5" fill="#7f1d1d">• Mode C: zero AI ports</text>
+  </g>
+
+  <!-- Col 2, Row 2: Keycloak (OIDC) -->
+  <g id="node-keycloak">
+    <rect x="227" y="398" width="156" height="126" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="305" y="426" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Keycloak (OIDC)</text>
+    <text x="305" y="452" text-anchor="middle" font-size="11.5" fill="#334155">Per-Stream aud</text>
+    <text x="305" y="476" text-anchor="middle" font-size="11.5" fill="#334155">RFC 8693 exchange</text>
+    <text x="305" y="500" text-anchor="middle" font-size="11.5" fill="#475569">PKCE S256 · JWKS</text>
+  </g>
+
+  <!-- Col 3, Row 2: SPIRE (SPIFFE) -->
+  <g id="node-spire">
+    <rect x="434" y="398" width="162" height="126" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="515" y="426" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">SPIRE (SPIFFE)</text>
+    <text x="515" y="452" text-anchor="middle" font-size="11.5" fill="#334155">Rotating SVIDs</text>
+    <text x="515" y="476" text-anchor="middle" font-size="11.5" fill="#334155">X.509 TLS 1.3 mTLS</text>
+    <text x="515" y="500" text-anchor="middle" font-size="11.5" fill="#475569">Workload identities</text>
+  </g>
+
+  <!-- Col 4, Row 2: kern.journal & WORM -->
+  <g id="node-journal">
+    <rect x="686" y="398" width="200" height="126" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="786" y="426" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">kern.journal &amp; WORM</text>
+    <text x="786" y="452" text-anchor="middle" font-size="11.5" fill="#334155">Append-only PG18 CAS</text>
+    <text x="786" y="476" text-anchor="middle" font-size="11.5" fill="#334155">RFC 8785 hash chain</text>
+    <text x="786" y="500" text-anchor="middle" font-size="11.5" fill="#475569">S3 WORM Object Lock</text>
+  </g>
+
+  <!-- Col 5, Row 2: PG18 FORCE RLS -->
+  <g id="node-pg18">
+    <rect x="982" y="398" width="176" height="138" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="1070" y="423" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">PG18 FORCE RLS</text>
+    <text x="1070" y="446" text-anchor="middle" font-size="11.5" fill="#334155">Bestand domain store</text>
+    <text x="1070" y="468" text-anchor="middle" font-size="11.5" fill="#334155">InitPlan HMAC decode</text>
+    <text x="1070" y="490" text-anchor="middle" font-size="11.5" fill="#475569">einzel · Art. 9 guard</text>
+    <rect x="998" y="502" width="144" height="24" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="1070" y="518" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">Zero BYPASSRLS</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- ROW 3: CRYPTOGRAPHIC EVIDENCE CHAIN & LEGEND STRIP                    -->
+  <!-- ===================================================================== -->
+
+  <!-- Arrow: kern.journal & WORM -> C2SP Checkpoints -->
+  <line x1="786" y1="524" x2="786" y2="582" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="746" y="542" width="80" height="22" rx="4" fill="#ffffff" stroke="#86efac" stroke-width="1"/>
+  <text x="786" y="557" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">RFC 6962</text>
+
+  <!-- Col 4, Row 3: C2SP Checkpoints -->
+  <g id="node-c2sp">
+    <rect x="686" y="584" width="200" height="100" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="786" y="611" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">C2SP Checkpoints</text>
+    <text x="786" y="633" text-anchor="middle" font-size="11" fill="#334155">Three-line tlog note · KMS Ed25519</text>
+    <text x="786" y="655" text-anchor="middle" font-size="10.5" fill="#15803d">Probed 125cc96f; 4b87c62 unprobed</text>
+  </g>
+
+  <!-- Arrow: C2SP Checkpoints -> replay-verifier -->
+  <line x1="886" y1="638" x2="980" y2="638" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-green)"/>
+  <rect x="894" y="596" width="80" height="34" rx="5" fill="#ffffff" stroke="#86efac" stroke-width="1"/>
+  <text x="934" y="610" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">Cosign &amp;</text>
+  <text x="934" y="624" text-anchor="middle" font-size="11.5" fill="#166534">replay</text>
+
+  <!-- Col 5, Row 3: replay-verifier (Declared / Wave 4) -->
+  <g id="node-replay">
+    <rect x="982" y="584" width="176" height="100" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="6,4"/>
+    <text x="1070" y="611" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">replay-verifier</text>
+    <text x="1070" y="633" text-anchor="middle" font-size="11" fill="#334155">Off-host AWS (D17) · SCITT</text>
+    <text x="1070" y="655" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803d">Declared · offline (Wave 4)</text>
+  </g>
+
+  <!-- Legend Strip (Bottom Left) -->
+  <g id="legend">
+    <rect x="22" y="584" width="644" height="100" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="38" y="605" font-size="11.5" font-weight="700" fill="#334155">LEGEND</text>
+
+    <!-- Row 1 of Legend -->
+    <rect x="38" y="618" width="14" height="14" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+    <text x="58" y="629" font-size="11.5" fill="#334155">Presentation &amp; Ingress</text>
+
+    <rect x="204" y="618" width="14" height="14" rx="3" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.3"/>
+    <text x="224" y="629" font-size="11.5" fill="#334155">Kernel Core</text>
+
+    <rect x="314" y="618" width="14" height="14" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+    <text x="334" y="629" font-size="11.5" fill="#334155">Sealed Storage</text>
+
+    <rect x="440" y="618" width="14" height="14" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.3"/>
+    <text x="460" y="629" font-size="11.5" fill="#334155">Trust &amp; Proof</text>
+
+    <!-- Row 2 of Legend -->
+    <rect x="38" y="652" width="14" height="14" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+    <text x="58" y="663" font-size="11.5" fill="#334155">Fail-Closed Block</text>
+
+    <rect x="176" y="649" width="40" height="20" rx="10" fill="#16a34a"/>
+    <text x="196" y="663" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">①–③</text>
+    <text x="222" y="663" font-size="11.5" fill="#334155">Trust Checks</text>
+
+    <line x1="312" y1="659" x2="342" y2="659" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrow-green)"/>
+    <text x="349" y="663" font-size="11.5" fill="#334155">OIDC/SPIFFE</text>
+
+    <rect x="440" y="652" width="14" height="14" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <text x="460" y="663" font-size="11.5" fill="#334155">Declared / unverified live</text>
+  </g>
+</svg>

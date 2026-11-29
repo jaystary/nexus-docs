@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1308 882" width="1308" height="882" role="img" aria-labelledby="fig07-title fig07-desc">
+  <title id="fig07-title">Figure 07: Human and Agent Surface Trust Boundaries (Werkbank, BFF, MCP, intake-broker, CLI)</title>
+  <desc id="fig07-desc">Maps trust boundaries across five domain-neutral surfaces: Isolated first-party Werkbank origin (apps-login, loopback Werkbank on 127.0.0.1:8082, apps/bff under W5), external AI hosts and nexus CLI through agentgateway into Streamable HTTP apps/mcp with 10 closed meta-tools and hard blocks on Hold answers and RiskClass 2/3 commits, non-Stream intake-broker and zero-egress dokument-leser (C9), and sole authority kernel-node (with planned Hold v3 WebAuthn HTTP routes) plus PG18 FORCE RLS and Keycloak split channels.</desc>
+
+  <defs>
+    <style type="text/css">
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      }
+      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12px; font-weight: 400; fill: #475569; }
+      .zone-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.35px; }
+      .box-title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .box-title-sm { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .sub-title { font-size: 12px; font-weight: 700; }
+      .box-body { font-size: 11.5px; font-weight: 400; fill: #334155; }
+      .box-muted { font-size: 11.5px; font-weight: 400; fill: #475569; }
+      .box-bold { font-size: 11.5px; font-weight: 600; }
+      .pill-text { font-size: 11px; font-weight: 600; }
+      .pill-sub { font-size: 11px; font-weight: 400; }
+      .wall-text { font-size: 11.5px; font-weight: 700; fill: #b91c1c; }
+      .edge-label { font-size: 11px; font-weight: 600; fill: #334155; }
+      .legend-text { font-size: 11.5px; font-weight: 500; fill: #334155; }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <!-- Clean Light Publication Canvas & Frame -->
+  <rect x="0" y="0" width="100%" height="100%" fill="#ffffff" rx="10"/>
+  <rect x="1" y="1" width="1306" height="880" fill="none" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+
+  <!-- Header -->
+  <text x="24" y="34" class="title">Figure 07: Human and Agent Surface Trust Boundaries (Werkbank, BFF, MCP, intake-broker, CLI)</text>
+  <text x="24" y="54" class="subtitle">Isolated first-party Werkbank origin (W5, pod loopback :8082) vs. Streamable HTTP MCP 10 meta-tools (UX-3), nexus CLI (UX-5), and intake (C9)</text>
+  <line x1="24" y1="65" x2="1284" y2="65" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- ===================================================================== -->
+  <!-- TRUST ZONE CONTAINERS (DRAWN FIRST AS BACKDROPS)                      -->
+  <!-- ===================================================================== -->
+
+  <!-- Zone A: Isolated First-Party Confirmation Origin (W5 / UX-1a) -->
+  <rect x="42" y="76" width="938" height="172" rx="9" fill="#f8fbff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="56" y="95" class="zone-label" fill="#1d4ed8">ZONE A · ISOLATED FIRST-PARTY CONFIRMATION ORIGIN (W5 · UX-1a)</text>
+  <rect x="598" y="80" width="370" height="20" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="783" y="94" text-anchor="middle" class="pill-text" fill="#1d4ed8">nexus_channel: "first-party" · vCluster forbids terminal</text>
+
+  <!-- Zone B: External Agents & CLI through Streamable HTTP MCP (UX-3 / UX-5) -->
+  <rect x="42" y="318" width="938" height="268" rx="9" fill="#fcfaff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="56" y="337" class="zone-label" fill="#6d28d9">ZONE B · STREAMABLE HTTP MCP &amp; CLI BOUNDARY (UX-3 · UX-5)</text>
+
+  <!-- Zone C: Non-Stream Zero-Egress Document Intake (C9 / UX-2b) -->
+  <rect x="42" y="638" width="938" height="174" rx="9" fill="#fffdf7" stroke="#d97706" stroke-width="1.6" stroke-dasharray="7 4"/>
+  <text x="968" y="657" text-anchor="end" class="zone-label" fill="#b45309">ZONE C · NON-STREAM ZERO-EGRESS INTAKE (C9 · UX-2b)</text>
+
+  <!-- Column 5: Sole Authority & Identity Plane -->
+  <rect x="1076" y="76" width="212" height="736" rx="9" fill="#f8fafc" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="1182" y="95" text-anchor="middle" class="zone-label" fill="#15803d">SOLE AUTHORITY &amp; IDENTITY</text>
+
+  <!-- ===================================================================== -->
+  <!-- HARD ORIGIN WALL BETWEEN ZONE A AND ZONE B (W5)                       -->
+  <!-- ===================================================================== -->
+  <line x1="42" y1="283" x2="980" y2="283" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 4"/>
+  <g id="w5-origin-wall-banner">
+    <rect x="54" y="269" width="458" height="28" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+    <g stroke="#dc2626" stroke-width="1.9" stroke-linecap="round">
+      <line x1="68" y1="279" x2="76" y2="287"/>
+      <line x1="76" y1="279" x2="68" y2="287"/>
+    </g>
+    <text x="86" y="287" class="wall-text">W5 HARD ORIGIN WALL · Zero shared cookies · MCP rejects first-party</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- ALL PLANAR CONNECTORS & ARROWS (ZERO CROSSINGS)                       -->
+  <!-- ===================================================================== -->
+
+  <!-- 1. Human Browser -> apps-login -->
+  <line x1="220" y1="170" x2="270" y2="170" stroke="#2563eb" stroke-width="1.9" marker-end="url(#arrow-blue)"/>
+  <text x="245" y="159" text-anchor="middle" class="edge-label" fill="#1d4ed8">HTTPS</text>
+
+  <!-- 2. apps-login -> apps/bff (BFF sits in front, reverse-proxying static SPA on :8082) -->
+  <line x1="446" y1="170" x2="488" y2="170" stroke="#2563eb" stroke-width="1.9" marker-end="url(#arrow-blue)"/>
+  <text x="467" y="159" text-anchor="middle" class="edge-label" fill="#1d4ed8">OIDC</text>
+
+  <!-- 3. apps/bff -> Werkbank static (:8082 loopback reverse proxy through -static-upstream) -->
+  <line x1="726" y1="142" x2="784" y2="142" stroke="#2563eb" stroke-width="1.9" marker-end="url(#arrow-blue)"/>
+  <rect x="729" y="106" width="52" height="30" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="755" y="119" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d4ed8">loopback</text>
+  <text x="755" y="131" text-anchor="middle" font-size="9.5" fill="#334155">:8082</text>
+
+  <!-- 4. apps/bff -> kernel-node (Bearer JWT only; passes cleanly below Werkbank static box) -->
+  <line x1="726" y1="210" x2="1086" y2="210" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="814" y="191" width="90" height="34" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="859" y="205" text-anchor="middle" class="pill-text" fill="#1d4ed8">Bearer JWT</text>
+  <text x="859" y="219" text-anchor="middle" class="pill-sub" fill="#334155">only</text>
+  <rect x="986" y="191" width="84" height="34" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="1028" y="205" text-anchor="middle" class="pill-text" fill="#b91c1c">401 blocks</text>
+  <text x="1028" y="219" text-anchor="middle" class="pill-sub" fill="#991b1b">caller-both</text>
+
+  <!-- 5. External AI Hosts -> agentgateway -->
+  <path d="M 238 398 L 254 398 Q 262 398 262 406 L 262 426 Q 262 434 270 434 L 284 434"
+        fill="none" stroke="#7c3aed" stroke-width="1.9" marker-end="url(#arrow-purple)"/>
+
+  <!-- 6. nexus CLI -> agentgateway -->
+  <path d="M 238 522 L 254 522 Q 262 522 262 514 L 262 494 Q 262 486 270 486 L 284 486"
+        fill="none" stroke="#7c3aed" stroke-width="1.9" marker-end="url(#arrow-purple)"/>
+
+  <!-- 7. agentgateway -> apps/mcp -->
+  <line x1="474" y1="460" x2="518" y2="460" stroke="#7c3aed" stroke-width="1.9" marker-end="url(#arrow-purple)"/>
+  <text x="496" y="449" text-anchor="middle" class="edge-label" fill="#6d28d9">/mcp</text>
+
+  <!-- 8. apps/mcp -> apps/bff (BFF backing -bff; crosses W5 Wall cleanly into apps/bff) -->
+  <line x1="608" y1="348" x2="608" y2="236" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <rect x="520" y="266" width="176" height="34" rx="6" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="608" y="280" text-anchor="middle" class="pill-text" fill="#6d28d9">stream-*-mcp-kernel</text>
+  <text x="608" y="294" text-anchor="middle" class="pill-sub" fill="#4c1d95">BFF backing · cnf.x5t#S256</text>
+
+  <!-- 9. apps/mcp -> Werkbank handoff (reviewUrl rev_...; horizontal jog at y=256 well clear of W5 wall y=283) -->
+  <path d="M 852 348 L 852 256 L 710 256 L 710 236" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#arrow-amber)"/>
+  <rect x="758" y="266" width="196" height="34" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="856" y="280" text-anchor="middle" class="pill-text" fill="#92400e">reviewUrl (rev_...) · -32042</text>
+  <text x="856" y="294" text-anchor="middle" class="pill-sub" fill="#78350f">RiskClass 2/3 &amp; Hold handoff</text>
+
+  <!-- 10. Human Browser (Werkbank SPA) -> intake-broker (Outer-left bypass lane, zero crossings) -->
+  <path d="M 56 170 L 30 170 Q 22 170 22 178 L 22 758 Q 22 766 30 766 L 284 766"
+        fill="none" stroke="#2563eb" stroke-width="1.9" marker-end="url(#arrow-blue)"/>
+  <rect x="54" y="753" width="208" height="26" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="158" y="770" text-anchor="middle" class="pill-text" fill="#1d4ed8">Werkbank · Art. 9 · /intake</text>
+
+  <!-- 11. nexus CLI -> intake-broker (nexus ingest <= 10 MiB) -->
+  <path d="M 147 572 L 147 704 Q 147 712 155 712 L 284 712"
+        fill="none" stroke="#7c3aed" stroke-width="1.9" marker-end="url(#arrow-purple)"/>
+  <rect x="158" y="695" width="104" height="34" rx="5" fill="#ffffff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="210" y="709" text-anchor="middle" class="pill-text" fill="#6d28d9">nexus ingest</text>
+  <text x="210" y="723" text-anchor="middle" class="pill-sub" fill="#4c1d95">&lt;= 10 MiB</text>
+
+  <!-- 12. agentgateway -> intake-broker (nexus:upload ticket) -->
+  <line x1="380" y1="540" x2="380" y2="670" stroke="#7c3aed" stroke-width="1.9" marker-end="url(#arrow-purple)"/>
+  <rect x="302" y="600" width="156" height="24" rx="5" fill="#ffffff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="380" y="616" text-anchor="middle" class="pill-text" fill="#6d28d9">nexus:upload ticket</text>
+
+  <!-- 13. intake-broker -> dokument-leser (Non-Stream h2 SPIFFE mTLS; refuses /stream/*) -->
+  <line x1="580" y1="735" x2="714" y2="735" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <rect x="592" y="690" width="108" height="34" rx="5" fill="#ffffff" stroke="#f59e0b" stroke-width="1"/>
+  <text x="646" y="704" text-anchor="middle" class="pill-text" fill="#92400e">h2 SPIFFE mTLS</text>
+  <text x="646" y="718" text-anchor="middle" class="pill-sub" fill="#78350f">POST /parse</text>
+  <rect x="587" y="746" width="118" height="24" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="646" y="762" text-anchor="middle" class="pill-text" fill="#b91c1c">Refuses /stream/*</text>
+
+  <!-- 14. intake-broker -> Upstream Intake Store (PUT /v1/documents) & kernel-node (POST /v1/begin) -->
+  <path d="M 508 672 L 508 620 Q 508 612 516 612 L 1020 612 Q 1028 612 1028 604 L 1028 296 Q 1028 288 1036 288 L 1086 288"
+        fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <path d="M 1028 600 L 1086 600"
+        fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <rect x="554" y="600" width="388" height="24" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="748" y="616" text-anchor="middle" class="pill-text" fill="#92400e">PUT /v1/documents (If-None-Match: *) → POST /v1/begin</text>
+  <rect x="990" y="250" width="76" height="22" rx="4" fill="#ffffff" stroke="#f59e0b" stroke-width="1"/>
+  <text x="1028" y="265" text-anchor="middle" class="pill-text" fill="#92400e">Bearer JWT</text>
+  <rect x="1032" y="574" width="52" height="20" rx="4" fill="#ffffff" stroke="#f59e0b" stroke-width="1"/>
+  <text x="1058" y="588" text-anchor="middle" font-size="9.5" font-weight="600" fill="#92400e">PUT /docs</text>
+
+  <!-- 15. kernel-node -> schema-pg-adapter -->
+  <line x1="1182" y1="338" x2="1182" y2="396" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="1121" y="356" width="122" height="22" rx="4" fill="#ffffff" stroke="#86efac" stroke-width="1"/>
+  <text x="1182" y="371" text-anchor="middle" class="pill-text" fill="#15803d">h2 SPIFFE mTLS</text>
+
+  <!-- ===================================================================== -->
+  <!-- ZONE A NODES: ISOLATED FIRST-PARTY WEB TIER                           -->
+  <!-- ===================================================================== -->
+
+  <!-- Node 1: Human Browser -->
+  <g id="node-browser">
+    <rect x="56" y="106" width="164" height="128" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="138" y="131" text-anchor="middle" class="box-title">Human Browser</text>
+    <line x1="68" y1="142" x2="208" y2="142" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="138" y="163" text-anchor="middle" class="box-body">&lt;stream&gt;.&lt;appDomain&gt;</text>
+    <text x="138" y="187" text-anchor="middle" class="box-body">Isolated first-party origin</text>
+    <text x="138" y="211" text-anchor="middle" class="box-muted">RiskClass 2/3 &amp; Art. 9</text>
+  </g>
+
+  <!-- Node 2: apps-login -->
+  <g id="node-apps-login">
+    <rect x="272" y="106" width="174" height="128" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="359" y="131" text-anchor="middle" class="box-title">apps-login</text>
+    <line x1="284" y1="142" x2="434" y2="142" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="359" y="163" text-anchor="middle" class="box-body">oauth2-proxy v7.15.6</text>
+    <text x="359" y="187" text-anchor="middle" class="box-body">X-Forwarded-Access-Token</text>
+    <text x="359" y="211" text-anchor="middle" class="box-muted">PKCE S256 · __Host-ws_app</text>
+  </g>
+
+  <!-- Node 3: apps/bff (front reverse proxy + API) -->
+  <g id="node-bff">
+    <rect x="490" y="106" width="236" height="128" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="608" y="130" text-anchor="middle" class="box-title">apps/bff (Front Proxy)</text>
+    <line x1="504" y1="141" x2="712" y2="141" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="608" y="161" text-anchor="middle" class="box-body">Stdlib Go · 34 routes · -static-upstream</text>
+    <text x="608" y="184" text-anchor="middle" class="box-body">mTLS → gateway &amp; adapter</text>
+    <text x="608" y="207" text-anchor="middle" class="box-bold" fill="#1d4ed8">Zero shadow · zero rights</text>
+  </g>
+
+  <!-- Node 4: Werkbank Static SPA (:8082 behind apps/bff) -->
+  <g id="node-werkbank">
+    <rect x="786" y="104" width="182" height="74" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="877" y="124" text-anchor="middle" class="box-title-sm">Werkbank Static (:8082)</text>
+    <line x1="798" y1="133" x2="956" y2="133" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="877" y="151" text-anchor="middle" class="box-body">13 EN5 pages · 6 archetypes</text>
+    <text x="877" y="169" text-anchor="middle" class="box-muted">Rule-1 · Review-Confirm: 1</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- ZONE B NODES: EXTERNAL AGENTS, CLI, AGENTGATEWAY & STREAMABLE MCP     -->
+  <!-- ===================================================================== -->
+
+  <!-- Node 5: External AI Hosts -->
+  <g id="node-ai-hosts">
+    <rect x="56" y="348" width="182" height="100" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="147" y="372" text-anchor="middle" class="box-title-sm">External AI Hosts</text>
+    <line x1="70" y1="383" x2="224" y2="383" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="147" y="405" text-anchor="middle" class="box-body">Zero cookies · untrusted</text>
+    <text x="147" y="429" text-anchor="middle" class="box-muted">Renders nexus-shell@v1</text>
+  </g>
+
+  <!-- Node 6: nexus CLI (UX-5) -->
+  <g id="node-cli">
+    <rect x="56" y="472" width="182" height="100" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="147" y="496" text-anchor="middle" class="box-title-sm">nexus CLI (UX-5)</text>
+    <line x1="70" y1="507" x2="224" y2="507" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="147" y="529" text-anchor="middle" class="box-body">RFC 8252 PKCE · keychain</text>
+    <text x="147" y="553" text-anchor="middle" class="box-bold" fill="#b91c1c">Never dials apps/bff</text>
+  </g>
+
+  <!-- Node 7: agentgateway v1.7.0 -->
+  <g id="node-agentgateway">
+    <rect x="286" y="380" width="188" height="160" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="380" y="406" text-anchor="middle" class="box-title">agentgateway v1.7.0</text>
+    <line x1="300" y1="417" x2="460" y2="417" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="380" y="438" text-anchor="middle" class="box-body">&lt;stream&gt;-mcp.&lt;domain&gt;</text>
+    <text x="380" y="462" text-anchor="middle" class="box-body">RFC 9728 · Private JWKS</text>
+    <text x="380" y="486" text-anchor="middle" class="box-muted">Scrubs /uploads in logs</text>
+    <rect x="302" y="502" width="156" height="24" rx="5" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1"/>
+    <text x="380" y="518" text-anchor="middle" class="pill-text" fill="#5b21b6">Upload header guards</text>
+  </g>
+
+  <!-- Node 8: apps/mcp (Streamable HTTP & 10 Closed Meta-Tools) -->
+  <g id="node-mcp">
+    <rect x="520" y="348" width="448" height="224" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="536" y="373" class="box-title">apps/mcp — Streamable HTTP</text>
+    <rect x="772" y="357" width="182" height="22" rx="11" fill="#ffffff" stroke="#c4b5fd" stroke-width="1"/>
+    <text x="863" y="372" text-anchor="middle" class="pill-text" fill="#5b21b6">2025-11-25 GA · 2026-07-28</text>
+
+    <!-- Inner Card Left: Auth, Clearance & Sandbox -->
+    <rect x="534" y="389" width="204" height="132" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2"/>
+    <text x="636" y="409" text-anchor="middle" class="sub-title" fill="#5b21b6">Auth, Clearance &amp; Sandbox</text>
+    <line x1="546" y1="418" x2="726" y2="418" stroke="#ede9fe" stroke-width="1"/>
+    <text x="636" y="438" text-anchor="middle" class="box-body">RFC 8705 cnf.x5t#S256</text>
+    <text x="636" y="461" text-anchor="middle" class="box-body">normal / vertraulich only</text>
+    <text x="636" y="484" text-anchor="middle" class="box-body">15m AEAD prep_ · strips run/</text>
+    <text x="636" y="507" text-anchor="middle" class="box-muted">nexus-shell@v1 (CSP none)</text>
+
+    <!-- Inner Card Right: Strictly 10 Meta-Tools -->
+    <rect x="750" y="389" width="204" height="132" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2"/>
+    <text x="852" y="409" text-anchor="middle" class="sub-title" fill="#5b21b6">Strictly 10 Meta-Tools</text>
+    <line x1="762" y1="418" x2="942" y2="418" stroke="#ede9fe" stroke-width="1"/>
+    <text x="762" y="438" class="box-body">• 3 Discovery · 3 Read/Queue</text>
+    <text x="762" y="461" class="box-body">• 2 Draft &amp; Prepare (prep_)</text>
+    <text x="762" y="484" class="box-body">• commit_risk1_start [app]</text>
+    <text x="762" y="507" class="box-body">• request_hold_review (link)</text>
+
+    <!-- Hard-Block Strip inside apps/mcp -->
+    <rect x="534" y="532" width="420" height="28" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="744" y="550" text-anchor="middle" class="wall-text">HARD BLOCK: 0 Hold answers · 0 RiskClass 2/3 · 0 Art. 9</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- ZONE C NODES: NON-STREAM INTAKE BROKER & ZERO-EGRESS PARSER           -->
+  <!-- ===================================================================== -->
+
+  <!-- Node 9: intake-broker (Off-Stream C9) -->
+  <g id="node-intake-broker">
+    <rect x="286" y="672" width="294" height="126" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+    <text x="433" y="697" text-anchor="middle" class="box-title">intake-broker (Off-Stream C9)</text>
+    <line x1="302" y1="708" x2="564" y2="708" stroke="#fde68a" stroke-width="1"/>
+    <text x="433" y="729" text-anchor="middle" class="box-body">Single-use ticket (409) · &lt;= 10 MiB (413)</text>
+    <text x="433" y="753" text-anchor="middle" class="box-body">Refuses Cookie / Auth (400) · 0600 fsync</text>
+    <text x="433" y="777" text-anchor="middle" class="box-muted">Persists doc before kernel /v1/begin</text>
+  </g>
+
+  <!-- Node 10: dokument-leser (Zero-Egress Sandbox) -->
+  <g id="node-dokument-leser">
+    <rect x="710" y="666" width="262" height="138" rx="9" fill="#fef2f2" fill-opacity="0.55" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <rect x="718" y="674" width="246" height="122" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+    <text x="841" y="698" text-anchor="middle" class="box-title">dokument-leser</text>
+    <line x1="732" y1="708" x2="950" y2="708" stroke="#fde68a" stroke-width="1"/>
+    <text x="841" y="729" text-anchor="middle" class="box-bold" fill="#b91c1c">0 secrets · 0 egress · 0 DNS</text>
+    <text x="841" y="752" text-anchor="middle" class="box-body">go/types AST proof · no XXE</text>
+    <text x="841" y="775" text-anchor="middle" class="box-muted">&lt;= 64 KiB text or &lt;= 8 PNGs</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- COLUMN 5 NODES: SOLE AUTHORITY, SEALED PERSISTENCE & IDENTITY SPLIT   -->
+  <!-- ===================================================================== -->
+
+  <!-- Node 11: kernel-node -->
+  <g id="node-kernel-node">
+    <rect x="1088" y="106" width="188" height="232" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="1182" y="133" text-anchor="middle" class="box-title">kernel-node</text>
+    <text x="1182" y="152" text-anchor="middle" class="box-bold" fill="#15803d">Sole Authority (51 API)</text>
+    <line x1="1102" y1="163" x2="1262" y2="163" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="1182" y="185" text-anchor="middle" class="box-body">no_std kernel-core</text>
+    <text x="1182" y="207" text-anchor="middle" class="box-body">Live authorize · Lauf</text>
+    <text x="1182" y="229" text-anchor="middle" class="box-body">POST /v1/begin &amp; /answer</text>
+    <rect x="1096" y="241" width="172" height="28" rx="5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="4 2"/>
+    <text x="1182" y="259" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6d28d9">Hold v3 WebAuthn (plan)</text>
+    <rect x="1100" y="278" width="164" height="44" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+    <text x="1182" y="296" text-anchor="middle" class="box-bold" fill="#166534">Mode C Ready</text>
+    <text x="1182" y="313" text-anchor="middle" class="pill-sub" fill="#166534">Zero AI calls · all 5 work</text>
+  </g>
+
+  <!-- Node 12: schema-pg-adapter & PG18 FORCE RLS -->
+  <g id="node-adapter">
+    <rect x="1088" y="398" width="188" height="140" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="1182" y="422" text-anchor="middle" class="box-title-sm">schema-pg-adapter</text>
+    <text x="1182" y="440" text-anchor="middle" class="box-bold" fill="#15803d">PG18 FORCE RLS</text>
+    <line x1="1102" y1="450" x2="1262" y2="450" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="1182" y="472" text-anchor="middle" class="box-body">Bestand effects &amp; staging</text>
+    <text x="1182" y="495" text-anchor="middle" class="box-body">Vier-Augen &amp; owner RLS</text>
+    <text x="1182" y="518" text-anchor="middle" class="box-muted">BINDING_V2 · typed stage</text>
+  </g>
+
+  <!-- Node 12b: Upstream Intake Store (-intake-store-url) -->
+  <g id="node-intake-store">
+    <rect x="1088" y="556" width="188" height="82" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+    <text x="1182" y="578" text-anchor="middle" class="box-title-sm">Upstream Intake Store</text>
+    <line x1="1102" y1="588" x2="1262" y2="588" stroke="#fde68a" stroke-width="1"/>
+    <text x="1182" y="608" text-anchor="middle" class="box-body">-intake-store-url (HTTPS)</text>
+    <text x="1182" y="627" text-anchor="middle" class="box-muted">PUT /v1/documents (If-None)</text>
+  </g>
+
+  <!-- Node 13: Keycloak Split Channels (OD-UX-1) -->
+  <g id="node-keycloak">
+    <rect x="1088" y="656" width="188" height="142" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="1182" y="681" text-anchor="middle" class="box-title-sm">Keycloak (OD-UX-1)</text>
+    <text x="1182" y="700" text-anchor="middle" class="box-muted">Split OIDC token clients</text>
+    <line x1="1102" y1="710" x2="1262" y2="710" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="1182" y="732" text-anchor="middle" class="pill-text" fill="#1d4ed8">Browser: -apps / -kernel</text>
+    <text x="1182" y="755" text-anchor="middle" class="pill-text" fill="#6d28d9">MCP/CLI: -mcp-kernel</text>
+    <text x="1182" y="778" text-anchor="middle" class="pill-text" fill="#334155">Managed: -mcp-managed</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- LEGEND STRIP                                                          -->
+  <!-- ===================================================================== -->
+  <g id="legend-strip">
+    <rect x="42" y="828" width="1246" height="38" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+
+    <rect x="58" y="840" width="14" height="14" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="78" y="851" class="legend-text">First-Party Origin (W5)</text>
+
+    <rect x="242" y="840" width="14" height="14" rx="3" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="262" y="851" class="legend-text">MCP / CLI (UX-3/5)</text>
+
+    <rect x="412" y="840" width="14" height="14" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="432" y="851" class="legend-text">Off-Stream Intake (C9)</text>
+
+    <rect x="598" y="840" width="14" height="14" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="618" y="851" class="legend-text">Sole Authority &amp; Identity</text>
+
+    <rect x="794" y="840" width="14" height="14" rx="3" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="814" y="851" class="legend-text">Planned HTTP (Hold v3)</text>
+
+    <rect x="1002" y="840" width="14" height="14" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="1022" y="851" class="legend-text">Hard Wall / Fail-Closed</text>
+  </g>
+</svg>
