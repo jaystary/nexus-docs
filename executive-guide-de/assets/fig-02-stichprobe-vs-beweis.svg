@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="f02-title f02-desc">
+  <title id="f02-title">Stichprobentest vs. mathematische Vollständigkeit</title>
+  <desc id="f02-desc">Gegenüberstellung von klassischer Stichprobenprüfung und vollständigem mathematischem Regelbeweis in Nexus vor Produktivstart.</desc>
+
+  <defs>
+    <!-- Marker für Pfeile -->
+    <marker id="f02-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#B45309"/>
+    </marker>
+    <marker id="f02-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="f02-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="f02-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0F766E"/>
+    </marker>
+
+    <!-- Sanfter Vollprüfungs-Verlauf für den rechten Fallraum -->
+    <linearGradient id="f02-scan-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ECFDF5" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#EFF6FF" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <!-- Clip-Pfade für saubere abgerundete Panel-Köpfe und Akzentbalken -->
+    <clipPath id="f02-left-panel-clip">
+      <rect x="28" y="80" width="548" height="542" rx="10"/>
+    </clipPath>
+    <clipPath id="f02-right-panel-clip">
+      <rect x="624" y="80" width="548" height="542" rx="10"/>
+    </clipPath>
+    <clipPath id="f02-left-gate-clip">
+      <rect x="48" y="534" width="508" height="70" rx="8"/>
+    </clipPath>
+    <clipPath id="f02-right-gate-clip">
+      <rect x="644" y="534" width="508" height="70" rx="8"/>
+    </clipPath>
+  </defs>
+
+  <!-- Globaler Stil -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+
+    <!-- Publikationshintergrund -->
+    <rect x="1" y="1" width="1198" height="638" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+    <!-- Kopfbereich -->
+    <rect x="28" y="18" width="5" height="38" rx="2.5" fill="#1E3A5F"/>
+    <text x="44" y="36" font-size="20" font-weight="700" fill="#1E3A5F">Stichprobentest vs. mathematische Vollständigkeit</text>
+    <text x="44" y="55" font-size="12.5" font-weight="400" fill="#334155">Gegenüberstellung von punktueller Stichprobe und vollständigem Regelbeweis vor Produktivstart</text>
+
+    <rect x="944" y="21" width="228" height="28" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1058" y="39" text-anchor="middle" font-size="12" font-weight="600" fill="#1E3A5F">2 Beweiser · 12 Regelpflichten</text>
+
+    <line x1="28" y1="68" x2="1172" y2="68" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Mittige Trennlinie mit vs.-Marke -->
+    <line x1="600" y1="120" x2="600" y2="618" stroke="#CBD5E1" stroke-width="1.25" stroke-dasharray="4 4"/>
+    <rect x="583" y="90" width="34" height="26" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.25"/>
+    <text x="600" y="107" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">vs.</text>
+
+    <!-- =================================================================== -->
+    <!-- LINKES PANEL: Klassischer Prozess (Stichprobe)                      -->
+    <!-- =================================================================== -->
+    <g id="f02-panel-left">
+      <rect x="28" y="80" width="548" height="542" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.25"/>
+
+      <!-- Panel-Kopf (gedämpftes Bernstein) -->
+      <g clip-path="url(#f02-left-panel-clip)">
+        <rect x="28" y="80" width="548" height="46" fill="#FFFBEB"/>
+        <rect x="28" y="80" width="548" height="4" fill="#B45309"/>
+        <line x1="28" y1="126" x2="576" y2="126" stroke="#FDE68A" stroke-width="1"/>
+      </g>
+
+      <!-- Kopf-Icon (Warnpunkt) & Titel -->
+      <circle cx="52" cy="104" r="9" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4"/>
+      <line x1="52" y1="99.5" x2="52" y2="105" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="52" cy="108.3" r="1.1" fill="#B45309"/>
+      <text x="70" y="109" font-size="14.5" font-weight="700" fill="#B45309">Klassischer Prozess (Stichprobe)</text>
+
+      <rect x="444" y="92" width="112" height="24" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+      <text x="500" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="#B91C1C">Unvollständig</text>
+
+      <!-- STUFE 1 LINKS: Geschäftsfall-Raster (8 x 3) -->
+      <rect x="48" y="142" width="508" height="158" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.25"/>
+      <text x="64" y="165" font-size="13" font-weight="700" fill="#1E3A5F">Fallraum aller Geschäftsfälle (Ausschnitt)</text>
+
+      <!-- Dezente Rasterlinien -->
+      <g stroke="#E2E8F0" stroke-width="1">
+        <line x1="78" y1="192" x2="526" y2="192"/>
+        <line x1="78" y1="221" x2="526" y2="221"/>
+        <line x1="78" y1="250" x2="526" y2="250"/>
+        <line x1="99" y1="179" x2="99" y2="263"/>
+        <line x1="157" y1="179" x2="157" y2="263"/>
+        <line x1="215" y1="179" x2="215" y2="263"/>
+        <line x1="273" y1="179" x2="273" y2="263"/>
+        <line x1="331" y1="179" x2="331" y2="263"/>
+        <line x1="389" y1="179" x2="389" y2="263"/>
+        <line x1="447" y1="179" x2="447" y2="263"/>
+        <line x1="505" y1="179" x2="505" y2="263"/>
+      </g>
+
+      <!-- 17 ungeprüfte Punkte (Neutral Grau) -->
+      <g fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2">
+        <!-- Reihe 0 -->
+        <circle cx="99" cy="192" r="6"/>
+        <circle cx="215" cy="192" r="6"/>
+        <circle cx="273" cy="192" r="6"/>
+        <circle cx="331" cy="192" r="6"/>
+        <circle cx="447" cy="192" r="6"/>
+        <circle cx="505" cy="192" r="6"/>
+        <!-- Reihe 1 -->
+        <circle cx="99" cy="221" r="6"/>
+        <circle cx="157" cy="221" r="6"/>
+        <circle cx="215" cy="221" r="6"/>
+        <circle cx="331" cy="221" r="6"/>
+        <circle cx="389" cy="221" r="6"/>
+        <circle cx="447" cy="221" r="6"/>
+        <!-- Reihe 2 -->
+        <circle cx="157" cy="250" r="6"/>
+        <circle cx="273" cy="250" r="6"/>
+        <circle cx="389" cy="250" r="6"/>
+        <circle cx="447" cy="250" r="6"/>
+        <circle cx="505" cy="250" r="6"/>
+      </g>
+
+      <!-- 4 grüne geprüfte Stichprobenpunkte -->
+      <g>
+        <!-- Stichprobe 1 -->
+        <circle cx="157" cy="192" r="11.5" fill="#ECFDF5" stroke="#0F766E" stroke-opacity="0.35" stroke-width="1"/>
+        <circle cx="157" cy="192" r="8" fill="#0F766E"/>
+        <path d="M 153.5 192 L 156 194.5 L 160.8 189.5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Stichprobe 2 -->
+        <circle cx="389" cy="192" r="11.5" fill="#ECFDF5" stroke="#0F766E" stroke-opacity="0.35" stroke-width="1"/>
+        <circle cx="389" cy="192" r="8" fill="#0F766E"/>
+        <path d="M 385.5 192 L 388 194.5 L 392.8 189.5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Stichprobe 3 -->
+        <circle cx="273" cy="221" r="11.5" fill="#ECFDF5" stroke="#0F766E" stroke-opacity="0.35" stroke-width="1"/>
+        <circle cx="273" cy="221" r="8" fill="#0F766E"/>
+        <path d="M 269.5 221 L 272 223.5 L 276.8 218.5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Stichprobe 4 -->
+        <circle cx="215" cy="250" r="11.5" fill="#ECFDF5" stroke="#0F766E" stroke-opacity="0.35" stroke-width="1"/>
+        <circle cx="215" cy="250" r="8" fill="#0F766E"/>
+        <path d="M 211.5 250 L 214 252.5 L 218.8 247.5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- 3 verdeckte rote Fehlerpunkte (1, 2, 3) -->
+      <g>
+        <!-- Fehlerpunkt 1: Unbemerkte Lücke (Sonderfall) -->
+        <circle cx="99" cy="250" r="12.5" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <circle cx="99" cy="250" r="8.5" fill="#B91C1C"/>
+        <text x="99" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">1</text>
+
+        <!-- Fehlerpunkt 2: Widerspruch Tarif vs. Vertrag -->
+        <circle cx="331" cy="250" r="12.5" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <circle cx="331" cy="250" r="8.5" fill="#B91C1C"/>
+        <text x="331" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">2</text>
+
+        <!-- Fehlerpunkt 3: Stiller Fehler im Betrieb -->
+        <circle cx="505" cy="221" r="12.5" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <circle cx="505" cy="221" r="8.5" fill="#B91C1C"/>
+        <text x="505" y="225" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">3</text>
+      </g>
+
+      <!-- Legende Fallraum links -->
+      <g font-size="12">
+        <circle cx="68" cy="281" r="5" fill="#0F766E"/>
+        <text x="79" y="285" fill="#334155">4 Stichproben geprüft</text>
+
+        <circle cx="232" cy="281" r="5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+        <text x="243" y="285" fill="#334155">Rest ungeprüft</text>
+
+        <circle cx="358" cy="281" r="5" fill="#B91C1C"/>
+        <text x="369" y="285" font-weight="600" fill="#B91C1C">3 verdeckte Fehler (1–3)</text>
+      </g>
+
+      <!-- Pfeil Stufe 1 -> Stufe 2 (24px Abstand) -->
+      <line x1="302" y1="300" x2="302" y2="321" stroke="#B45309" stroke-width="1.6" marker-end="url(#f02-arrow-amber)"/>
+
+      <!-- STUFE 2 LINKS: Punktuelle Stichprobenprüfung -->
+      <rect x="48" y="324" width="508" height="60" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.25"/>
+      <text x="302" y="348" text-anchor="middle" font-size="13.5" font-weight="700" fill="#B45309">Punktuelle Stichprobenprüfung</text>
+      <text x="302" y="367" text-anchor="middle" font-size="12.5" font-weight="400" fill="#78350F">Nur 4 Einzelfälle getestet · Randfälle bleiben offen</text>
+
+      <!-- Verzweigungspfeile Stufe 2 -> Stufe 3 (24px Abstand) -->
+      <g fill="none" stroke="#B91C1C" stroke-width="1.5">
+        <line x1="302" y1="384" x2="302" y2="395"/>
+        <line x1="125" y1="395" x2="479" y2="395"/>
+        <line x1="125" y1="395" x2="125" y2="405" marker-end="url(#f02-arrow-red)"/>
+        <line x1="302" y1="395" x2="302" y2="405" marker-end="url(#f02-arrow-red)"/>
+        <line x1="479" y1="395" x2="479" y2="405" marker-end="url(#f02-arrow-red)"/>
+      </g>
+
+      <!-- STUFE 3 LINKS: 3 verdeckte Fehlerkarten (24px Abstand zwischen Boxen) -->
+      <!-- Karte L1 -->
+      <rect x="48" y="408" width="154" height="102" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.25"/>
+      <circle cx="125" cy="428" r="10" fill="#B91C1C"/>
+      <text x="125" y="432" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">1</text>
+      <text x="125" y="456" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B91C1C">
+        <tspan x="125" dy="0">Unbemerkte Lücke</tspan>
+        <tspan x="125" dy="17">(Sonderfall)</tspan>
+      </text>
+      <text x="125" y="493" text-anchor="middle" font-size="12" font-weight="400" fill="#7F1D1D">Randfall fehlt</text>
+
+      <!-- Karte L2 -->
+      <rect x="226" y="408" width="152" height="102" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.25"/>
+      <circle cx="302" cy="428" r="10" fill="#B91C1C"/>
+      <text x="302" y="432" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">2</text>
+      <text x="302" y="456" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B91C1C">
+        <tspan x="302" dy="0">Widerspruch</tspan>
+        <tspan x="302" dy="17">Tarif vs. Vertrag</tspan>
+      </text>
+      <text x="302" y="493" text-anchor="middle" font-size="12" font-weight="400" fill="#7F1D1D">Vorrang verletzt</text>
+
+      <!-- Karte L3 -->
+      <rect x="402" y="408" width="154" height="102" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.25"/>
+      <circle cx="479" cy="428" r="10" fill="#B91C1C"/>
+      <text x="479" y="432" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">3</text>
+      <text x="479" y="456" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B91C1C">
+        <tspan x="479" dy="0">Stiller Fehler</tspan>
+        <tspan x="479" dy="17">im Betrieb</tspan>
+      </text>
+      <text x="479" y="493" text-anchor="middle" font-size="12" font-weight="400" fill="#7F1D1D">Zu spät bemerkt</text>
+
+      <!-- Sammelpfeil Stufe 3 -> Stufe 4 (24px Abstand) -->
+      <g fill="none" stroke="#B91C1C" stroke-width="1.5">
+        <line x1="125" y1="510" x2="125" y2="521"/>
+        <line x1="302" y1="510" x2="302" y2="521"/>
+        <line x1="479" y1="510" x2="479" y2="521"/>
+        <line x1="125" y1="521" x2="479" y2="521"/>
+        <line x1="302" y1="521" x2="302" y2="531" marker-end="url(#f02-arrow-red)"/>
+      </g>
+
+      <!-- STUFE 4 LINKS: Risiko-Ergebnis -->
+      <rect x="48" y="534" width="508" height="70" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+      <g clip-path="url(#f02-left-gate-clip)">
+        <rect x="48" y="534" width="7" height="70" fill="#B91C1C"/>
+      </g>
+      <!-- Warndreieck-Icon -->
+      <path d="M 85 555 L 99 580 L 71 580 Z" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="85" y1="564" x2="85" y2="572" stroke="#B91C1C" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="85" cy="576" r="1.2" fill="#B91C1C"/>
+
+      <text x="114" y="564" font-size="13.5" font-weight="700" fill="#B91C1C">Freigabe trotz blinder Flecken</text>
+      <text x="114" y="583" font-size="12.5" font-weight="400" fill="#7F1D1D">Schäden fallen erst im laufenden Betrieb auf</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- RECHTES PANEL: Algorithmischer Prozess in Nexus                     -->
+    <!-- =================================================================== -->
+    <g id="f02-panel-right">
+      <rect x="624" y="80" width="548" height="542" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.25"/>
+
+      <!-- Panel-Kopf (Teal/Grün) -->
+      <g clip-path="url(#f02-right-panel-clip)">
+        <rect x="624" y="80" width="548" height="46" fill="#ECFDF5"/>
+        <rect x="624" y="80" width="548" height="4" fill="#0F766E"/>
+        <line x1="624" y1="126" x2="1172" y2="126" stroke="#99F6E4" stroke-width="1"/>
+      </g>
+
+      <!-- Kopf-Icon (Prüfhaken) & Titel -->
+      <circle cx="648" cy="104" r="9" fill="#0F766E"/>
+      <path d="M 644 104 L 646.8 106.8 L 652.3 101.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="665" y="109" font-size="14" font-weight="700" fill="#0F766E">Algorithmischer Prozess in Nexus (Vollständiger Beweis)</text>
+
+      <!-- STUFE 1 RECHTS: Vollständig geprüfter Fallraum (8 x 3) -->
+      <rect x="644" y="142" width="508" height="158" rx="8" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.25"/>
+      <text x="660" y="165" font-size="13" font-weight="700" fill="#1E3A5F">Definierter Fallraum (lückenlos vor Produktivstart geprüft)</text>
+
+      <!-- Vollabdeckungs-Rahmen (Teal/Blau) -->
+      <rect x="674" y="177" width="448" height="88" rx="6" fill="url(#f02-scan-grad)" stroke="#2563EB" stroke-width="1.35" stroke-dasharray="5 3"/>
+
+      <!-- Dezente Rasterlinien im geprüften Fallraum -->
+      <g stroke="#CCFBF1" stroke-width="1">
+        <line x1="684" y1="192" x2="1112" y2="192"/>
+        <line x1="684" y1="221" x2="1112" y2="221"/>
+        <line x1="684" y1="250" x2="1112" y2="250"/>
+        <line x1="695" y1="181" x2="695" y2="261"/>
+        <line x1="753" y1="181" x2="753" y2="261"/>
+        <line x1="811" y1="181" x2="811" y2="261"/>
+        <line x1="869" y1="181" x2="869" y2="261"/>
+        <line x1="927" y1="181" x2="927" y2="261"/>
+        <line x1="985" y1="181" x2="985" y2="261"/>
+        <line x1="1043" y1="181" x2="1043" y2="261"/>
+        <line x1="1101" y1="181" x2="1101" y2="261"/>
+      </g>
+
+      <!-- Markierung der 3 korrespondierenden Rand-/Sonderfälle (ebenfalls erfasst) -->
+      <g fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5">
+        <circle cx="695" cy="250" r="11.5"/>
+        <circle cx="927" cy="250" r="11.5"/>
+        <circle cx="1101" cy="221" r="11.5"/>
+      </g>
+
+      <!-- Alle 24/24 Fallpunkte vollständig bewiesen (Teal + weißer Haken) -->
+      <g id="f02-verified-grid">
+        <!-- Reihe 0 -->
+        <g transform="translate(695,192)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(753,192)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(811,192)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(869,192)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(927,192)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(985,192)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(1043,192)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(1101,192)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+        <!-- Reihe 1 -->
+        <g transform="translate(695,221)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(753,221)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(811,221)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(869,221)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(927,221)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(985,221)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(1043,221)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(1101,221)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+        <!-- Reihe 2 -->
+        <g transform="translate(695,250)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(753,250)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(811,250)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(869,250)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(927,250)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(985,250)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(1043,250)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(1101,250)"><circle r="7.5" fill="#0F766E"/><path d="M-3.2 0 L-0.8 2.4 L3.5 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g>
+
+      <!-- Legende Fallraum rechts -->
+      <g font-size="12">
+        <circle cx="664" cy="281" r="5" fill="#0F766E"/>
+        <text x="675" y="285" font-weight="600" fill="#0F766E">Modellierter Fallraum bewiesen</text>
+
+        <circle cx="886" cy="281" r="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+        <circle cx="886" cy="281" r="3.3" fill="#0F766E"/>
+        <text x="898" y="285" fill="#1E3A5F">Sonder- &amp; Grenzfälle abgedeckt</text>
+      </g>
+
+      <!-- Pfeile Stufe 1 -> Stufe 2 (24px Abstand) -->
+      <line x1="765" y1="300" x2="765" y2="321" stroke="#2563EB" stroke-width="1.6" marker-end="url(#f02-arrow-blue)"/>
+      <line x1="1031" y1="300" x2="1031" y2="321" stroke="#2563EB" stroke-width="1.6" marker-end="url(#f02-arrow-blue)"/>
+
+      <!-- STUFE 2 RECHTS: Zwei unabhängige Regelbeweiser (24px Abstand) -->
+      <rect x="644" y="324" width="242" height="60" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.25"/>
+      <text x="765" y="348" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A5F">Regelbeweiser 1</text>
+      <text x="765" y="367" text-anchor="middle" font-size="12" font-weight="400" fill="#2563EB">Vollprüfung vor Produktivstart</text>
+
+      <rect x="910" y="324" width="242" height="60" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.25"/>
+      <text x="1031" y="348" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A5F">Regelbeweiser 2</text>
+      <text x="1031" y="367" text-anchor="middle" font-size="12" font-weight="400" fill="#2563EB">Unabhängige Gegenprüfung</text>
+
+      <!-- Verzweigungspfeile Stufe 2 -> Stufe 3 (24px Abstand, spiegelsymmetrisch zu links) -->
+      <g fill="none" stroke="#0F766E" stroke-width="1.5">
+        <line x1="765" y1="384" x2="765" y2="395"/>
+        <line x1="1031" y1="384" x2="1031" y2="395"/>
+        <line x1="721" y1="395" x2="1075" y2="395"/>
+        <line x1="721" y1="395" x2="721" y2="405" marker-end="url(#f02-arrow-teal)"/>
+        <line x1="898" y1="395" x2="898" y2="405" marker-end="url(#f02-arrow-teal)"/>
+        <line x1="1075" y1="395" x2="1075" y2="405" marker-end="url(#f02-arrow-teal)"/>
+      </g>
+
+      <!-- STUFE 3 RECHTS: 3 Prüfkriterien (24px Abstand, spiegelsymmetrisch zu links: 154 / 152 / 154) -->
+      <!-- Karte R1 -->
+      <rect x="644" y="408" width="154" height="102" rx="8" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.25"/>
+      <circle cx="721" cy="428" r="10" fill="#0F766E"/>
+      <path d="M 716.8 428 L 719.8 431 L 725.5 425" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="721" y="456" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">Keine Lücke</text>
+      <text x="721" y="476" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">
+        <tspan x="721" dy="0">Alle Randfälle</tspan>
+        <tspan x="721" dy="17">voll abgedeckt</tspan>
+      </text>
+
+      <!-- Karte R2 -->
+      <rect x="822" y="408" width="152" height="102" rx="8" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.25"/>
+      <circle cx="898" cy="428" r="10" fill="#0F766E"/>
+      <path d="M 893.8 428 L 896.8 431 L 902.5 425" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="898" y="456" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">Kein Widerspruch</text>
+      <text x="898" y="476" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">
+        <tspan x="898" dy="0">Regeln stimmen</tspan>
+        <tspan x="898" dy="17">eindeutig überein</tspan>
+      </text>
+
+      <!-- Karte R3 -->
+      <rect x="998" y="408" width="154" height="102" rx="8" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.25"/>
+      <circle cx="1075" cy="428" r="10" fill="#0F766E"/>
+      <path d="M 1070.8 428 L 1073.8 431 L 1079.5 425" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="1075" y="456" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">Schichten-Vorrang</text>
+      <text x="1075" y="476" text-anchor="middle" font-size="12" font-weight="600" fill="#1E3A5F">
+        <tspan x="1075" dy="0">Gesetz &gt; Tarif &gt;</tspan>
+        <tspan x="1075" dy="17">Betrieb &gt; Vertrag</tspan>
+      </text>
+
+      <!-- Sammelpfeil Stufe 3 -> Stufe 4 (24px Abstand, zentriert auf x=898) -->
+      <g fill="none" stroke="#0F766E" stroke-width="1.5">
+        <line x1="721" y1="510" x2="721" y2="521"/>
+        <line x1="898" y1="510" x2="898" y2="521"/>
+        <line x1="1075" y1="510" x2="1075" y2="521"/>
+        <line x1="721" y1="521" x2="1075" y2="521"/>
+        <line x1="898" y1="521" x2="898" y2="531" marker-end="url(#f02-arrow-teal)"/>
+      </g>
+
+      <!-- STUFE 4 RECHTS: Grünes Prüftor (Freigabe-Gate) -->
+      <rect x="644" y="534" width="508" height="70" rx="8" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.6"/>
+      <g clip-path="url(#f02-right-gate-clip)">
+        <rect x="644" y="534" width="7" height="70" fill="#0F766E"/>
+      </g>
+      <!-- Schutzschild-Haken-Icon -->
+      <path d="M 681 554 L 693 559 L 693 569 C 693 576 688 581.5 681 584 C 674 581.5 669 576 669 569 L 669 559 Z" fill="#0F766E"/>
+      <path d="M 676.2 569 L 679.6 572.4 L 686.2 565.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <text x="710" y="564" font-size="13.5" font-weight="700" fill="#0F766E">Freigabe erst bei 0 offenen Pflichten</text>
+      <text x="710" y="583" font-size="12.5" font-weight="400" fill="#134E4A">Prüftor sperrt bei jedem Gegenbeispiel vor Produktivstart</text>
+    </g>
+
+  </g>
+</svg>

@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="f01-title f01-desc">
+  <title id="f01-title">Die vier Bausteine von Nexus — Vom Gesetz zur geprüften Entscheidung</title>
+  <desc id="f01-desc">Gesamtüberblick der vier Bausteine von Nexus: Normen, Unternehmens-Fähigkeiten, zentraler Nexus-Kern als verbindlicher Pflichtpfad sowie Oberflächen und Arbeitsbereiche auf einem gemeinsamen Fundament aus Datenschutz by Design und Kostenbuch pro Fähigkeit.</desc>
+
+  <defs>
+    <style>
+      .f01-font {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      }
+    </style>
+
+    <!-- Soft elevation shadow for the central Nexus-Kern block -->
+    <filter id="f01-core-shadow" x="-6%" y="-4%" width="112%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E3A5F" flood-opacity="0.12"/>
+    </filter>
+
+    <!-- Subtle card shadow -->
+    <filter id="f01-card-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#1E3A5F" flood-opacity="0.05"/>
+    </filter>
+
+    <!-- Clip paths for crisp rounded column headers -->
+    <clipPath id="f01-clip-col1">
+      <rect x="30" y="104" width="232" height="448" rx="10"/>
+    </clipPath>
+    <clipPath id="f01-clip-col2">
+      <rect x="294" y="104" width="244" height="448" rx="10"/>
+    </clipPath>
+    <clipPath id="f01-clip-col3">
+      <rect x="570" y="96" width="308" height="460" rx="11"/>
+    </clipPath>
+    <clipPath id="f01-clip-col4">
+      <rect x="910" y="104" width="260" height="448" rx="10"/>
+    </clipPath>
+
+    <!-- Clip paths for razor-sharp card accent bars -->
+    <clipPath id="f01-clip-c3a">
+      <rect x="586" y="242" width="276" height="84" rx="8"/>
+    </clipPath>
+    <clipPath id="f01-clip-c3b">
+      <rect x="586" y="344" width="276" height="84" rx="8"/>
+    </clipPath>
+    <clipPath id="f01-clip-c3c">
+      <rect x="586" y="446" width="276" height="94" rx="8"/>
+    </clipPath>
+    <clipPath id="f01-clip-c4a">
+      <rect x="926" y="192" width="228" height="104" rx="8"/>
+    </clipPath>
+    <clipPath id="f01-clip-c4b">
+      <rect x="926" y="312" width="228" height="104" rx="8"/>
+    </clipPath>
+    <clipPath id="f01-clip-c4c">
+      <rect x="926" y="432" width="228" height="104" rx="8"/>
+    </clipPath>
+
+    <!-- Arrowhead markers -->
+    <marker id="f01-arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <marker id="f01-arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="f01-arrow-slate" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background & Subtle Frame -->
+  <rect x="1" y="1" width="1198" height="678" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- ======================== HEADER ======================== -->
+  <g class="f01-font">
+    <rect x="30" y="22" width="5" height="44" rx="2.5" fill="#2563EB"/>
+    <text x="46" y="42" font-size="20" font-weight="700" fill="#1E3A5F">Die vier Bausteine von Nexus — Vom Gesetz zur geprüften Entscheidung</text>
+    <text x="46" y="63" font-size="13" font-weight="400" fill="#475569">Gesamtüberblick: Regelwerke, Geschäftsprozesse, zentrale Prüfinstanz und geschützte Arbeitsflächen</text>
+
+    <!-- Principle Pill (Top Right) -->
+    <rect x="788" y="21" width="382" height="46" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="804" y="40" font-size="12" font-weight="700" fill="#1E3A5F">Leitprinzip</text>
+    <text x="804" y="57" font-size="12" font-weight="500" fill="#334155">Code rechnet · Regeln entscheiden · Kern protokolliert</text>
+
+    <line x1="30" y1="82" x2="1170" y2="82" stroke="#E2E8F0" stroke-width="1"/>
+  </g>
+
+  <!-- ======================== BAUSTEIN 1: NORMEN ======================== -->
+  <g class="f01-font" filter="url(#f01-card-shadow)">
+    <rect x="30" y="104" width="232" height="448" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <g clip-path="url(#f01-clip-col1)">
+      <rect x="30" y="104" width="232" height="72" fill="#F1F5F9"/>
+      <rect x="30" y="104" width="232" height="4" fill="#2563EB"/>
+      <line x1="30" y1="176" x2="262" y2="176" stroke="#CBD5E1" stroke-width="1"/>
+    </g>
+
+    <!-- Column 1 Header -->
+    <rect x="46" y="117" width="90" height="21" rx="5" fill="#1E3A5F"/>
+    <text x="91" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">BAUSTEIN 1</text>
+    <text x="46" y="162" font-size="15" font-weight="700" fill="#1E3A5F">Normen</text>
+
+    <!-- Card 1A: Quellen & Schichten -->
+    <rect x="46" y="192" width="200" height="162" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="62" y="216" font-size="13" font-weight="700" fill="#1E3A5F">Vier Vorrang-Schichten</text>
+
+    <circle cx="66" cy="238" r="3" fill="#2563EB"/>
+    <text x="76" y="242" font-size="12.5" font-weight="600" fill="#1E3A5F">Gesetze</text>
+
+    <circle cx="66" cy="260" r="3" fill="#2563EB"/>
+    <text x="76" y="264" font-size="12.5" font-weight="500" fill="#334155">Tarifverträge</text>
+
+    <circle cx="66" cy="282" r="3" fill="#2563EB"/>
+    <text x="76" y="286" font-size="12.5" font-weight="500" fill="#334155">Betriebsvereinbarungen</text>
+
+    <circle cx="66" cy="304" r="3" fill="#64748B"/>
+    <text x="76" y="308" font-size="12.5" font-weight="500" fill="#334155">Einzelverträge</text>
+
+    <line x1="62" y1="321" x2="230" y2="321" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="62" y="339" font-size="12" font-weight="500" fill="#475569">Vorrang: Gesetz schlägt Tarif</text>
+
+    <!-- Vertical Transformation Arrow inside Col 1 -->
+    <line x1="146" y1="359" x2="146" y2="386" stroke="#0F766E" stroke-width="2.2" marker-end="url(#f01-arrow-teal)"/>
+
+    <!-- Card 1B: Geprüfte Regeln -->
+    <rect x="46" y="392" width="200" height="144" rx="8" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.5"/>
+    <circle cx="68" cy="414" r="8" fill="#0F766E"/>
+    <path d="M 64.5 414 L 67 416.8 L 72 411.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="82" y="419" font-size="13.5" font-weight="700" fill="#0F766E">Geprüfte Regeln</text>
+
+    <text x="62" y="441" font-size="12.5" font-weight="600" fill="#1E3A5F">
+      <tspan x="62" dy="0">40 signierte Versionen</tspan>
+      <tspan x="62" dy="17">10 Gesetz · 30 Betrieb</tspan>
+    </text>
+    <text x="62" y="479" font-size="12.5" font-weight="400" fill="#334155">
+      <tspan x="62" dy="0">Mathematisch geprüft:</tspan>
+      <tspan x="62" dy="17">ohne Lücken &amp; Konflikte</tspan>
+    </text>
+    <text x="62" y="517" font-size="12" font-weight="600" fill="#0F766E">Stichtagsgenau gültig</text>
+  </g>
+
+  <!-- ======================== BAUSTEIN 2: UNTERNEHMENS-FÄHIGKEITEN ======================== -->
+  <g class="f01-font" filter="url(#f01-card-shadow)">
+    <rect x="294" y="104" width="244" height="448" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <g clip-path="url(#f01-clip-col2)">
+      <rect x="294" y="104" width="244" height="72" fill="#F1F5F9"/>
+      <rect x="294" y="104" width="244" height="4" fill="#2563EB"/>
+      <line x1="294" y1="176" x2="538" y2="176" stroke="#CBD5E1" stroke-width="1"/>
+    </g>
+
+    <!-- Column 2 Header -->
+    <rect x="310" y="117" width="90" height="21" rx="5" fill="#1E3A5F"/>
+    <text x="355" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">BAUSTEIN 2</text>
+    <text x="310" y="162" font-size="14.5" font-weight="700" fill="#1E3A5F">Unternehmens-Fähigkeiten</text>
+
+    <!-- Card 2A: KPI Banner -->
+    <rect x="310" y="192" width="212" height="58" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.25"/>
+    <rect x="322" y="203" width="38" height="36" rx="6" fill="#DBEAFE"/>
+    <text x="341" y="228" text-anchor="middle" font-size="20" font-weight="700" fill="#2563EB">21</text>
+    <text x="372" y="217" font-size="13" font-weight="700" fill="#1E3A5F">
+      <tspan x="372" dy="0">gebundene</tspan>
+      <tspan x="372" dy="17">Geschäftsprozesse</tspan>
+    </text>
+
+    <!-- Card 2B: Four Process Domains -->
+    <rect x="310" y="264" width="212" height="208" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+
+    <text x="326" y="288" font-size="13" font-weight="700" fill="#1E3A5F">Personal &amp; Zeit (7)</text>
+    <text x="326" y="305" font-size="12" font-weight="400" fill="#475569">Arbeitszeit, Urlaub, Krankheit</text>
+    <line x1="326" y1="316" x2="506" y2="316" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="326" y="337" font-size="13" font-weight="700" fill="#1E3A5F">Besetzung &amp; Verträge (8)</text>
+    <text x="326" y="354" font-size="12" font-weight="400" fill="#475569">Einsatz, Verhandlung, Fristen</text>
+    <line x1="326" y1="365" x2="506" y2="365" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="326" y="386" font-size="13" font-weight="700" fill="#1E3A5F">Finanzen &amp; Budget (3)</text>
+    <text x="326" y="403" font-size="12" font-weight="400" fill="#475569">Kalkulation, Kosten, Rechnung</text>
+    <line x1="326" y1="414" x2="506" y2="414" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="326" y="435" font-size="13" font-weight="700" fill="#1E3A5F">Ausstattung &amp; Eingang (3)</text>
+    <text x="326" y="452" font-size="12" font-weight="400" fill="#475569">Arbeitsmittel, Zugang, Belege</text>
+
+    <!-- Card 2C: Fachmodell Footer -->
+    <rect x="310" y="486" width="212" height="50" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="326" y="507" font-size="12.5" font-weight="600" fill="#1E3A5F">
+      <tspan x="326" dy="0">Ein gemeinsames Fachmodell</tspan>
+      <tspan x="326" dy="17" font-size="12" font-weight="400" fill="#475569">43 Aktionen · klar getrennt</tspan>
+    </text>
+  </g>
+
+  <!-- ======================== BAUSTEIN 3: NEXUS-KERN (ZENTRUM) ======================== -->
+  <g class="f01-font" filter="url(#f01-core-shadow)">
+    <rect x="570" y="96" width="308" height="460" rx="11" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="2"/>
+    <g clip-path="url(#f01-clip-col3)">
+      <rect x="570" y="96" width="308" height="80" fill="#1E3A5F"/>
+    </g>
+
+    <!-- Column 3 Header -->
+    <rect x="586" y="109" width="90" height="21" rx="5" fill="#2563EB"/>
+    <text x="631" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">BAUSTEIN 3</text>
+    <text x="586" y="150" font-size="15" font-weight="700" fill="#FFFFFF">Nexus-Kern</text>
+    <text x="586" y="167" font-size="12" font-weight="400" fill="#CBD5E1">Zentrale, deterministische Prüfinstanz</text>
+
+    <!-- Prominent Security Badge: Verbindlicher Pflichtpfad (Optically Centered) -->
+    <rect x="586" y="190" width="276" height="38" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.75"/>
+    <g transform="translate(625, 199)">
+      <path d="M 9 0.5 L 17 3.8 L 17 9.8 C 17 14.5 13.5 18 9 19.5 C 4.5 18 1 14.5 1 9.8 L 1 3.8 Z" fill="#B91C1C"/>
+      <rect x="6" y="9.2" width="6" height="4.8" rx="1" fill="#FFFFFF"/>
+      <path d="M 7.2 9.2 L 7.2 7.4 C 7.2 6.2 10.8 6.2 10.8 7.4 L 10.8 9.2" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
+    </g>
+    <text x="652" y="214" font-size="13.5" font-weight="700" fill="#B91C1C">Verbindlicher Pflichtpfad</text>
+
+    <!-- Card 3A: Deterministische Regelprüfung -->
+    <g clip-path="url(#f01-clip-c3a)">
+      <rect x="586" y="242" width="276" height="84" fill="#FFFFFF"/>
+      <rect x="586" y="242" width="6" height="84" fill="#2563EB"/>
+    </g>
+    <rect x="586" y="242" width="276" height="84" rx="8" fill="none" stroke="#2563EB" stroke-width="1.25"/>
+    <text x="606" y="266" font-size="13.5" font-weight="700" fill="#1E3A5F">Deterministische Regelprüfung</text>
+    <text x="606" y="287" font-size="12.5" font-weight="400" fill="#334155">
+      <tspan x="606" dy="0">Prüft Befugnis &amp; Regeln live</tspan>
+      <tspan x="606" dy="18">Risiko 0–3 · Sicherer Stopp</tspan>
+    </text>
+
+    <!-- Internal Step Connector 1 -->
+    <line x1="724" y1="329" x2="724" y2="340" stroke="#64748B" stroke-width="1.75" marker-end="url(#f01-arrow-slate)"/>
+
+    <!-- Card 3B: Haltepunkte & Vier-Augen -->
+    <g clip-path="url(#f01-clip-c3b)">
+      <rect x="586" y="344" width="276" height="84" fill="#FFFBEB"/>
+      <rect x="586" y="344" width="6" height="84" fill="#B45309"/>
+    </g>
+    <rect x="586" y="344" width="276" height="84" rx="8" fill="none" stroke="#B45309" stroke-width="1.25"/>
+    <text x="606" y="368" font-size="13.5" font-weight="700" fill="#B45309">Haltepunkte &amp; Vier-Augen</text>
+    <text x="606" y="389" font-size="12.5" font-weight="400" fill="#334155">
+      <tspan x="606" dy="0">Stopp vor kritischer Wirkung</tspan>
+      <tspan x="606" dy="18">Keine Selbstfreigabe möglich</tspan>
+    </text>
+
+    <!-- Internal Step Connector 2 -->
+    <line x1="724" y1="431" x2="724" y2="442" stroke="#64748B" stroke-width="1.75" marker-end="url(#f01-arrow-slate)"/>
+
+    <!-- Card 3C: Unveränderliches Nachweisprotokoll -->
+    <g clip-path="url(#f01-clip-c3c)">
+      <rect x="586" y="446" width="276" height="94" fill="#ECFDF5"/>
+      <rect x="586" y="446" width="6" height="94" fill="#0F766E"/>
+    </g>
+    <rect x="586" y="446" width="276" height="94" rx="8" fill="none" stroke="#0F766E" stroke-width="1.25"/>
+    <text x="606" y="469" font-size="13.5" font-weight="700" fill="#0F766E">
+      <tspan x="606" dy="0">Unveränderliches</tspan>
+      <tspan x="606" dy="17">Nachweisprotokoll</tspan>
+    </text>
+    <text x="606" y="507" font-size="12.5" font-weight="400" fill="#334155">
+      <tspan x="606" dy="0">Kryptografisch signiert</tspan>
+      <tspan x="606" dy="17">Lückenlos prüf- &amp; wiederholbar</tspan>
+    </text>
+  </g>
+
+  <!-- ======================== BAUSTEIN 4: OBERFLÄCHEN & ARBEITSBEREICHE ======================== -->
+  <g class="f01-font" filter="url(#f01-card-shadow)">
+    <rect x="910" y="104" width="260" height="448" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <g clip-path="url(#f01-clip-col4)">
+      <rect x="910" y="104" width="260" height="72" fill="#F1F5F9"/>
+      <rect x="910" y="104" width="260" height="4" fill="#2563EB"/>
+      <line x1="910" y1="176" x2="1170" y2="176" stroke="#CBD5E1" stroke-width="1"/>
+    </g>
+
+    <!-- Column 4 Header -->
+    <rect x="926" y="117" width="90" height="21" rx="5" fill="#1E3A5F"/>
+    <text x="971" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">BAUSTEIN 4</text>
+    <text x="926" y="162" font-size="14" font-weight="700" fill="#1E3A5F">Oberflächen &amp; Arbeitsbereiche</text>
+
+    <!-- Card 4A: Werkbank für Menschen -->
+    <g clip-path="url(#f01-clip-c4a)">
+      <rect x="926" y="192" width="228" height="104" fill="#FFFFFF"/>
+      <rect x="926" y="192" width="6" height="104" fill="#0F766E"/>
+    </g>
+    <rect x="926" y="192" width="228" height="104" rx="8" fill="none" stroke="#0F766E" stroke-width="1.25"/>
+    <text x="946" y="217" font-size="13.5" font-weight="700" fill="#0F766E">Werkbank für Menschen</text>
+    <text x="946" y="239" font-size="12.5" font-weight="400" fill="#334155">
+      <tspan x="946" dy="0">Geschützte Freigabe-Fläche</tspan>
+      <tspan x="946" dy="18">Bestätigt Haltepunkte nach</tspan>
+      <tspan x="946" dy="18">dem Vier-Augen-Prinzip</tspan>
+    </text>
+
+    <!-- Card 4B: KI-Assistent bereitet nur vor -->
+    <g clip-path="url(#f01-clip-c4b)">
+      <rect x="926" y="312" width="228" height="104" fill="#FFFBEB"/>
+      <rect x="926" y="312" width="6" height="104" fill="#B45309"/>
+    </g>
+    <rect x="926" y="312" width="228" height="104" rx="8" fill="none" stroke="#B45309" stroke-width="1.25"/>
+    <text x="946" y="336" font-size="13.5" font-weight="700" fill="#B45309">
+      <tspan x="946" dy="0">KI-Assistent</tspan>
+      <tspan x="946" dy="17">bereitet nur vor</tspan>
+    </text>
+    <text x="946" y="376" font-size="12.5" font-weight="400" fill="#334155">
+      <tspan x="946" dy="0">Erstellt Entwürfe · kein</tspan>
+      <tspan x="946" dy="18">Zugriff auf das Prüftor</tspan>
+    </text>
+
+    <!-- Card 4C: Abgeschottete Arbeitsbereiche -->
+    <g clip-path="url(#f01-clip-c4c)">
+      <rect x="926" y="432" width="228" height="104" fill="#FFFFFF"/>
+      <rect x="926" y="432" width="6" height="104" fill="#1E3A5F"/>
+    </g>
+    <rect x="926" y="432" width="228" height="104" rx="8" fill="none" stroke="#1E3A5F" stroke-width="1.25"/>
+    <text x="946" y="456" font-size="13.5" font-weight="700" fill="#1E3A5F">
+      <tspan x="946" dy="0">Abgeschottete</tspan>
+      <tspan x="946" dy="17">Arbeitsbereiche</tspan>
+    </text>
+    <text x="946" y="496" font-size="12.5" font-weight="400" fill="#334155">
+      <tspan x="946" dy="0">Trennt Teams, Daten, Rollen</tspan>
+      <tspan x="946" dy="18">und eigene Monatsbudgets</tspan>
+    </text>
+  </g>
+
+  <!-- ======================== HORIZONTAL FLOW ARROWS ======================== -->
+  <g>
+    <!-- 1 -> 2 -->
+    <line x1="265" y1="336" x2="289" y2="336" stroke="#2563EB" stroke-width="2.75" marker-end="url(#f01-arrow-blue)"/>
+    <!-- 2 -> 3 -->
+    <line x1="541" y1="336" x2="565" y2="336" stroke="#2563EB" stroke-width="2.75" marker-end="url(#f01-arrow-blue)"/>
+    <!-- 3 -> 4 (geprüfte Ergebnisse & Haltepunkte) -->
+    <line x1="881" y1="326" x2="905" y2="326" stroke="#2563EB" stroke-width="2.75" marker-end="url(#f01-arrow-blue)"/>
+    <!-- 4 -> 3 (Freigaben & Entwürfe zurück über den Kern) -->
+    <line x1="907" y1="348" x2="883" y2="348" stroke="#0F766E" stroke-width="2.25" marker-end="url(#f01-arrow-teal)"/>
+  </g>
+
+  <!-- ======================== FOUNDATION CONNECTORS ======================== -->
+  <g>
+    <line x1="146" y1="554" x2="146" y2="582" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="146" cy="552" r="3" fill="#1E3A5F"/>
+    <circle cx="146" cy="584" r="3" fill="#1E3A5F"/>
+
+    <line x1="416" y1="554" x2="416" y2="582" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="416" cy="552" r="3" fill="#1E3A5F"/>
+    <circle cx="416" cy="584" r="3" fill="#1E3A5F"/>
+
+    <line x1="724" y1="558" x2="724" y2="582" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="724" cy="556" r="3" fill="#1E3A5F"/>
+    <circle cx="724" cy="584" r="3" fill="#1E3A5F"/>
+
+    <line x1="1040" y1="554" x2="1040" y2="582" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="1040" cy="552" r="3" fill="#1E3A5F"/>
+    <circle cx="1040" cy="584" r="3" fill="#1E3A5F"/>
+  </g>
+
+  <!-- ======================== BOTTOM BAR: FUNDAMENT ======================== -->
+  <g class="f01-font">
+    <rect x="30" y="584" width="1140" height="70" rx="10" fill="#1E3A5F"/>
+
+    <!-- Foundation Shield Icon Badge -->
+    <rect x="48" y="599" width="40" height="40" rx="8" fill="#0F766E"/>
+    <path d="M 68 608 L 77 611.8 L 77 618.5 C 77 624.2 73.2 628.4 68 630.2 C 62.8 628.4 59 624.2 59 618.5 L 59 611.8 Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M 64.5 619 L 67 621.8 L 72 616.2" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Bottom Bar Title & Subtitle -->
+    <text x="104" y="616" font-size="15" font-weight="700" fill="#FFFFFF">Datenschutz by Design &amp; Kostenbuch pro Fähigkeit</text>
+    <text x="104" y="636" font-size="12.5" font-weight="400" fill="#CBD5E1">Verbindliche Querschnitts-Leitplanken über alle vier Bausteine hinweg</text>
+
+    <!-- Right Pillar 1: Datenschutzklassen -->
+    <rect x="646" y="597" width="248" height="44" rx="7" fill="#264773" stroke="#3B6294" stroke-width="1"/>
+    <text x="662" y="616" font-size="12.5" font-weight="700" fill="#5EEAD4">5 Datenschutzklassen</text>
+    <text x="662" y="633" font-size="12" font-weight="400" fill="#E2E8F0">Strenge Datentrennung ab Werk</text>
+
+    <!-- Right Pillar 2: Kostenbuch -->
+    <rect x="908" y="597" width="246" height="44" rx="7" fill="#264773" stroke="#3B6294" stroke-width="1"/>
+    <text x="924" y="616" font-size="12.5" font-weight="700" fill="#FCD34D">Kostenbuch &amp; Budgets</text>
+    <text x="924" y="633" font-size="12" font-weight="400" fill="#E2E8F0">Verbrauch je Fähigkeit begrenzt</text>
+  </g>
+</svg>

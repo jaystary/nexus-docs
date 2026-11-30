@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 620"
+     width="1200"
+     height="620"
+     role="img"
+     aria-labelledby="f03-title f03-desc">
+  <title id="f03-title">Lebenszyklus eines Vorgangs mit menschlichem Haltepunkt und Nachweis</title>
+  <desc id="f03-desc">Horizontales fünfstufiges Ablaufdiagramm vom Start und Fakten über Regelprüfung im Kern, hervorgehobenen menschlichen Haltepunkt mit Vier-Augen-Prinzip für Risikoklasse 2 bis 3, kontrollierte Wirkung bis zum kryptografisch beweisbaren Nachweisprotokoll, inklusive sicherem Stopp bei Unklarheit oder Ablehnung.</desc>
+
+  <defs>
+    <filter id="f03-shadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <filter id="f03-shadow-hold" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#B45309" flood-opacity="0.16"/>
+    </filter>
+
+    <!-- Exakte Clip-Pfade für bündige Akzentleisten innerhalb abgerundeter Karten -->
+    <clipPath id="f03-clip-ph1"><rect x="28" y="98" width="430" height="24" rx="5"/></clipPath>
+    <clipPath id="f03-clip-ph3"><rect x="742" y="98" width="430" height="24" rx="5"/></clipPath>
+    <clipPath id="f03-clip-s1"><rect x="28" y="134" width="202" height="240" rx="10"/></clipPath>
+    <clipPath id="f03-clip-s2"><rect x="256" y="134" width="202" height="240" rx="10"/></clipPath>
+    <clipPath id="f03-clip-s3"><rect x="484" y="128" width="232" height="252" rx="12"/></clipPath>
+    <clipPath id="f03-clip-s4"><rect x="742" y="134" width="202" height="240" rx="10"/></clipPath>
+    <clipPath id="f03-clip-s5"><rect x="970" y="134" width="202" height="240" rx="10"/></clipPath>
+    <clipPath id="f03-clip-stop"><rect x="384" y="456" width="432" height="98" rx="10"/></clipPath>
+
+    <marker id="f03-arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="f03-arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#0F766E"/>
+    </marker>
+    <marker id="f03-arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#B91C1C"/>
+    </marker>
+    <marker id="f03-arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1 1.8 L 8.5 5 L 1 8.2 Z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <!-- Publikationshintergrund & Rahmen -->
+    <rect x="0" y="0" width="1200" height="620" fill="#FFFFFF"/>
+    <rect x="1" y="1" width="1198" height="618" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+    <!-- Kopfbereich -->
+    <rect x="28" y="26" width="5" height="44" rx="2.5" fill="#1E3A5F"/>
+    <text x="44" y="47" font-size="20" font-weight="700" fill="#1E3A5F">Lebenszyklus eines Vorgangs mit menschlichem Haltepunkt und Nachweis</text>
+    <text x="44" y="69" font-size="13" font-weight="400" fill="#475569">Fünf gesteuerte Stationen vom Auslöser bis zum unveränderlichen Beleg — mit sicherem Stopp im Zweifel</text>
+
+    <rect x="946" y="30" width="226" height="30" rx="15" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="1059" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A5F">5 Stationen · Prüftor ohne KI</text>
+
+    <line x1="28" y1="86" x2="1172" y2="86" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Phasen-Kopfzeile (3 Gruppen) -->
+    <g>
+      <!-- Gruppe 1-2 -->
+      <rect x="28" y="98" width="430" height="24" rx="5" fill="#F8FAFC"/>
+      <rect x="28" y="98" width="5" height="24" fill="#1E3A5F" clip-path="url(#f03-clip-ph1)"/>
+      <rect x="28" y="98" width="430" height="24" rx="5" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="243" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A5F" letter-spacing="0.04em">1–2 · VORBEREITUNG &amp; PRÜFUNG IM KERN</text>
+
+      <!-- Gruppe 3 -->
+      <rect x="484" y="98" width="232" height="24" rx="5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
+      <text x="600" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309" letter-spacing="0.04em">3 · MENSCHLICHE HOHEIT</text>
+
+      <!-- Gruppe 4-5 -->
+      <rect x="742" y="98" width="430" height="24" rx="5" fill="#ECFDF5"/>
+      <rect x="742" y="98" width="5" height="24" fill="#0F766E" clip-path="url(#f03-clip-ph3)"/>
+      <rect x="742" y="98" width="430" height="24" rx="5" fill="none" stroke="#99F6E4" stroke-width="1"/>
+      <text x="957" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E" letter-spacing="0.04em">4–5 · WIRKUNG &amp; BEWEISKRAFT</text>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- SCHRITT 1: Start & Fakten (x=28..230, w=202, y=134..374)  -->
+    <!-- ========================================================= -->
+    <rect x="28" y="134" width="202" height="240" rx="10" fill="#F8FAFC" filter="url(#f03-shadow)"/>
+    <rect x="28" y="134" width="202" height="7" fill="#2563EB" clip-path="url(#f03-clip-s1)"/>
+    <rect x="28" y="134" width="202" height="240" rx="10" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+
+    <!-- Schritt 1 Icon & Kategorie -->
+    <rect x="44" y="153" width="26" height="26" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <path d="M 52 160 H 60 L 63 163 V 173 H 52 Z" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linejoin="round"/>
+    <line x1="54.5" y1="166" x2="60.5" y2="166" stroke="#2563EB" stroke-width="1.4" stroke-linecap="round"/>
+    <line x1="54.5" y1="169.5" x2="59" y2="169.5" stroke="#2563EB" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="79" y="171" font-size="12" font-weight="700" fill="#2563EB" letter-spacing="0.04em">AUSLÖSER</text>
+
+    <text x="44" y="210" font-size="14.5" font-weight="700" fill="#1E3A5F">1. Start &amp; Fakten</text>
+    <line x1="44" y1="228" x2="214" y2="228" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="44" y="250" font-size="11.5" font-weight="700" fill="#1E3A5F">Werkbank · Zeitplan · Eingang</text>
+
+    <circle cx="48" cy="272" r="2.3" fill="#2563EB"/>
+    <text x="57" y="276" font-size="12.5" fill="#334155">
+      <tspan x="57" dy="0">Befugnis &amp; Auslöser</tspan>
+      <tspan x="57" dy="17">live im Kern geprüft</tspan>
+    </text>
+
+    <circle cx="48" cy="316" r="2.3" fill="#2563EB"/>
+    <text x="57" y="320" font-size="12.5" fill="#334155">
+      <tspan x="57" dy="0">Freigegebene Fakten</tspan>
+      <tspan x="57" dy="17">(optional KI-Entwurf)</tspan>
+    </text>
+
+    <!-- Pfeil 1 -> 2 -->
+    <line x1="231" y1="254" x2="254" y2="254" stroke="#1E3A5F" stroke-width="2.2" marker-end="url(#f03-arrow-navy)"/>
+
+    <!-- =============================================================== -->
+    <!-- SCHRITT 2: Regelprüfung im Kern (x=256..458, w=202, y=134..374) -->
+    <!-- =============================================================== -->
+    <rect x="256" y="134" width="202" height="240" rx="10" fill="#F8FAFC" filter="url(#f03-shadow)"/>
+    <rect x="256" y="134" width="202" height="7" fill="#1E3A5F" clip-path="url(#f03-clip-s2)"/>
+    <rect x="256" y="134" width="202" height="240" rx="10" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+
+    <!-- Schritt 2 Icon & Kategorie -->
+    <rect x="272" y="153" width="26" height="26" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <path d="M 278 162 L 285 158.5 L 292 162 L 285 165.5 Z" fill="none" stroke="#1E3A5F" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M 278 166.5 L 285 170 L 292 166.5" fill="none" stroke="#1E3A5F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 278 170.5 L 285 174 L 292 170.5" fill="none" stroke="#1E3A5F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="307" y="171" font-size="12" font-weight="700" fill="#1E3A5F" letter-spacing="0.04em">PRÜFLOGIK</text>
+
+    <text x="272" y="200" font-size="14.5" font-weight="700" fill="#1E3A5F">
+      <tspan x="272" dy="0">2. Regelprüfung</tspan>
+      <tspan x="272" dy="18">im Kern</tspan>
+    </text>
+    <line x1="272" y1="228" x2="442" y2="228" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="272" y="250" font-size="13" font-weight="700" fill="#1E3A5F">Schichten &amp; Grenzen</text>
+
+    <circle cx="276" cy="272" r="2.3" fill="#1E3A5F"/>
+    <text x="285" y="276" font-size="12.5" fill="#334155">
+      <tspan x="285" dy="0">Gesetz, Tarif, Betrieb</tspan>
+      <tspan x="285" dy="17">und Vertrag geprüft</tspan>
+    </text>
+
+    <circle cx="276" cy="316" r="2.3" fill="#1E3A5F"/>
+    <text x="285" y="320" font-size="12.5" fill="#334155">
+      <tspan x="285" dy="0">Risikoklasse 0 bis 3</tspan>
+      <tspan x="285" dy="17">ohne KI festgelegt</tspan>
+    </text>
+
+    <!-- Pfeil 2 -> 3 -->
+    <line x1="459" y1="254" x2="482" y2="254" stroke="#1E3A5F" stroke-width="2.2" marker-end="url(#f03-arrow-navy)"/>
+
+    <!-- ====================================================================== -->
+    <!-- SCHRITT 3: Haltepunkt (Hold) — HERVORGEHOBEN (x=484..716, y=128..380)  -->
+    <!-- ====================================================================== -->
+    <rect x="484" y="128" width="232" height="252" rx="12" fill="#FFFBEB" filter="url(#f03-shadow-hold)"/>
+    <rect x="484" y="128" width="232" height="9" fill="#B45309" clip-path="url(#f03-clip-s3)"/>
+    <rect x="484" y="128" width="232" height="252" rx="12" fill="none" stroke="#B45309" stroke-width="2.4"/>
+
+    <!-- Schritt 3 Icon & Kategorie -->
+    <rect x="500" y="149" width="28" height="28" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+    <rect x="509.5" y="156.5" width="3.5" height="13" rx="1.2" fill="#B45309"/>
+    <rect x="515.5" y="156.5" width="3.5" height="13" rx="1.2" fill="#B45309"/>
+    <text x="537" y="168" font-size="12" font-weight="700" fill="#B45309" letter-spacing="0.04em">ENTSCHEIDUNGSPUNKT</text>
+
+    <text x="500" y="203" font-size="15" font-weight="700" fill="#78350F">3. Haltepunkt (Hold)</text>
+
+    <!-- Kern-Hervorhebung im Haltepunkt -->
+    <rect x="500" y="216" width="200" height="54" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="600" y="238" text-anchor="middle" font-size="13.5" font-weight="700" fill="#78350F">Mensch entscheidet</text>
+    <text x="600" y="257" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">Vier-Augen-Prinzip</text>
+
+    <!-- Risikoklassen-Badge -->
+    <rect x="520" y="280" width="160" height="26" rx="13" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>
+    <text x="600" y="297" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">Risikoklasse 2–3</text>
+
+    <circle cx="506" cy="326" r="2.4" fill="#B45309"/>
+    <text x="516" y="330" font-size="12.5" fill="#334155">Fakten &amp; Regel liegen vor</text>
+
+    <circle cx="506" cy="349" r="2.4" fill="#B45309"/>
+    <text x="516" y="353" font-size="12.5" fill="#334155">Zweite Rolle gibt frei</text>
+
+    <!-- Pfeil 3 -> 4 (Freigabe in Teal/Grün) -->
+    <line x1="718" y1="254" x2="740" y2="254" stroke="#0F766E" stroke-width="2.5" marker-end="url(#f03-arrow-teal)"/>
+
+    <!-- ================================================================ -->
+    <!-- SCHRITT 4: Kontrollierte Wirkung (x=742..944, w=202, y=134..374) -->
+    <!-- ================================================================ -->
+    <rect x="742" y="134" width="202" height="240" rx="10" fill="#ECFDF5" filter="url(#f03-shadow)"/>
+    <rect x="742" y="134" width="202" height="7" fill="#0F766E" clip-path="url(#f03-clip-s4)"/>
+    <rect x="742" y="134" width="202" height="240" rx="10" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+
+    <!-- Schritt 4 Icon & Kategorie -->
+    <rect x="758" y="153" width="26" height="26" rx="6" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+    <path d="M 765.5 166.5 L 769.5 170.5 L 777 162" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="793" y="171" font-size="12" font-weight="700" fill="#0F766E" letter-spacing="0.04em">NACH FREIGABE</text>
+
+    <text x="758" y="200" font-size="14.5" font-weight="700" fill="#1E3A5F">
+      <tspan x="758" dy="0">4. Prüftor &amp;</tspan>
+      <tspan x="758" dy="18">Wirkung</tspan>
+    </text>
+    <line x1="758" y1="228" x2="928" y2="228" stroke="#99F6E4" stroke-width="1.2"/>
+
+    <text x="758" y="250" font-size="13" font-weight="700" fill="#0F766E">Geprüfte Außenwirkung</text>
+
+    <circle cx="762" cy="272" r="2.3" fill="#0F766E"/>
+    <text x="771" y="276" font-size="12.5" fill="#334155">
+      <tspan x="771" dy="0">Vertrag, Buchung,</tspan>
+      <tspan x="771" dy="17">Meldung ausführen</tspan>
+    </text>
+
+    <circle cx="762" cy="316" r="2.3" fill="#0F766E"/>
+    <text x="771" y="320" font-size="12.5" fill="#334155">
+      <tspan x="771" dy="0">Vorab markiert:</tspan>
+      <tspan x="771" dy="17">höchstens einmal</tspan>
+    </text>
+
+    <!-- Pfeil 4 -> 5 -->
+    <line x1="945" y1="254" x2="968" y2="254" stroke="#0F766E" stroke-width="2.2" marker-end="url(#f03-arrow-teal)"/>
+
+    <!-- =============================================================== -->
+    <!-- SCHRITT 5: Nachweisprotokoll (x=970..1172, w=202, y=134..374)   -->
+    <!-- =============================================================== -->
+    <rect x="970" y="134" width="202" height="240" rx="10" fill="#F8FAFC" filter="url(#f03-shadow)"/>
+    <rect x="970" y="134" width="202" height="7" fill="#1E3A5F" clip-path="url(#f03-clip-s5)"/>
+    <rect x="970" y="134" width="202" height="240" rx="10" fill="none" stroke="#1E3A5F" stroke-width="1.6"/>
+
+    <!-- Schritt 5 Icon & Kategorie -->
+    <rect x="986" y="153" width="26" height="26" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <path d="M 999 158.5 L 1005.5 161 V 166.5 C 1005.5 170.5 1002.8 173 999 174.5 C 995.2 173 992.5 170.5 992.5 166.5 V 161 Z" fill="none" stroke="#1E3A5F" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M 996.2 166.3 L 998.2 168.3 L 1002 164.3" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1021" y="171" font-size="12" font-weight="700" fill="#1E3A5F" letter-spacing="0.04em">BEWEISKRAFT</text>
+
+    <text x="986" y="210" font-size="14" font-weight="700" fill="#1E3A5F">5. Nachweisprotokoll</text>
+    <line x1="986" y1="228" x2="1156" y2="228" stroke="#CBD5E1" stroke-width="1"/>
+
+    <text x="986" y="250" font-size="13" font-weight="700" fill="#1E3A5F">Unveränderlicher Beleg</text>
+
+    <circle cx="990" cy="272" r="2.3" fill="#1E3A5F"/>
+    <text x="999" y="276" font-size="12.5" fill="#334155">
+      <tspan x="999" dy="0">Kryptografisch</tspan>
+      <tspan x="999" dy="17">beweisbar verkettet</tspan>
+    </text>
+
+    <circle cx="990" cy="310" r="2.3" fill="#1E3A5F"/>
+    <text x="999" y="314" font-size="12.5" fill="#334155">Jederzeit wiederholbar</text>
+
+    <circle cx="990" cy="333" r="2.3" fill="#1E3A5F"/>
+    <text x="999" y="337" font-size="12.5" fill="#334155">
+      <tspan x="999" dy="0">Ohne persönliche</tspan>
+      <tspan x="999" dy="17">Klartextdaten</tspan>
+    </text>
+
+    <!-- =============================================================== -->
+    <!-- ABZWEIG UNTER SCHRITT 3: Sicherer Stopp (Fail-Closed)           -->
+    <!-- =============================================================== -->
+    <line x1="600" y1="381" x2="600" y2="398" stroke="#B91C1C" stroke-width="2.4"/>
+
+    <rect x="466" y="398" width="268" height="28" rx="14" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+    <text x="600" y="416" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B91C1C">Bei Unklarheit oder Ablehnung</text>
+
+    <line x1="600" y1="426" x2="600" y2="453" stroke="#B91C1C" stroke-width="2.4" marker-end="url(#f03-arrow-red)"/>
+
+    <!-- Sicherer Stopp Box (x=384..816, w=432, y=456..554, h=98) -->
+    <rect x="384" y="456" width="432" height="98" rx="10" fill="#FEF2F2" filter="url(#f03-shadow)"/>
+    <rect x="384" y="456" width="8" height="98" fill="#B91C1C" clip-path="url(#f03-clip-stop)"/>
+    <rect x="384" y="456" width="432" height="98" rx="10" fill="none" stroke="#B91C1C" stroke-width="2"/>
+
+    <!-- Stopp-Icon -->
+    <circle cx="422" cy="505" r="18" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.8"/>
+    <line x1="415.5" y1="498.5" x2="428.5" y2="511.5" stroke="#B91C1C" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="428.5" y1="498.5" x2="415.5" y2="511.5" stroke="#B91C1C" stroke-width="2.4" stroke-linecap="round"/>
+
+    <text x="454" y="487" font-size="15" font-weight="700" fill="#991B1B">Sicherer Stopp (Fail-Closed)</text>
+    <text x="454" y="510" font-size="12.5" fill="#334155">
+      <tspan x="454" dy="0">Keine Außenwirkung, Bestand bleibt unverändert.</tspan>
+      <tspan x="454" dy="18">Kern protokolliert Abbruchgrund und Zeitpunkt.</tspan>
+    </text>
+
+    <!-- Gestrichelte Belegspur: Sicherer Stopp -> Schritt 5 Nachweisprotokoll -->
+    <line x1="817" y1="505" x2="844" y2="505" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <rect x="844" y="491" width="194" height="28" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="941" y="509" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Kern protokolliert Abbruch</text>
+    <path d="M 1038 505 L 1059 505 Q 1071 505 1071 493 L 1071 378" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#f03-arrow-slate)"/>
+
+    <!-- =============================================================== -->
+    <!-- LINKS UNTEN: Durchgängige Schutzprinzipien (x=28..354, y=456..554) -->
+    <!-- =============================================================== -->
+    <rect x="28" y="456" width="326" height="98" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" filter="url(#f03-shadow)"/>
+    <text x="44" y="480" font-size="12" font-weight="700" fill="#1E3A5F" letter-spacing="0.04em">DURCHGÄNGIGE SCHUTZPRINZIPIEN</text>
+
+    <circle cx="48" cy="497" r="2.2" fill="#1E3A5F"/>
+    <text x="57" y="501" font-size="12" fill="#334155">Zwei Zeitachsen: Stichtag &amp; Echtzeit</text>
+
+    <circle cx="48" cy="516" r="2.2" fill="#2563EB"/>
+    <text x="57" y="520" font-size="12" fill="#334155">Klasse 0–1: Geprüfter Regelpfad</text>
+
+    <circle cx="48" cy="535" r="2.2" fill="#B45309"/>
+    <text x="57" y="539" font-size="12" fill="#334155">Klasse 2–3: Haltepunkt &amp; Vier-Augen</text>
+
+    <!-- =============================================================== -->
+    <!-- FUSSZEILE / FARBLEGENDE (y=570..604)                            -->
+    <!-- =============================================================== -->
+    <rect x="28" y="570" width="1144" height="34" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+
+    <circle cx="54" cy="587" r="5" fill="#1E3A5F"/>
+    <text x="66" y="591" font-size="12" fill="#334155">Steuerung &amp; Prüfung im Kern</text>
+
+    <circle cx="284" cy="587" r="5" fill="#B45309"/>
+    <text x="296" y="591" font-size="12" fill="#334155">Menschlicher Haltepunkt (Hold)</text>
+
+    <circle cx="534" cy="587" r="5" fill="#0F766E"/>
+    <text x="546" y="591" font-size="12" fill="#334155">Freigabe &amp; kontrollierte Wirkung</text>
+
+    <circle cx="796" cy="587" r="5" fill="#B91C1C"/>
+    <text x="808" y="591" font-size="12" fill="#334155">Sicherer Stopp (Fail-Closed)</text>
+
+    <line x1="1008" y1="587" x2="1028" y2="587" stroke="#64748B" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="1036" y="591" font-size="12" fill="#334155">Nachweisprotokoll</text>
+  </g>
+</svg>

@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="f06-title f06-desc">
+  <title id="f06-title">Vertrauens- und Trennungsgrenzen im Unternehmen</title>
+  <desc id="f06-desc">Geschichtetes Sicherheitsdiagramm mit drei streng getrennten Arbeitsbereichen, zeilenweisem Datenbank-Schutz nach DSGVO Artikel 9 sowie unveränderlichem Nachweisprotokoll und externem Zeugen.</desc>
+
+  <defs>
+    <filter id="f06-card-shadow" x="-2%" y="-4%" width="104%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+
+    <marker id="f06-arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="f06-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="f06-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#B45309"/>
+    </marker>
+    <marker id="f06-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <style>
+    .f06-sans {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    }
+  </style>
+
+  <!-- Publikationshintergrund -->
+  <rect x="1" y="1" width="1198" height="658" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Kopfbereich -->
+  <g id="f06-header" class="f06-sans">
+    <rect x="32" y="18" width="5" height="40" rx="2.5" fill="#1E3A5F"/>
+    <text x="48" y="36" font-size="20" font-weight="700" fill="#1E3A5F">Vertrauens- und Trennungsgrenzen im Unternehmen</text>
+    <text x="48" y="55" font-size="12.5" font-weight="400" fill="#334155">Abgeschottete Arbeitsbereiche, Datenschutz pro Datenzeile und unabhängige Prüfbarkeit</text>
+
+    <!-- Grundsatz-Plakette rechts -->
+    <rect x="836" y="22" width="332" height="30" rx="15" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+    <g transform="translate(852, 29)">
+      <path d="M8 1 L14 3.5 V7.8 C14 11.4 11.4 14.3 8 15.5 C4.6 14.3 2 11.4 2 7.8 V3.5 Z" fill="none" stroke="#B91C1C" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M5.6 8.2 L7.4 10 L10.8 6.4" fill="none" stroke="#B91C1C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="876" y="41" font-size="11.5" font-weight="700" fill="#B91C1C">Grundsatz: Sicherer Stopp ohne Freigabe</text>
+  </g>
+
+  <!-- Äußerer konzentrischer Schutzrahmen um Betriebsbereiche und Datenbank -->
+  <rect id="f06-platform-perimeter" x="18" y="72" width="1164" height="430" rx="14" fill="#F8FAFC" fill-opacity="0.55" stroke="#CBD5E1" stroke-width="1.25" stroke-dasharray="6 4"/>
+
+  <!-- Trennwände zwischen den drei vertikalen Bereichen -->
+  <g id="f06-separation-walls" class="f06-sans">
+    <!-- Linke Trennwand (zwischen Bereich A und Bereich B, Mitte x=401) -->
+    <rect x="394" y="110" width="14" height="232" rx="4" fill="#FEF2F2"/>
+    <line x1="401" y1="110" x2="401" y2="342" stroke="#B91C1C" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <line x1="391" y1="342" x2="411" y2="342" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Sperr-Plakette oben links -->
+    <rect x="246" y="82" width="310" height="28" rx="14" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+    <text x="401" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">Strenge Bereichstrennung (kein Übergriff)</text>
+    <!-- Sperr-Symbol Mitte links -->
+    <circle cx="401" cy="238" r="14" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+    <circle cx="401" cy="238" r="7.5" fill="none" stroke="#B91C1C" stroke-width="1.8"/>
+    <line x1="395.8" y1="243.2" x2="406.2" y2="232.8" stroke="#B91C1C" stroke-width="1.9" stroke-linecap="round"/>
+
+    <!-- Rechte Trennwand (zwischen Bereich B und Bereich C, Mitte x=799) -->
+    <rect x="792" y="110" width="14" height="232" rx="4" fill="#FEF2F2"/>
+    <line x1="799" y1="110" x2="799" y2="342" stroke="#B91C1C" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <line x1="789" y1="342" x2="809" y2="342" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Sperr-Plakette oben rechts -->
+    <rect x="644" y="82" width="310" height="28" rx="14" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+    <text x="799" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">Strenge Bereichstrennung (kein Übergriff)</text>
+    <!-- Sperr-Symbol Mitte rechts -->
+    <circle cx="799" cy="238" r="14" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+    <circle cx="799" cy="238" r="7.5" fill="none" stroke="#B91C1C" stroke-width="1.8"/>
+    <line x1="793.8" y1="243.2" x2="804.2" y2="232.8" stroke="#B91C1C" stroke-width="1.9" stroke-linecap="round"/>
+  </g>
+
+  <!-- EBENE 1: Drei abgeschottete vertikale Arbeitsbereiche -->
+  <g id="f06-zones" class="f06-sans">
+
+    <!-- Bereich A: Unternehmen -->
+    <g id="f06-zone-a">
+      <rect x="32" y="134" width="340" height="208" rx="10" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="2" filter="url(#f06-card-shadow)"/>
+      <path d="M 42,134 H 362 A 10,10 0 0 1 372,144 V 172 H 32 V 144 A 10,10 0 0 1 42,134 Z" fill="#1E3A5F"/>
+      <!-- Gebäude-Symbol -->
+      <g transform="translate(48, 144)">
+        <rect x="2" y="3" width="14" height="14" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+        <line x1="6" y1="7" x2="8" y2="7" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>
+        <line x1="10" y1="7" x2="12" y2="7" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>
+        <line x1="6" y1="11" x2="8" y2="11" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>
+        <line x1="10" y1="11" x2="12" y2="11" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>
+        <line x1="9" y1="14" x2="9" y2="17" stroke="#FFFFFF" stroke-width="1.7"/>
+      </g>
+      <text x="74" y="158" font-size="14.5" font-weight="700" fill="#FFFFFF">Bereich A: Unternehmen</text>
+
+      <!-- Konzentrische Innenbox Bereich A -->
+      <rect x="46" y="186" width="312" height="142" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="62" y="208" font-size="12.5" font-weight="700" fill="#1E3A5F">Geschützte Fachumgebung</text>
+      <text x="62" y="229" font-size="12.5" font-weight="400" fill="#334155">
+        <tspan x="62" dy="0">• Personal, Zeiten &amp; Finanzen</tspan>
+        <tspan x="62" dy="18">• Eigene, isolierte Werkbank</tspan>
+        <tspan x="62" dy="18">• Freigaben &amp; eigenes Budget</tspan>
+      </text>
+      <line x1="62" y1="278" x2="342" y2="278" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="62" y="296" font-size="12" font-weight="700" fill="#B91C1C">
+        <tspan x="62" dy="0">Harte Schutzgrenze:</tspan>
+        <tspan x="62" dy="17" font-weight="400" fill="#334155">Lehnt Testdaten &amp; -schlüssel ab</tspan>
+      </text>
+    </g>
+
+    <!-- Bereich B: Team-Arbeitsraum -->
+    <g id="f06-zone-b">
+      <rect x="430" y="134" width="340" height="208" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" filter="url(#f06-card-shadow)"/>
+      <path d="M 440,134 H 760 A 10,10 0 0 1 770,144 V 172 H 430 V 144 A 10,10 0 0 1 440,134 Z" fill="#2563EB"/>
+      <!-- Team-Arbeitsraum-Symbol -->
+      <g transform="translate(446, 144)">
+        <circle cx="6.5" cy="6.5" r="2.6" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+        <circle cx="13" cy="7.5" r="2.1" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+        <path d="M2 16 C2 13 4 11.5 6.5 11.5 C9 11.5 11 13 11 16" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M11.5 12 C13.8 12 15.8 13.2 16 16" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <text x="472" y="158" font-size="14" font-weight="700" fill="#FFFFFF">Bereich B: Arbeitsbereich (Test)</text>
+
+      <!-- Konzentrische Innenbox Bereich B -->
+      <rect x="444" y="186" width="312" height="142" rx="7" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
+      <text x="460" y="208" font-size="12.5" font-weight="700" fill="#1D4ED8">Fachbereich &amp; sicherer Testraum</text>
+      <text x="460" y="229" font-size="12.5" font-weight="400" fill="#334155">
+        <tspan x="460" dy="0">• Tarif- &amp; Regelproben im Team</tspan>
+        <tspan x="460" dy="18">• KI-Entwürfe streng begrenzt</tspan>
+        <tspan x="460" dy="18">• Eigenes Monatsbudget (Stopp)</tspan>
+      </text>
+      <line x1="460" y1="278" x2="740" y2="278" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="460" y="296" font-size="12" font-weight="700" fill="#B91C1C">
+        <tspan x="460" dy="0">Harte Schutzgrenze:</tspan>
+        <tspan x="460" dy="17" font-weight="400" fill="#334155">Kein Zugriff auf Produktivdaten</tspan>
+      </text>
+    </g>
+
+    <!-- Bereich C: Normen-Pflege -->
+    <g id="f06-zone-c">
+      <rect x="828" y="134" width="340" height="208" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2" filter="url(#f06-card-shadow)"/>
+      <path d="M 838,134 H 1158 A 10,10 0 0 1 1168,144 V 172 H 828 V 144 A 10,10 0 0 1 838,134 Z" fill="#B45309"/>
+      <!-- Prüf-Dokument-Symbol -->
+      <g transform="translate(844, 144)">
+        <rect x="3" y="2" width="12" height="15" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+        <path d="M6.2 10 L8.3 12.1 L12.2 7.8" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="870" y="158" font-size="13.5" font-weight="700" fill="#FFFFFF">Bereich C: Regelwerk-Pflege (Zielbild)</text>
+
+      <!-- Konzentrische Innenbox Bereich C -->
+      <rect x="842" y="186" width="312" height="142" rx="7" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.2"/>
+      <text x="858" y="208" font-size="12.5" font-weight="700" fill="#B45309">Regelwerke &amp; Vier-Augen-Prüfung</text>
+      <text x="858" y="229" font-size="12.5" font-weight="400" fill="#334155">
+        <tspan x="858" dy="0">• Vier Haltepunkte vor Freigabe</tspan>
+        <tspan x="858" dy="18">• Autor ≠ Fachprüfer ≠ Freigeber</tspan>
+        <tspan x="858" dy="18">• Stichtagsgenaue Regelstände</tspan>
+      </text>
+      <line x1="858" y1="278" x2="1138" y2="278" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="858" y="296" font-size="12" font-weight="700" fill="#B91C1C">
+        <tspan x="858" dy="0">Harte Schutzgrenze:</tspan>
+        <tspan x="858" dy="17" font-weight="400" fill="#334155">Kein Regelwechsel im Alleingang</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- Übergangspfeile: Bereiche -> Datenbank-Schutz pro Zeile -->
+  <g id="f06-arrows-tier1-to-2" class="f06-sans">
+    <line x1="202" y1="342" x2="202" y2="369" stroke="#1E3A5F" stroke-width="2" marker-end="url(#f06-arrow-navy)"/>
+    <text x="214" y="361" font-size="11.5" font-weight="600" fill="#334155">Sitzungssiegel</text>
+
+    <line x1="600" y1="342" x2="600" y2="369" stroke="#2563EB" stroke-width="2" marker-end="url(#f06-arrow-blue)"/>
+    <text x="612" y="361" font-size="11.5" font-weight="600" fill="#334155">Sitzungssiegel</text>
+
+    <line x1="998" y1="342" x2="998" y2="369" stroke="#B45309" stroke-width="2" marker-end="url(#f06-arrow-amber)"/>
+    <text x="1010" y="361" font-size="11.5" font-weight="600" fill="#334155">Prüftor &amp; Siegel</text>
+  </g>
+
+  <!-- EBENE 2: Datenbank-Schutz pro Zeile -->
+  <g id="f06-layer-db" class="f06-sans">
+    <rect x="32" y="372" width="1136" height="116" rx="10" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2" filter="url(#f06-card-shadow)"/>
+    <path d="M 42,372 H 1158 A 10,10 0 0 1 1168,382 V 404 H 32 V 382 A 10,10 0 0 1 42,372 Z" fill="#1E3A5F"/>
+    <!-- Datenbank-Symbol -->
+    <g transform="translate(48, 380)">
+      <ellipse cx="8" cy="4" rx="6.5" ry="2.4" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+      <path d="M1.5 4 V12.5 C1.5 13.8 4.4 14.9 8 14.9 C11.6 14.9 14.5 13.8 14.5 12.5 V4" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+      <path d="M1.5 8.2 C1.5 9.5 4.4 10.6 8 10.6 C11.6 10.6 14.5 9.5 14.5 8.2" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
+    </g>
+    <text x="72" y="393" font-size="14" font-weight="700" fill="#FFFFFF">Datenbank-Schutz pro Zeile (DSGVO / Art. 9 — nur freigegebene Daten sichtbar)</text>
+    <text x="1152" y="392" text-anchor="end" font-size="11.5" font-weight="600" fill="#CBD5E1">Fünf Datenschutzklassen · direkt in der Datenbank</text>
+
+    <!-- Karte 1: Sitzungssiegel -->
+    <rect x="48" y="418" width="348" height="56" rx="7" fill="#ECFDF5" stroke="#99F6E4" stroke-width="1.4"/>
+    <rect x="57" y="427" width="4" height="38" rx="2" fill="#0F766E"/>
+    <text x="72" y="442" font-size="12.5" font-weight="700" fill="#0F766E">
+      <tspan x="72" dy="0">Sitzungssiegel pro Datenzeile</tspan>
+      <tspan x="72" dy="17" font-size="12" font-weight="400" fill="#334155">Ohne Siegel: null Datenzeilen</tspan>
+    </text>
+
+    <!-- Karte 2: Artikel 9 DSGVO -->
+    <rect x="426" y="418" width="348" height="56" rx="7" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.4"/>
+    <rect x="435" y="427" width="4" height="38" rx="2" fill="#B91C1C"/>
+    <text x="450" y="442" font-size="12.5" font-weight="700" fill="#B91C1C">
+      <tspan x="450" dy="0">Art. 9 DSGVO: KI streng gesperrt</tspan>
+      <tspan x="450" dy="17" font-size="12" font-weight="400" fill="#334155">Nur Fachrollen in der Werkbank</tspan>
+    </text>
+
+    <!-- Karte 3: Kein Existenz-Verrat -->
+    <rect x="804" y="418" width="348" height="56" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+    <rect x="813" y="427" width="4" height="38" rx="2" fill="#1E3A5F"/>
+    <text x="828" y="442" font-size="12.5" font-weight="700" fill="#1E3A5F">
+      <tspan x="828" dy="0">Kein Existenz-Verrat bei Sperre</tspan>
+      <tspan x="828" dy="17" font-size="12" font-weight="400" fill="#334155">Abgelehnte Einträge unsichtbar</tspan>
+    </text>
+  </g>
+
+  <!-- Übergangspfeil: Datenbank -> Unveränderliches Nachweisprotokoll -->
+  <g id="f06-arrows-tier2-to-3" class="f06-sans">
+    <line x1="600" y1="488" x2="600" y2="522" stroke="#0F766E" stroke-width="2.2" marker-end="url(#f06-arrow-teal)"/>
+    <text x="614" y="517" font-size="11.5" font-weight="600" fill="#0F766E">Lückenlose Protokollierung ohne persönliche Klartexte</text>
+  </g>
+
+  <!-- EBENE 3: Unveränderliches Nachweisprotokoll + externer Zeuge -->
+  <g id="f06-layer-audit" class="f06-sans">
+    <rect x="32" y="526" width="1136" height="118" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" filter="url(#f06-card-shadow)"/>
+    <path d="M 42,526 H 1158 A 10,10 0 0 1 1168,536 V 558 H 32 V 536 A 10,10 0 0 1 42,526 Z" fill="#0F766E"/>
+    <!-- Siegel-Symbol -->
+    <g transform="translate(48, 534)">
+      <circle cx="8" cy="8" r="6.5" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+      <path d="M5.2 8.2 L7.2 10.2 L11.2 6.2" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="72" y="547" font-size="14" font-weight="700" fill="#FFFFFF">Unveränderliches Nachweisprotokoll + externer Zeuge (Zielbild)</text>
+    <text x="1152" y="546" text-anchor="end" font-size="11.5" font-weight="600" fill="#CCFBF1">Unabhängige Prüfebene</text>
+
+    <!-- Block 1: Unveränderliche Kette -->
+    <rect x="48" y="572" width="310" height="58" rx="7" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.5"/>
+    <text x="66" y="597" font-size="12.5" font-weight="700" fill="#1E3A5F">
+      <tspan x="66" dy="0">Unveränderliche Nachweiskette</tspan>
+      <tspan x="66" dy="17" font-size="12" font-weight="400" fill="#334155">365 Tage manipulationssicher (Ziel)</tspan>
+    </text>
+
+    <!-- Pfeil 1: Kette -> Externer Zeuge (Mitte x=401.5) -->
+    <text x="401" y="594" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F766E">Prüfpunkte</text>
+    <line x1="365" y1="606" x2="438" y2="606" stroke="#0F766E" stroke-width="2" marker-end="url(#f06-arrow-teal)"/>
+
+    <!-- Block 2: Externer Zeuge (unabhängig, gestrichelter Außenrahmen, in Arbeit) -->
+    <rect x="445" y="572" width="310" height="58" rx="7" fill="#FFFBEB" stroke="#B45309" stroke-width="2" stroke-dasharray="6 3"/>
+    <text x="463" y="597" font-size="12.5" font-weight="700" fill="#B45309">
+      <tspan x="463" dy="0">Externer Zeuge (in Arbeit)</tspan>
+      <tspan x="463" dy="17" font-size="12" font-weight="400" fill="#78350F">Offline geprüft · Live-Betrieb offen</tspan>
+    </text>
+
+    <!-- Pfeil 2: Externer Zeuge -> Prüfstellen (Mitte x=798.5) -->
+    <text x="799" y="594" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F766E">Nachweis</text>
+    <line x1="762" y1="606" x2="835" y2="606" stroke="#0F766E" stroke-width="2" marker-end="url(#f06-arrow-teal)"/>
+
+    <!-- Block 3: Unabhängige Nachrechenbarkeit -->
+    <rect x="842" y="572" width="310" height="58" rx="7" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.5"/>
+    <text x="860" y="597" font-size="12.5" font-weight="700" fill="#1E3A5F">
+      <tspan x="860" dy="0">Unabhängig nachrechenbar</tspan>
+      <tspan x="860" dy="17" font-size="12" font-weight="400" fill="#334155">Kette belegt · Zeuge ab Live-Start</tspan>
+    </text>
+  </g>
+</svg>

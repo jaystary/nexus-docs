@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 660"
+     width="1200"
+     height="660"
+     role="img"
+     aria-labelledby="f04-title f04-desc">
+  <title id="f04-title">Vom neuen Gesetz zur aktiven Regel — Vier Kontrollstufen mit Rollentrennung</title>
+  <desc id="f04-desc">Zielbild der Regelwerk-Pflege (heute offline geprüft): Horizontales Kontrollschema über vier menschliche Haltepunkte mit strenger Drei-Rollen-Trennung zwischen Autor, Fachprüfer und Freigeber, vom abgeschotteten Einlesen neuer Gesetze, Tarife oder Betriebsvereinbarungen bis zur finalen Vier-Augen-Aktivierung in der Werkbank sowie einer harten Sicherheitsmauer zwischen Normen-Linse und verbindlichem Kern.</desc>
+
+  <defs>
+    <filter id="f04-card-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="f04-arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="f04-arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="f04-arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B91C1C"/>
+    </marker>
+    <linearGradient id="f04-stage2-stripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="50%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .f04-font {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    }
+  </style>
+
+  <!-- Hintergrundfläche -->
+  <rect x="0.5" y="0.5" width="1199" height="659" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <g class="f04-font">
+    <!-- ==================== KOPFBEREICH ==================== -->
+    <rect x="32" y="22" width="5" height="44" rx="2.5" fill="#1E3A5F"/>
+    <text x="48" y="42" font-size="20" font-weight="700" fill="#1E3A5F">Vom neuen Gesetz zur aktiven Regel — Vier Kontrollstufen mit Rollentrennung</text>
+    <text x="48" y="63" font-size="12.5" font-weight="400" fill="#475569">Lückenlose Regelwerk-Pflege vom PDF-Dokument bis zur signierten Aktivierung — jeder Haltepunkt sperrt Abkürzungen</text>
+
+    <!-- Status-Hinweis oben rechts -->
+    <rect x="948" y="22" width="220" height="42" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+    <circle cx="966" cy="43" r="5" fill="#B45309"/>
+    <text x="979" y="40" font-size="11.5" font-weight="700" fill="#B45309">ZIELBILD · OFFLINE GEPRÜFT</text>
+    <text x="979" y="55" font-size="11.5" font-weight="400" fill="#78350F">Einbindung folgt im Ausbau</text>
+
+    <!-- ==================== DREI-ROLLEN-TRENNUNG ==================== -->
+    <rect x="32" y="82" width="1136" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="48" y="107.5" font-size="13" font-weight="700" fill="#1E3A5F">Drei-Rollen-Trennung:</text>
+
+    <!-- Rolle 1: Autor -->
+    <rect x="212" y="90" width="150" height="26" rx="13" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+    <circle cx="227" cy="103" r="4" fill="#2563EB"/>
+    <text x="238" y="107.5" font-size="12.5" font-weight="700" fill="#1E3A5F">Autor (Stufe 1)</text>
+
+    <!-- Ungleich-Zeichen 1 -->
+    <circle cx="381" cy="103" r="11.5" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.4"/>
+    <text x="381" y="107.5" text-anchor="middle" font-size="14" font-weight="700" fill="#B91C1C">≠</text>
+
+    <!-- Rolle 2: Fachprüfer -->
+    <rect x="400" y="90" width="178" height="26" rx="13" fill="#FFFBEB" stroke="#B45309" stroke-width="1.2"/>
+    <circle cx="415" cy="103" r="4" fill="#B45309"/>
+    <text x="426" y="107.5" font-size="12.5" font-weight="700" fill="#92400E">Fachprüfer (Stufe 3)</text>
+
+    <!-- Ungleich-Zeichen 2 -->
+    <circle cx="597" cy="103" r="11.5" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.4"/>
+    <text x="597" y="107.5" text-anchor="middle" font-size="14" font-weight="700" fill="#B91C1C">≠</text>
+
+    <!-- Rolle 3: Freigeber -->
+    <rect x="616" y="90" width="174" height="26" rx="13" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.2"/>
+    <circle cx="631" cy="103" r="4" fill="#0F766E"/>
+    <text x="642" y="107.5" font-size="12.5" font-weight="700" fill="#0F766E">Freigeber (Stufe 4)</text>
+
+    <!-- Technische Sperre rechts -->
+    <rect x="814" y="90" width="340" height="26" rx="6" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+    <text x="984" y="107.5" text-anchor="middle" font-size="12" font-weight="600" fill="#B91C1C">Technisch erzwungen · nie in einer Hand</text>
+
+    <!-- ==================== BEREICHSÜBERSCHRIFTEN ==================== -->
+    <text x="32" y="145" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#64748B">EINGANG &amp; SCHUTZ</text>
+    <text x="240" y="145" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#1E3A5F">VIER MENSCHLICHE KONTROLLSTUFEN (HALTEPUNKT 1 BIS 4)</text>
+    <text x="1168" y="145" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F766E">Vier-Augen-Prinzip · keine Abkürzungen</text>
+
+    <!-- ==================== SPALTE 0: EINGANG & ABGESCHOTTETES EINLESEN ==================== -->
+    <!-- Karte 0A: Dokument-Eingang -->
+    <g filter="url(#f04-card-shadow)">
+      <rect x="32" y="156" width="182" height="134" rx="10" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.5"/>
+      <path d="M 42,156 H 204 A 10,10 0 0 1 214,166 V 186 H 32 V 166 A 10,10 0 0 1 42,156 Z" fill="#1E3A5F"/>
+      <!-- Dokument-Symbol -->
+      <path d="M 46,163 H 54 L 58,167 V 179 H 46 Z" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M 54,163 V 167 H 58" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
+      <text x="66" y="175.5" font-size="12" font-weight="700" fill="#FFFFFF">EINGANG (PDF)</text>
+
+      <text x="46" y="210" font-size="14" font-weight="700" fill="#1E3A5F">
+        <tspan x="46" dy="0">Neues Gesetz /</tspan>
+        <tspan x="46" dy="18">Tarif / Betrieb</tspan>
+      </text>
+      <line x1="46" y1="240" x2="200" y2="240" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="46" y="257" font-size="12" font-weight="400" fill="#475569">
+        <tspan x="46" dy="0">Schichten-Vorrang:</tspan>
+        <tspan x="46" dy="17" font-weight="600" fill="#334155">Gesetz › Tarif › Betrieb</tspan>
+      </text>
+    </g>
+
+    <!-- Pfeil abwärts 0A -> 0B (28px Abstand) -->
+    <line x1="123" y1="290" x2="123" y2="314" stroke="#B91C1C" stroke-width="2.2" marker-end="url(#f04-arrow-red)"/>
+
+    <!-- Karte 0B: Abgeschottetes Einlesen -->
+    <g filter="url(#f04-card-shadow)">
+      <rect x="32" y="318" width="182" height="186" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>
+      <path d="M 42,318 H 204 A 10,10 0 0 1 214,328 V 348 H 32 V 328 A 10,10 0 0 1 42,318 Z" fill="#B91C1C"/>
+      <!-- Schloss-Symbol -->
+      <rect x="46" y="331" width="11" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
+      <path d="M 48.5,331 V 328.5 A 3,3 0 0 1 54.5,328.5 V 331" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
+      <text x="64" y="337.5" font-size="11.5" font-weight="700" fill="#FFFFFF">ABGESCHOTTET</text>
+
+      <text x="46" y="370" font-size="14" font-weight="700" fill="#991B1B">
+        <tspan x="46" dy="0">Abgeschottetes</tspan>
+        <tspan x="46" dy="18">Einlesen</tspan>
+      </text>
+
+      <rect x="46" y="399" width="154" height="24" rx="5" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1"/>
+      <text x="123" y="415" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B91C1C">Kein Internet-Abfluss</text>
+
+      <text x="46" y="442" font-size="12" font-weight="400" fill="#334155">
+        <tspan x="46" dy="0">• Versteckten Text &amp;</tspan>
+        <tspan x="55" dy="16">Fußnoten abfangen</tspan>
+        <tspan x="46" dy="18">• Personendaten nach</tspan>
+        <tspan x="55" dy="16">DSGVO schwärzen</tspan>
+      </text>
+    </g>
+
+    <!-- Pfeil 0B -> Stufe 1 (26px Abstand) -->
+    <line x1="214" y1="411" x2="236" y2="411" stroke="#1E3A5F" stroke-width="2.2" marker-end="url(#f04-arrow-navy)"/>
+
+    <!-- ==================== STUFE 1 (HALTEPUNKT 1) ==================== -->
+    <g filter="url(#f04-card-shadow)">
+      <rect x="240" y="156" width="196" height="348" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+      <path d="M 250,156 H 426 A 10,10 0 0 1 436,166 H 240 A 10,10 0 0 1 250,156 Z" fill="#2563EB"/>
+
+      <!-- Haltepunkt-1-Kennzeichnung -->
+      <rect x="256" y="176" width="114" height="24" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+      <text x="313" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">HALTEPUNKT 1</text>
+
+      <!-- Stufentitel 1 -->
+      <text x="256" y="220" font-size="14" font-weight="700" fill="#1E3A5F">
+        <tspan x="256" dy="0">Stufe 1:</tspan>
+        <tspan x="256" dy="19">Umfang prüfen</tspan>
+      </text>
+
+      <!-- Rollen-Kennzeichnung -->
+      <rect x="256" y="251" width="164" height="25" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <circle cx="269" cy="263.5" r="3.5" fill="#2563EB"/>
+      <text x="280" y="268" font-size="12" font-weight="700" fill="#1D4ED8">Rolle: Autor</text>
+
+      <line x1="256" y1="289" x2="420" y2="289" stroke="#E2E8F0" stroke-width="1"/>
+
+      <!-- Prüfpunkte Stufe 1 -->
+      <text x="256" y="311" font-size="12.5" font-weight="400" fill="#334155">
+        <tspan x="256" dy="0">• Betroffene Standorte</tspan>
+        <tspan x="266" dy="17">&amp; Verträge abgrenzen</tspan>
+        <tspan x="256" dy="22">• Geltungsbereich &amp;</tspan>
+        <tspan x="266" dy="17">Stichtag festlegen</tspan>
+        <tspan x="256" dy="22">• Gesperrte Seiten</tspan>
+        <tspan x="266" dy="17">manuell prüfen</tspan>
+      </text>
+
+      <!-- Fußbereich Stufe 1 -->
+      <rect x="254" y="446" width="168" height="44" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="266" y="464" font-size="11.5" font-weight="700" fill="#1E3A5F">Signierter Ausgang:</text>
+      <text x="266" y="481" font-size="11.5" font-weight="400" fill="#475569">Geltungsbereich fixiert</text>
+    </g>
+
+    <!-- Pfeil Stufe 1 -> Stufe 2 (26px Abstand) -->
+    <line x1="436" y1="330" x2="458" y2="330" stroke="#1E3A5F" stroke-width="2.2" marker-end="url(#f04-arrow-navy)"/>
+
+    <!-- ==================== STUFE 2 (HALTEPUNKT 2) ==================== -->
+    <g filter="url(#f04-card-shadow)">
+      <rect x="462" y="156" width="244" height="348" rx="10" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.5"/>
+      <path d="M 472,156 H 696 A 10,10 0 0 1 706,166 H 462 A 10,10 0 0 1 472,156 Z" fill="url(#f04-stage2-stripe)"/>
+
+      <!-- Haltepunkt-2-Kennzeichnung -->
+      <rect x="478" y="176" width="114" height="24" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+      <text x="535" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">HALTEPUNKT 2</text>
+
+      <!-- Stufentitel 2 -->
+      <text x="478" y="220" font-size="14" font-weight="700" fill="#1E3A5F">
+        <tspan x="478" dy="0">Stufe 2: Regelentwurf,</tspan>
+        <tspan x="478" dy="19">Doppelbeweis &amp; Test</tspan>
+      </text>
+
+      <!-- Rollen-Kennzeichnung -->
+      <rect x="476" y="251" width="216" height="25" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <circle cx="487.5" cy="263.5" r="2.8" fill="#2563EB"/>
+      <circle cx="494.5" cy="263.5" r="2.8" fill="#B45309"/>
+      <text x="501.5" y="268" font-size="11.5" font-weight="600" fill="#1E3A5F">Unabhängige Entwurfs-Person</text>
+
+      <line x1="478" y1="289" x2="690" y2="289" stroke="#E2E8F0" stroke-width="1"/>
+
+      <!-- Prüfpunkte Stufe 2 -->
+      <text x="478" y="309" font-size="12.5" font-weight="400" fill="#334155">
+        <tspan x="478" dy="0">• Regelentwurf ohne externe KI</tspan>
+        <tspan x="488" dy="17">bei vertraulichen Tarifen</tspan>
+        <tspan x="478" dy="20" font-weight="600" fill="#0F766E">• Doppelbeweis (12 Pflichten):</tspan>
+        <tspan x="488" dy="17">0 Lücken · 0 Widersprüche</tspan>
+      </text>
+
+      <!-- Blinde Stichprobe innerhalb von Haltepunkt 2 -->
+      <rect x="476" y="374" width="216" height="62" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+      <text x="488" y="392" font-size="12" font-weight="700" fill="#B45309">Blinde Stichprobe (Stufe 2)</text>
+      <text x="488" y="409" font-size="11.5" font-weight="400" fill="#334155">1/3 verdeckte Praxisfälle</text>
+      <text x="488" y="426" font-size="11.5" font-weight="700" fill="#B91C1C">Fehltreffer: sofortiger Stopp</text>
+
+      <!-- Fußbereich Stufe 2 -->
+      <rect x="476" y="446" width="216" height="44" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+      <text x="488" y="464" font-size="11.5" font-weight="700" fill="#0F766E">Prüftor öffnet nur bei:</text>
+      <text x="488" y="481" font-size="11.5" font-weight="400" fill="#334155">Einigkeit beider Beweiser</text>
+    </g>
+
+    <!-- Pfeil Stufe 2 -> Stufe 3 (26px Abstand) -->
+    <line x1="706" y1="330" x2="728" y2="330" stroke="#1E3A5F" stroke-width="2.2" marker-end="url(#f04-arrow-navy)"/>
+
+    <!-- ==================== STUFE 3 (HALTEPUNKT 3) ==================== -->
+    <g filter="url(#f04-card-shadow)">
+      <rect x="732" y="156" width="204" height="348" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+      <path d="M 742,156 H 926 A 10,10 0 0 1 936,166 H 732 A 10,10 0 0 1 742,156 Z" fill="#B45309"/>
+
+      <!-- Haltepunkt-3-Kennzeichnung -->
+      <rect x="748" y="176" width="114" height="24" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+      <text x="805" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">HALTEPUNKT 3</text>
+
+      <!-- Stufentitel 3 -->
+      <text x="748" y="220" font-size="14" font-weight="700" fill="#1E3A5F">
+        <tspan x="748" dy="0">Stufe 3: Fach- &amp;</tspan>
+        <tspan x="748" dy="19">Rechtsfreigabe</tspan>
+      </text>
+
+      <!-- Rollen-Kennzeichnung -->
+      <rect x="748" y="251" width="172" height="25" rx="6" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+      <circle cx="761" cy="263.5" r="3.5" fill="#B45309"/>
+      <text x="772" y="268" font-size="12" font-weight="700" fill="#92400E">Rolle: Fachprüfer</text>
+
+      <line x1="748" y1="289" x2="920" y2="289" stroke="#E2E8F0" stroke-width="1"/>
+
+      <!-- Prüfpunkte Stufe 3 -->
+      <text x="748" y="309" font-size="12.5" font-weight="400" fill="#334155">
+        <tspan x="748" dy="0">• Drei-Spalten-Ansicht:</tspan>
+        <tspan x="758" dy="17">PDF · Beweis · Regel</tspan>
+        <tspan x="748" dy="20">• Unabhängig vom Autor</tspan>
+        <tspan x="758" dy="17">&amp; Entwurfsteam</tspan>
+      </text>
+
+      <!-- Hinweis Betriebsrat bei Betriebsvereinbarung -->
+      <rect x="746" y="374" width="176" height="62" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+      <text x="756" y="392" font-size="12" font-weight="700" fill="#92400E">Mit Betriebsrat (Betrieb)</text>
+      <text x="756" y="409" font-size="11.5" font-weight="400" fill="#334155">Zwingende Gegenzeichnung</text>
+      <text x="756" y="426" font-size="11.5" font-weight="400" fill="#334155">bei Mitbestimmungspflicht</text>
+
+      <!-- Fußbereich Stufe 3 -->
+      <rect x="746" y="446" width="176" height="44" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="758" y="464" font-size="11.5" font-weight="700" fill="#1E3A5F">Signierter Ausgang:</text>
+      <text x="758" y="481" font-size="11.5" font-weight="400" fill="#475569">Fachlich freigegeben</text>
+    </g>
+
+    <!-- Pfeil Stufe 3 -> Stufe 4 (26px Abstand) -->
+    <line x1="936" y1="330" x2="958" y2="330" stroke="#0F766E" stroke-width="2.2" marker-end="url(#f04-arrow-teal)"/>
+
+    <!-- ==================== STUFE 4 (HALTEPUNKT 4) ==================== -->
+    <g filter="url(#f04-card-shadow)">
+      <rect x="962" y="156" width="206" height="348" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+      <path d="M 972,156 H 1158 A 10,10 0 0 1 1168,166 H 962 A 10,10 0 0 1 972,156 Z" fill="#0F766E"/>
+
+      <!-- Haltepunkt-4-Kennzeichnung -->
+      <rect x="978" y="176" width="114" height="24" rx="12" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.2"/>
+      <text x="1035" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">HALTEPUNKT 4</text>
+
+      <!-- Stufentitel 4 -->
+      <text x="978" y="220" font-size="14" font-weight="700" fill="#1E3A5F">
+        <tspan x="978" dy="0">Stufe 4: Finale</tspan>
+        <tspan x="978" dy="19">Vier-Augen-Aktivierung</tspan>
+      </text>
+
+      <!-- Rollen-Kennzeichnung -->
+      <rect x="978" y="251" width="174" height="25" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+      <circle cx="991" cy="263.5" r="3.5" fill="#0F766E"/>
+      <text x="1002" y="268" font-size="12" font-weight="700" fill="#0F766E">Freigeber (Werkbank)</text>
+
+      <line x1="978" y1="289" x2="1152" y2="289" stroke="#E2E8F0" stroke-width="1"/>
+
+      <!-- Prüfpunkte Stufe 4 -->
+      <text x="978" y="311" font-size="12.5" font-weight="400" fill="#334155">
+        <tspan x="978" dy="0">• Geschäftsführung oder</tspan>
+        <tspan x="988" dy="17">Betriebsleitung allein</tspan>
+        <tspan x="978" dy="22">• Nur in der Werkbank</tspan>
+        <tspan x="988" dy="17" font-weight="600" fill="#B91C1C">(nie per KI-Assistent)</tspan>
+        <tspan x="978" dy="22">• Schließt Autor, Prüfer</tspan>
+        <tspan x="988" dy="17">&amp; Betriebsrat aus</tspan>
+      </text>
+
+      <!-- Ergebnisbereich Stufe 4 -->
+      <rect x="976" y="446" width="178" height="44" rx="7" fill="#0F766E"/>
+      <circle cx="993" cy="468" r="9" fill="#FFFFFF"/>
+      <path d="M 988.5,468.2 L 991.7,471.4 L 997.8,464.8" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="1009" y="464" font-size="12" font-weight="700" fill="#FFFFFF">Aktive Regel im Kern</text>
+      <text x="1009" y="481" font-size="11.5" font-weight="400" fill="#CCFBF1">Signiert &amp; protokolliert</text>
+    </g>
+
+    <!-- Verbindungspfeil Stufe 4 -> Trennwand-Bereich Kern (24px Abstand) -->
+    <line x1="1065" y1="504" x2="1065" y2="524" stroke="#0F766E" stroke-width="2.2" marker-end="url(#f04-arrow-teal)"/>
+
+    <!-- ==================== UNTERER BALKEN: SICHERHEITSMAUER ==================== -->
+    <g filter="url(#f04-card-shadow)">
+      <rect x="32" y="528" width="1136" height="110" rx="10" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.5"/>
+      <!-- Kopfzeile Sicherheitsmauer -->
+      <path d="M 42,528 H 1158 A 10,10 0 0 1 1168,538 V 564 H 32 V 538 A 10,10 0 0 1 42,528 Z" fill="#1E3A5F"/>
+      <!-- Schild-Symbol -->
+      <path d="M 52,537 L 60,540 V 547 C 60,552 56.5,555 52,557 C 47.5,555 44,552 44,547 V 540 Z" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+      <text x="70" y="551" font-size="13.5" font-weight="700" fill="#FFFFFF">Sicherheitsmauer: Normen-Linse &amp; Fristen-Horizont orientieren — verbindlich entscheidet nur der Kern</text>
+
+      <!-- Linker Bereich: Normen-Linse & Fristen-Horizont -->
+      <rect x="46" y="574" width="454" height="52" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <path d="M 53,574 V 626 A 7,7 0 0 1 46,619 V 581 A 7,7 0 0 1 53,574 Z" fill="#2563EB"/>
+      <text x="64" y="594" font-size="13" font-weight="700" fill="#1E3A5F">Normen-Linse &amp; Fristen-Horizont</text>
+      <!-- Warnstufen T-30 / T-7 / T-0 -->
+      <rect x="334" y="579" width="48" height="20" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+      <text x="358" y="593" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">T-30</text>
+      <rect x="388" y="579" width="42" height="20" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1"/>
+      <text x="409" y="593" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">T-7</text>
+      <rect x="436" y="579" width="48" height="20" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1"/>
+      <text x="460" y="593" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B91C1C">T-0</text>
+      <text x="64" y="616" font-size="12" font-weight="400" fill="#475569">Reine Lese-Übersicht für Teams — geschützt ohne Datenverrat</text>
+
+      <!-- Mittlere Sicherheitsmauer (je 24px Abstand links und rechts) -->
+      <rect x="524" y="574" width="152" height="52" rx="7" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+      <text x="600" y="595" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">SICHERHEITSMAUER</text>
+      <text x="600" y="614" text-anchor="middle" font-size="11.5" font-weight="600" fill="#991B1B">Gesperrt im Betrieb</text>
+
+      <!-- Rechter Bereich: Verbindlicher Kern -->
+      <rect x="700" y="574" width="454" height="52" rx="7" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.2"/>
+      <path d="M 707,574 V 626 A 7,7 0 0 1 700,619 V 581 A 7,7 0 0 1 707,574 Z" fill="#0F766E"/>
+      <text x="718" y="594" font-size="13" font-weight="700" fill="#0F766E">Verbindlicher Kern (Tagesgeschäft)</text>
+      <rect x="1014" y="579" width="128" height="20" rx="10" fill="#0F766E"/>
+      <text x="1078" y="593" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Signierte Pakete</text>
+      <text x="718" y="616" font-size="12" font-weight="400" fill="#334155">Entscheidet vollständig, eindeutig &amp; fälschungssicher</text>
+    </g>
+  </g>
+</svg>
