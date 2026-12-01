@@ -16,6 +16,10 @@ Dabei gilt ein klares Prinzip: Code rechnet, Regelwerke entscheiden und der Kern
 
 Vor jeder Freigabe prüft Nexus Datenschutz, Vier-Augen-Prinzip und KI-freien Betrieb automatisch. Ein 90-Tage-Testsimulator der Entwicklung prüft das Zusammenspiel über drei Monatsabschlüsse ohne echte Produktivdaten.
 
+![Abbildung 7: Organisations-, Rechte- und Fähigkeitsmodell — Steuerung von Fähigkeiten, Bestand und Strukturkarte mit harten Schutzgrenzen für Personendaten und Befugnis.](../assets/fig-07-organisations-und-rechte-modell.svg)
+
+Abbildung 7 zeigt, wie Fachmodell, Organisation, Rollen, Regelwerke und Identitäten Fähigkeiten, Bestand und Strukturkarte steuern, während harte Grenzen Personendaten und Befugnis abschirmen.
+
 ### Checkliste für Product Owner
 
 Befolgen Sie sechs Schritte bei jeder Fähigkeit:

@@ -316,7 +316,7 @@ def rewrite_links(
 
 
 def enhance_list_of_figures(front_html: str) -> str:
-    """Verlinkt Abbildung 1..6 im Abbildungsverzeichnis direkt zu den Grafiken."""
+    """Verlinkt Abbildung 1..7 im Abbildungsverzeichnis direkt zu den Grafiken."""
     def repl_fig_cell(m: re.Match) -> str:
         num_str = m.group(1)
         fig_id = f"fig-{int(num_str):02d}"
@@ -630,7 +630,7 @@ def build_cover_html(total_words: int, figure_count: int) -> str:
     <div class="pillar-card">
       <div class="pillar-num">Teil III · Kapitel 07–08 &amp; Anhang</div>
       <div class="pillar-name">Datenschutz, Reifegrad &amp; Praxis</div>
-      <div class="pillar-desc">Abgeschottete Arbeitsbereiche (Streams), fünf Datenschutzklassen bis Artikel 9 DSGVO, unveränderliches Nachweisprotokoll, Führungs-Checklisten und 45 verbindliche Glossar-Definitionen.</div>
+      <div class="pillar-desc">Abgeschottete Arbeitsbereiche (Streams), fünf Datenschutzklassen bis Artikel 9 DSGVO, unveränderliches Nachweisprotokoll, Führungs-Checklisten und 46 verbindliche Glossar-Definitionen.</div>
     </div>
   </div>
 
@@ -667,7 +667,7 @@ def build_cover_html(total_words: int, figure_count: int) -> str:
 
     <div class="cover-footer-note">
       Alle Kennzahlen, Ausbaustufen und Grenzen entsprechen dem geprüften Stand vom 2026-11-29 und stimmen
-      mit dem englischsprachigen Architekturhandbuch (<code>architecture-book</code>) überein.
+      mit dem englischsprachigen Architekturhandbuch (<code>architecture-book</code>) überein (Abbildung 7 ergänzt diesen Stand).
       Die Fachsprache folgt den Regeln des verbindlichen Glossars (Aktiv, Präsens, feste Begriffsbedeutung).
     </div>
   </div>

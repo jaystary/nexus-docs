@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="788" viewBox="0 0 1180 788" role="img" aria-labelledby="fig13-title fig13-desc">
+  <title id="fig13-title">Figure 13: Nexus Core Relationship Model</title>
+  <desc id="fig13-desc">Abstracted relationship map linking Enterprise Ontology, Org, Groups, Norms, Identities, People, Capabilities (L4 to L0), Bestand, and Lattice, with explicit forbidden barriers blocking database writes to authority and personal data leaks to Git or Lattice.</desc>
+
+  <defs>
+    <style type="text/css">
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      }
+      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12px; font-weight: 400; fill: #475569; }
+      .zone-label { font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
+      .card-title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .card-sub { font-size: 11.5px; font-weight: 500; fill: #475569; }
+      .card-sub-purple { font-size: 11.5px; font-weight: 600; fill: #6d28d9; }
+      .card-sub-teal { font-size: 11.5px; font-weight: 600; fill: #0f766e; }
+      .card-sub-green { font-size: 11.5px; font-weight: 600; fill: #15803d; }
+      .chip-lvl { font-size: 11px; font-weight: 700; }
+      .chip-lbl { font-size: 10.8px; font-weight: 500; fill: #475569; }
+      .edge-blue { font-size: 11px; font-weight: 600; fill: #1d4ed8; }
+      .edge-teal { font-size: 11px; font-weight: 600; fill: #0f766e; }
+      .edge-red { font-size: 11px; font-weight: 700; fill: #b91c1c; }
+      .legend-text { font-size: 11.5px; font-weight: 600; fill: #334155; }
+    </style>
+
+    <!-- Solid blue arrowhead (Stored) -->
+    <marker id="arrow-stored" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse">
+      <path d="M 1 1.4 L 8.8 5 L 1 8.6 z" fill="#2563eb"/>
+    </marker>
+
+    <!-- Dashed teal arrowhead (Derived) -->
+    <marker id="arrow-derived" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse">
+      <path d="M 1 1.4 L 8.8 5 L 1 8.6 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <!-- Publication Canvas Background -->
+  <rect x="0" y="0" width="1180" height="788" rx="10" fill="#ffffff"/>
+  <rect x="1" y="1" width="1178" height="786" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Diagram Header -->
+  <text x="590" y="34" text-anchor="middle" class="title">Figure 13: Nexus Core Relationship Model</text>
+  <text x="590" y="54" text-anchor="middle" class="subtitle">Ontology, organization, norms, groups, identities, people, capabilities, Bestand, and Lattice</text>
+
+  <!-- ===================================================================== -->
+  <!-- STRATUM ZONES (BACKGROUND CONTAINERS)                                 -->
+  <!-- ===================================================================== -->
+
+  <!-- Zone 1: Enterprise Ontology -->
+  <g id="zone-s1">
+    <rect x="28" y="72" width="1072" height="78" rx="8" fill="#fdfbff" stroke="#c4b5fd" stroke-width="1.2" stroke-dasharray="5 3"/>
+    <text x="44" y="90" class="zone-label" fill="#6d28d9">ENTERPRISE ONTOLOGY (SCHEMA · ZERO INSTANCE DATA)</text>
+  </g>
+
+  <!-- Zone 2: Declarative Control Plane -->
+  <g id="zone-s2">
+    <rect x="28" y="184" width="682" height="244" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="134" y="203" class="zone-label" fill="#0f766e">DECLARATIVE CONTROL PLANE (ZERO PII · GIT)</text>
+  </g>
+
+  <!-- Zone 3: Identity & Personal Data -->
+  <g id="zone-s3">
+    <rect x="794" y="184" width="306" height="244" rx="8" fill="#fff8f8" stroke="#f87171" stroke-width="1.3" stroke-dasharray="5 3"/>
+    <text x="810" y="203" class="zone-label" fill="#b91c1c">IDENTITY &amp; PII (NO PII IN GIT)</text>
+  </g>
+
+  <!-- Zone Runtime: Execution & Projection Plane -->
+  <g id="zone-runtime">
+    <rect x="28" y="490" width="1072" height="248" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="134" y="509" class="zone-label" fill="#15803d">RUNTIME EXECUTION &amp; PROJECTION PLANE</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PLANAR RELATIONSHIPS (ZERO CROSSINGS)                                 -->
+  <!-- ===================================================================== -->
+  <g id="edges">
+    <!-- 1. Ontology -> Org (Derived: classifies, aligned on x=92 spine) -->
+    <line x1="92" y1="138" x2="92" y2="211" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-derived)"/>
+
+    <!-- 2. Org -> Groups (Derived: derives) -->
+    <line x1="322" y1="249" x2="415" y2="249" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-derived)"/>
+
+    <!-- 3. Org -> Norms (Stored: binds) -->
+    <path d="M 206 284 L 206 370 Q 206 378 214 378 L 263 378" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-stored)"/>
+
+    <!-- 4. Groups -> Identities (Stored: assigns) -->
+    <line x1="692" y1="249" x2="809" y2="249" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-stored)"/>
+
+    <!-- 5. Identities -> People (Stored, one-way owned by e_auth: sub -> person) -->
+    <line x1="964" y1="284" x2="964" y2="339" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-stored)"/>
+
+    <!-- 6. Org -> Bestand (Derived: mirrors, aligned on x=92 spine) -->
+    <line x1="92" y1="284" x2="92" y2="653" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-derived)"/>
+
+    <!-- 7. Norms -> Capabilities (Derived: pins rules) -->
+    <line x1="418" y1="412" x2="418" y2="515" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-derived)"/>
+
+    <!-- 8. Identities -> Capabilities (Derived: JWT ∩ e_auth) -->
+    <path d="M 838 284 L 838 304 Q 838 312 830 312 L 760 312 Q 752 312 752 320 L 752 448 Q 752 456 744 456 L 614 456 Q 606 456 606 464 L 606 515" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-derived)"/>
+
+    <!-- 9. Capabilities -> Bestand (Stored: reads / acts) -->
+    <line x1="388" y1="610" x2="388" y2="653" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-stored)"/>
+
+    <!-- 10. Capabilities -> Lattice (Derived: projects) -->
+    <line x1="698" y1="564" x2="809" y2="564" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-derived)"/>
+
+    <!-- 11. FORBIDDEN: People -/-> Lattice (No PII -> Git / Lattice, seal right on Runtime perimeter y=490) -->
+    <line x1="947" y1="412" x2="947" y2="480" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 4"/>
+    <circle cx="947" cy="490" r="9.5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+    <g stroke="#dc2626" stroke-width="1.8" stroke-linecap="round">
+      <line x1="943" y1="486" x2="951" y2="494"/>
+      <line x1="951" y1="486" x2="943" y2="494"/>
+    </g>
+
+    <!-- 12. FORBIDDEN: Bestand -/-> Identities (No DB -> Authority, seal right on S3 perimeter x=1100) -->
+    <path d="M 512 689 L 1134 689 Q 1142 689 1142 681 L 1142 257 Q 1142 249 1134 249 L 1110 249" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 4"/>
+    <circle cx="1100" cy="249" r="9.5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+    <g stroke="#dc2626" stroke-width="1.8" stroke-linecap="round">
+      <line x1="1096" y1="245" x2="1104" y2="253"/>
+      <line x1="1104" y1="245" x2="1096" y2="253"/>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- DOMAIN CARDS                                                          -->
+  <!-- ===================================================================== -->
+
+  <!-- Card 1: Ontology (S1) -->
+  <g id="card-ontology">
+    <rect x="44" y="100" width="1040" height="38" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <rect x="50" y="106" width="4" height="26" rx="2" fill="#7c3aed"/>
+    <text x="66" y="124" class="card-title">Ontology</text>
+    <text x="1068" y="124" text-anchor="end" class="card-sub-purple">Schema · Sensitivity · PII rules</text>
+  </g>
+
+  <!-- Card 2: Org (S2) -->
+  <g id="card-org">
+    <rect x="46" y="214" width="276" height="70" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+    <rect x="52" y="224" width="4" height="50" rx="2" fill="#0d9488"/>
+    <text x="68" y="243" class="card-title">Org</text>
+    <text x="68" y="266" class="card-sub">Units · Cost centers · Seats</text>
+  </g>
+
+  <!-- Card 3: Groups (S2) -->
+  <g id="card-groups">
+    <rect x="418" y="214" width="274" height="70" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <rect x="424" y="224" width="4" height="50" rx="2" fill="#d97706"/>
+    <text x="440" y="243" class="card-title">Groups</text>
+    <text x="440" y="266" class="card-sub">Roles · Time windows</text>
+  </g>
+
+  <!-- Card 4: Norms (S2) -->
+  <g id="card-norms">
+    <rect x="266" y="342" width="304" height="70" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <rect x="272" y="352" width="4" height="50" rx="2" fill="#7c3aed"/>
+    <text x="288" y="371" class="card-title">Norms</text>
+    <text x="288" y="394" class="card-sub">Law · Tariff · Company · Contract</text>
+  </g>
+
+  <!-- Card 5: Identities (S3) -->
+  <g id="card-identities">
+    <rect x="812" y="214" width="270" height="70" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <rect x="818" y="224" width="4" height="50" rx="2" fill="#2563eb"/>
+    <text x="834" y="243" class="card-title">Identities</text>
+    <text x="834" y="266" class="card-sub">IdP · Authority (e_auth)</text>
+  </g>
+
+  <!-- Card 6: People (S3) -->
+  <g id="card-people">
+    <rect x="812" y="342" width="270" height="70" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <rect x="818" y="352" width="4" height="50" rx="2" fill="#dc2626"/>
+    <text x="834" y="371" class="card-title">People</text>
+    <text x="834" y="394" class="card-sub">Personal data · RLS</text>
+  </g>
+
+  <!-- Card 7: Capabilities (Runtime) -->
+  <g id="card-capabilities">
+    <rect x="258" y="518" width="440" height="92" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <rect x="264" y="528" width="4" height="72" rx="2" fill="#16a34a"/>
+    <text x="280" y="544" class="card-title">Capabilities</text>
+    <text x="684" y="544" text-anchor="end" class="card-sub-green">L4–L0 Execution</text>
+
+    <!-- L4-L0 horizontal micro-chips (5 x 78px + 4 x 5px = 410px, x=276..686) -->
+    <rect x="276" y="559" width="78" height="38" rx="5" fill="#ffffff" stroke="#c4b5fd" stroke-width="1"/>
+    <text x="315" y="574" text-anchor="middle" class="chip-lvl" fill="#6d28d9">L4</text>
+    <text x="315" y="590" text-anchor="middle" class="chip-lbl">Rules</text>
+
+    <rect x="359" y="559" width="78" height="38" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
+    <text x="398" y="574" text-anchor="middle" class="chip-lvl" fill="#1d4ed8">L3</text>
+    <text x="398" y="590" text-anchor="middle" class="chip-lbl">Versions</text>
+
+    <rect x="442" y="559" width="78" height="38" rx="5" fill="#ffffff" stroke="#86efac" stroke-width="1"/>
+    <text x="481" y="574" text-anchor="middle" class="chip-lvl" fill="#15803d">L2</text>
+    <text x="481" y="590" text-anchor="middle" class="chip-lbl">Runs</text>
+
+    <rect x="525" y="559" width="78" height="38" rx="5" fill="#ffffff" stroke="#fcd34d" stroke-width="1"/>
+    <text x="564" y="574" text-anchor="middle" class="chip-lvl" fill="#b45309">L1</text>
+    <text x="564" y="590" text-anchor="middle" class="chip-lbl">Holds</text>
+
+    <rect x="608" y="559" width="78" height="38" rx="5" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+    <text x="647" y="574" text-anchor="middle" class="chip-lvl" fill="#0f766e">L0</text>
+    <text x="647" y="590" text-anchor="middle" class="chip-lbl">Types</text>
+  </g>
+
+  <!-- Card 8: Lattice (Runtime) -->
+  <g id="card-lattice">
+    <rect x="812" y="518" width="270" height="92" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+    <rect x="818" y="528" width="4" height="72" rx="2" fill="#0d9488"/>
+    <text x="834" y="550" class="card-title">Lattice</text>
+    <text x="834" y="574" class="card-sub-teal">Read-Only Map · L4–L0</text>
+    <text x="834" y="594" class="card-sub">Caller-scoped · Zero PII</text>
+  </g>
+
+  <!-- Card 9: Bestand (Runtime) -->
+  <g id="card-bestand">
+    <rect x="46" y="656" width="466" height="66" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <rect x="52" y="666" width="4" height="46" rx="2" fill="#2563eb"/>
+    <text x="68" y="684" class="card-title">Bestand</text>
+    <text x="68" y="706" class="card-sub">Data Store · PG18 FORCE RLS</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- EDGE LABELS (CRISP PILLS, ZERO OVERLAPS)                              -->
+  <!-- ===================================================================== -->
+  <g id="edge-labels">
+    <!-- 1. classifies -->
+    <rect x="56" y="156" width="72" height="22" rx="11" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+    <text x="92" y="171" text-anchor="middle" class="edge-teal">classifies</text>
+
+    <!-- 2. derives -->
+    <rect x="340" y="223" width="58" height="20" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+    <text x="369" y="237" text-anchor="middle" class="edge-teal">derives</text>
+
+    <!-- 3. binds -->
+    <rect x="180" y="320" width="52" height="20" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="206" y="334" text-anchor="middle" class="edge-blue">binds</text>
+
+    <!-- 4. assigns -->
+    <rect x="722" y="223" width="60" height="20" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="752" y="237" text-anchor="middle" class="edge-blue">assigns</text>
+
+    <!-- 5. sub -> person -->
+    <rect x="916" y="301" width="96" height="20" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="964" y="315" text-anchor="middle" class="edge-blue">sub → person</text>
+
+    <!-- 6. mirrors -->
+    <rect x="61" y="445" width="62" height="22" rx="11" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+    <text x="92" y="460" text-anchor="middle" class="edge-teal">mirrors</text>
+
+    <!-- 7. pins rules -->
+    <rect x="380" y="445" width="76" height="22" rx="11" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+    <text x="418" y="460" text-anchor="middle" class="edge-teal">pins rules</text>
+
+    <!-- 8. JWT ∩ e_auth -->
+    <rect x="630" y="445" width="102" height="22" rx="11" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+    <text x="681" y="460" text-anchor="middle" class="edge-teal">JWT ∩ e_auth</text>
+
+    <!-- 9. reads / acts -->
+    <rect x="400" y="623" width="84" height="20" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="442" y="637" text-anchor="middle" class="edge-blue">reads / acts</text>
+
+    <!-- 10. projects -->
+    <rect x="722" y="538" width="66" height="20" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+    <text x="755" y="552" text-anchor="middle" class="edge-teal">projects</text>
+
+    <!-- 11. ✕ No PII -> Git / Lattice -->
+    <rect x="867" y="445" width="160" height="22" rx="11" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="947" y="460" text-anchor="middle" class="edge-red">✕ No PII → Git / Lattice</text>
+
+    <!-- 12. ✕ No DB -> Authority -->
+    <rect x="872" y="678" width="150" height="22" rx="11" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="947" y="693" text-anchor="middle" class="edge-red">✕ No DB → Authority</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM LEGEND STRIP (3 ITEMS)                                         -->
+  <!-- ===================================================================== -->
+  <g id="legend-strip">
+    <!-- Stored -->
+    <line x1="406" y1="764" x2="438" y2="764" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-stored)"/>
+    <text x="448" y="768" class="legend-text">Stored</text>
+
+    <!-- Derived -->
+    <line x1="538" y1="764" x2="570" y2="764" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow-derived)"/>
+    <text x="580" y="768" class="legend-text">Derived</text>
+
+    <!-- Forbidden -->
+    <line x1="674" y1="764" x2="698" y2="764" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3 3"/>
+    <circle cx="706" cy="764" r="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+    <g stroke="#dc2626" stroke-width="1.5" stroke-linecap="round">
+      <line x1="703" y1="761" x2="709" y2="767"/>
+      <line x1="709" y1="761" x2="703" y2="767"/>
+    </g>
+    <text x="721" y="768" class="legend-text">Forbidden</text>
+  </g>
+</svg>
