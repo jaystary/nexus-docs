@@ -55,6 +55,7 @@ Befolgen Sie diese fünf Regeln in jedem Kapitel und in Fachgesprächen:
 | **Sitzungssiegel** | Ein kurzlebiger, kryptografischer Nachweis bindet jede Datenbankabfrage an Person, Rolle und Aktion. Ohne Siegel liefert sie null Zeilen. |
 | **Stichprobe (Blinde Prüfung)** | Eine verdeckte Testmenge prüft Regelentwürfe und Massenfreigaben gegen unerwartete Fälle. Bei einem Fehltreffer stoppt das System automatische Entwürfe dauerhaft. |
 | **Stichtag** | Das fachliche Kalenderdatum legt genau fest, welche Regelversion, Frist und Teamzuordnung für einen Geschäftsfall verbindlich gilt. |
+| **Strukturkarte** | Diese schreibgeschützte Übersicht der Werkbank zeigt Fähigkeiten von Regeln bis Datenobjekten nach persönlicher Befugnis ohne Personendaten. |
 | **Vier-Augen-Prinzip** | Diese Kontrollregel schließt den Auslöser eines Vorgangs aus, damit stets eine zweite, unabhängige Person kritische Haltepunkte bestätigt. |
 | **Vorgang (Lauf)** | Ein Vorgang führt genau eine fest benannte Fähigkeitsversion aus. Der Kern berechnet den Zustand allein aus dem Nachweisprotokoll. |
 | **Werkbank** | Die geschützte Web-Oberfläche für Mitarbeitende zeigt Vorgänge, Bestände, Kosten und Normen. Nur dort bestätigen Berechtigte kritische Haltepunkte. |
@@ -105,6 +106,7 @@ Diese Tabelle verbindet jeden deutschen Geschäftsbegriff mit seinem Gegenstück
 | Sitzungssiegel | `BINDING_V2` (`FORCE RLS` Session Seal) | [Kapitel 04](../../architecture-book/chapters/04-kernel-rules-obligations-and-persistence.md), [Kapitel 08](../../architecture-book/chapters/08-rule-store-effective-lens-and-governance.md) |
 | Stichprobe (Blinde Prüfung) | Holdout Verification (`H-7`) & Batch Sampling | [Anhang A](../../architecture-book/chapters/appendix-a-glossary.md), [Kapitel 08](../../architecture-book/chapters/08-rule-store-effective-lens-and-governance.md) |
 | Stichtag | `BusinessClock` Effective Date (`gueltigAb`) | [Kapitel 03](../../architecture-book/chapters/03-kernel-state-machine-and-authority.md), [Kapitel 08](../../architecture-book/chapters/08-rule-store-effective-lens-and-governance.md) |
+| Strukturkarte | `Lattice` (`L4`–`L0` Topology View) | [Anhang A](../../architecture-book/chapters/appendix-a-glossary.md), [Kapitel 06](../../architecture-book/chapters/06-human-and-agent-surfaces.md) |
 | Vier-Augen-Prinzip | `Vier-Augen` (`SoD`) | [Anhang A](../../architecture-book/chapters/appendix-a-glossary.md), [Kapitel 03](../../architecture-book/chapters/03-kernel-state-machine-and-authority.md) |
 | Vorgang (Lauf) | `Lauf` | [Anhang A](../../architecture-book/chapters/appendix-a-glossary.md), [Kapitel 01](../../architecture-book/chapters/01-what-nexus-is-and-does.md) |
 | Werkbank | `Werkbank` | [Anhang A](../../architecture-book/chapters/appendix-a-glossary.md), [Kapitel 06](../../architecture-book/chapters/06-human-and-agent-surfaces.md) |

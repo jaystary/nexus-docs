@@ -12,7 +12,7 @@ ausschließlich mit der Python-Standardbibliothek und ohne Netzaufrufe:
    Übersetzungstabelle „Geschäftsbegriff → Entsprechung im Architekturhandbuch“ im Glossar).
 4. Verbotene Marketing-Floskeln (inklusive deutscher Beugungsformen).
 5. Interne relative Markdown-Links (inkl. Datei- und Überschriften-Anker) sowie gültiges
-   XML für alle 6 SVG-Grafiken in assets/*.svg.
+   XML für alle 7 SVG-Grafiken in assets/*.svg.
 6. Hygiene auf jeder Rohzeile (ohne Ausnahmen): keine /Users/-Pfade, keine 12-stelligen
    AWS-Konto-IDs, keine AKIA-/sk--Geheimnisse, keine KI-Anbieter-/Modellnamen.
 """
@@ -882,14 +882,14 @@ def run_audit(guide_root: Path) -> Dict[str, object]:
     for sp in svg_files:
         all_issues.extend(lint_svg_file(sp, guide_root))
 
-    # Prüfen, ob alle 6 SVGs vorhanden und in Markdown referenziert sind.
-    if len(svg_files) != 6:
+    # Prüfen, ob alle 7 SVGs vorhanden und in Markdown referenziert sind.
+    if len(svg_files) != 7:
         all_issues.append(
             Issue(
                 category="svg_xml",
                 file="assets",
                 line=0,
-                detail=f"Erwartet 6 SVGs in assets/*.svg, gefunden: {len(svg_files)}",
+                detail=f"Erwartet 7 SVGs in assets/*.svg, gefunden: {len(svg_files)}",
                 snippet=", ".join(p.name for p in svg_files),
             )
         )

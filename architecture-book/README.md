@@ -92,3 +92,4 @@ Every chapter and appendix in this book follows ASD-STE100 controlled technical 
 | Figure 10 | Workspace Isolation Boundaries, `Connect Portal`, and `Unkernel` Hybrid Desktop | [Chapter 09](chapters/09-workspaces-isolation-and-dev-surfaces.md) | `assets/fig-10-workspace-isolation-and-unkernel.svg` |
 | Figure 11 | AWS Installation Topology, Key Custody Boundaries, and Off-Host Witness | [Chapter 10](chapters/10-infrastructure-key-custody-and-verification.md) | `assets/fig-11-cell-infrastructure-and-key-custody.svg` |
 | Figure 12 | Multi-Repo PIN Promotion, `RiskClass 3` Gate, `Argo CD` Sync, and Verification Pipeline | [Chapter 10](chapters/10-infrastructure-key-custody-and-verification.md) | `assets/fig-12-ci-and-live-verification-flow.svg` |
+| Figure 13 | Nexus Core Relationship Model | [Chapter 05](chapters/05-enterprise-ontology-and-capabilities.md) | `assets/fig-13-org-identity-capability-model.svg` |

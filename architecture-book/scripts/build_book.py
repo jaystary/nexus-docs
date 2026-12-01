@@ -340,7 +340,7 @@ def rewrite_links(
 
 
 def enhance_list_of_figures(front_html: str) -> str:
-    """Turn Figure 01..12 labels in README's List of Figures into internal links."""
+    """Turn Figure 01..13 labels in README's List of Figures into internal links."""
     return re.sub(
         r"<td>Figure (\d{2})</td>",
         r'<td><a class="fig-ref-link" href="#fig-\1">Figure \1</a></td>',
@@ -387,7 +387,7 @@ def render_document(
     # Rewrite relative .md links to internal #anchors
     body_html = rewrite_links(body_html, filename_to_doc_id)
 
-    # Linkify Figure 01..12 in front-matter List of Figures table
+    # Linkify Figure 01..13 in front-matter List of Figures table
     if spec.kind == "front":
         body_html = enhance_list_of_figures(body_html)
 
@@ -669,7 +669,7 @@ def build_cover_html(total_words: int, figure_count: int) -> str:
   </div>
 
   <div class="cover-footer-note">
-    Independent Architecture Review: 3 full-book verification rounds + full remediation closure · 0 MUST-FIX · 0 SHOULD-FIX · 12/12 diagrams verified.
+    Independent Architecture Review: 3 full-book verification rounds + full remediation closure · 0 MUST-FIX · 0 SHOULD-FIX · 12/12 baseline diagrams verified; Figure 13 added post-baseline.
     Every chapter separates machine-checked proofs from bounded checks, solver decisions, deterministic tests, and explicit unverified boundaries (Appendix B.6).
   </div>
 </header>"""
@@ -2385,7 +2385,7 @@ def build_html() -> Dict[str, object]:
       <div class="sidebar-brand">
         <div>
           <a class="sidebar-title" href="#cover">Nexus Architecture Book</a>
-          <div class="sidebar-sub">Baseline 2026-11-29 · 5 Repos · 12 Figures</div>
+          <div class="sidebar-sub">Baseline 2026-11-29 · 5 Repos · {len(embedded_figures)} Figures</div>
         </div>
       </div>
       <div class="sidebar-controls">

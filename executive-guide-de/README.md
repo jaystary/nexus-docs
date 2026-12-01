@@ -94,7 +94,7 @@ Jedes Kapitel und der Anhang folgen kontrolliertem Fachdeutsch, angelehnt an die
 ### Anhang
 
 - **Anhang:** [Verbindliches Fach-Glossar (Deutsch & Nexus-Begriffe)](chapters/anhang-glossar.md).  
-  45 verbindliche Definitionen in kontrolliertem Fachdeutsch mit höchstens 20 Wörtern pro Eintrag. Enthält die Übersetzungstabelle zum Architekturhandbuch.
+  46 verbindliche Definitionen in kontrolliertem Fachdeutsch mit höchstens 20 Wörtern pro Eintrag. Enthält die Übersetzungstabelle zum Architekturhandbuch.
 
 ## Abbildungsverzeichnis
 
@@ -106,3 +106,4 @@ Jedes Kapitel und der Anhang folgen kontrolliertem Fachdeutsch, angelehnt an die
 | Abbildung 4 | Vom neuen Gesetz zur aktiven Regel — Vier Kontrollstufen mit Rollentrennung | [Kapitel 05](chapters/05-normen-gesetze-tarife.md) | [`assets/fig-04-normen-vier-haltepunkte.svg`](assets/fig-04-normen-vier-haltepunkte.svg) |
 | Abbildung 5 | Mensch und KI im Zusammenspiel — Mehr-Oberflächen-Modell (Work in Progress) | [Kapitel 06](chapters/06-mensch-und-ki-oberflaechen.md) | [`assets/fig-05-mensch-und-ki-zusammenspiel.svg`](assets/fig-05-mensch-und-ki-zusammenspiel.svg) |
 | Abbildung 6 | Vertrauens- und Trennungsgrenzen im Unternehmen | [Kapitel 07](chapters/07-datenschutz-trennung-reifegrad.md) | [`assets/fig-06-vertrauensgrenzen.svg`](assets/fig-06-vertrauensgrenzen.svg) |
+| Abbildung 7 | Organisations-, Rechte- und Fähigkeitsmodell | [Kapitel 04](chapters/04-faehigkeiten-modi-kosten.md) | [`assets/fig-07-organisations-und-rechte-modell.svg`](assets/fig-07-organisations-und-rechte-modell.svg) |

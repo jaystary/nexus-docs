@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="798" viewBox="0 0 1200 798" role="img" aria-labelledby="f07-title f07-desc">
+  <title id="f07-title">Organisations-, Rechte- und Fähigkeitsmodell</title>
+  <desc id="f07-desc">Übersicht über das Zusammenspiel von Fachmodell, Organisation, Rollen, Regelwerken, Identitäten, Personendaten, Fähigkeiten, Bestand und Strukturkarte mit festen Schutzgrenzen gegen Rechte-Eskalation aus dem Bestand und Personendaten-Abfluss.</desc>
+
+  <defs>
+    <style type="text/css">
+      text {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      }
+      .f07-title { font-size: 20px; font-weight: 700; fill: #1E3A5F; }
+      .f07-subtitle { font-size: 12.5px; font-weight: 400; fill: #475569; }
+      .f07-zone { font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
+      .f07-card-title { font-size: 14px; font-weight: 700; fill: #1E3A5F; }
+      .f07-card-sub { font-size: 11.5px; font-weight: 400; fill: #475569; }
+      .f07-card-navy { font-size: 11.5px; font-weight: 600; fill: #1E3A5F; }
+      .f07-card-teal { font-size: 11.5px; font-weight: 600; fill: #0F766E; }
+      .f07-chip-lvl { font-size: 11px; font-weight: 700; }
+      .f07-chip-lbl { font-size: 10.8px; font-weight: 500; fill: #475569; }
+      .f07-edge-blue { font-size: 11px; font-weight: 600; fill: #1D4ED8; }
+      .f07-edge-teal { font-size: 11px; font-weight: 600; fill: #0F766E; }
+      .f07-edge-red { font-size: 11px; font-weight: 700; fill: #B91C1C; }
+      .f07-legend { font-size: 12px; font-weight: 600; fill: #334155; }
+    </style>
+
+    <filter id="f07-card-shadow" x="-3%" y="-4%" width="106%" height="112%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+
+    <marker id="f07-arrow-stored" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse">
+      <path d="M 1 1.4 L 8.8 5 L 1 8.6 Z" fill="#2563EB"/>
+    </marker>
+
+    <marker id="f07-arrow-derived" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse">
+      <path d="M 1 1.4 L 8.8 5 L 1 8.6 Z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <!-- Publikationshintergrund & Rahmen -->
+  <rect x="1" y="1" width="1198" height="796" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Kopfbereich -->
+  <g id="f07-header">
+    <rect x="30" y="20" width="5" height="42" rx="2.5" fill="#1E3A5F"/>
+    <text x="46" y="38" class="f07-title">Organisations-, Rechte- und Fähigkeitsmodell</text>
+    <text x="46" y="58" class="f07-subtitle">Wie Fachmodell, Organisation, Regelwerke, Rollen, Identitäten, Fähigkeiten und Bestand zusammenspielen</text>
+    <line x1="30" y1="74" x2="1170" y2="74" stroke="#E2E8F0" stroke-width="1"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- EBENEN (HINTERGRUND-BEREICHE)                                         -->
+  <!-- ===================================================================== -->
+
+  <!-- Ebene 1: Fachmodell -->
+  <g id="f07-zone-s1">
+    <rect x="30" y="86" width="1084" height="78" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 3"/>
+    <text x="46" y="105" class="f07-zone" fill="#1E3A5F">FACHMODELL (STRUKTUR &amp; DATENSCHUTZKLASSEN)</text>
+  </g>
+
+  <!-- Ebene 2: Steuerungsebene (ohne Personendaten) -->
+  <g id="f07-zone-s2">
+    <rect x="30" y="198" width="690" height="244" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="138" y="217" class="f07-zone" fill="#0F766E">STEUERUNGSEBENE (OHNE PERSONENDATEN)</text>
+  </g>
+
+  <!-- Ebene 3: Identität & Personen (streng getrennt) -->
+  <g id="f07-zone-s3">
+    <rect x="804" y="198" width="310" height="244" rx="10" fill="#FFF8F8" stroke="#FCA5A5" stroke-width="1.3" stroke-dasharray="5 3"/>
+    <text x="820" y="217" class="f07-zone" fill="#B91C1C">IDENTITÄT &amp; PERSONEN (GETRENNT)</text>
+  </g>
+
+  <!-- Laufzeit, Bestand & Strukturkarte -->
+  <g id="f07-zone-runtime">
+    <rect x="30" y="504" width="1084" height="244" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="138" y="523" class="f07-zone" fill="#1E3A5F">LAUFZEIT, BESTAND &amp; STRUKTURKARTE</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- BEZIEHUNGEN (PLANAR, NULL KREUZUNGEN)                                 -->
+  <!-- ===================================================================== -->
+  <g id="f07-edges">
+    <!-- 1. Fachmodell -> Organisation (Abgeleitet: stuft ein, Achse x=94) -->
+    <line x1="94" y1="152" x2="94" y2="225" stroke="#0F766E" stroke-width="1.9" stroke-dasharray="5 4" marker-end="url(#f07-arrow-derived)"/>
+
+    <!-- 2. Organisation -> Rollen & Gruppen (Abgeleitet: leitet ab) -->
+    <line x1="328" y1="263" x2="421" y2="263" stroke="#0F766E" stroke-width="1.9" stroke-dasharray="5 4" marker-end="url(#f07-arrow-derived)"/>
+
+    <!-- 3. Organisation -> Regelwerke (Gespeichert: ordnet zu) -->
+    <path d="M 210 298 L 210 384 Q 210 392 218 392 L 267 392" fill="none" stroke="#2563EB" stroke-width="1.9" marker-end="url(#f07-arrow-stored)"/>
+
+    <!-- 4. Rollen & Gruppen -> Identitäten (Gespeichert: weist zu) -->
+    <line x1="702" y1="263" x2="819" y2="263" stroke="#2563EB" stroke-width="1.9" marker-end="url(#f07-arrow-stored)"/>
+
+    <!-- 5. Identitäten -> Personen (Gespeichert, gerichtet aus Kern-Befugnis: Konto -> Person) -->
+    <line x1="976" y1="298" x2="976" y2="353" stroke="#2563EB" stroke-width="1.9" marker-end="url(#f07-arrow-stored)"/>
+
+    <!-- 6. Organisation -> Bestand (Abgeleitet: spiegelt, Achse x=94) -->
+    <line x1="94" y1="298" x2="94" y2="665" stroke="#0F766E" stroke-width="1.9" stroke-dasharray="5 4" marker-end="url(#f07-arrow-derived)"/>
+
+    <!-- 7. Regelwerke -> Fähigkeiten (Abgeleitet: speist Regeln) -->
+    <line x1="424" y1="426" x2="424" y2="529" stroke="#0F766E" stroke-width="1.9" stroke-dasharray="5 4" marker-end="url(#f07-arrow-derived)"/>
+
+    <!-- 8. Identitäten -> Fähigkeiten (Abgeleitet: Konto & Befugnis) -->
+    <path d="M 848 298 L 848 318 Q 848 326 840 326 L 770 326 Q 762 326 762 334 L 762 462 Q 762 470 754 470 L 624 470 Q 616 470 616 478 L 616 529" fill="none" stroke="#0F766E" stroke-width="1.9" stroke-dasharray="5 4" marker-end="url(#f07-arrow-derived)"/>
+
+    <!-- 9. Fähigkeiten -> Bestand (Gespeichert: liest / ändert) -->
+    <line x1="392" y1="624" x2="392" y2="665" stroke="#2563EB" stroke-width="1.9" marker-end="url(#f07-arrow-stored)"/>
+
+    <!-- 10. Fähigkeiten -> Strukturkarte (Abgeleitet: projiziert) -->
+    <line x1="706" y1="578" x2="819" y2="578" stroke="#0F766E" stroke-width="1.9" stroke-dasharray="5 4" marker-end="url(#f07-arrow-derived)"/>
+
+    <!-- 11. GESPERRT: Personen -/-> Strukturkarte (Sperrsiegel direkt auf Laufzeit-Grenze y=504) -->
+    <line x1="959" y1="426" x2="959" y2="494" stroke="#B91C1C" stroke-width="1.9" stroke-dasharray="4 4"/>
+    <circle cx="959" cy="504" r="9.5" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+    <g stroke="#B91C1C" stroke-width="1.8" stroke-linecap="round">
+      <line x1="955" y1="500" x2="963" y2="508"/>
+      <line x1="963" y1="500" x2="955" y2="508"/>
+    </g>
+
+    <!-- 12. GESPERRT: Bestand -/-> Identitäten (Sperrsiegel direkt auf Ebene-3-Grenze x=1114) -->
+    <path d="M 520 701 L 1148 701 Q 1156 701 1156 693 L 1156 271 Q 1156 263 1148 263 L 1124 263" fill="none" stroke="#B91C1C" stroke-width="1.9" stroke-dasharray="4 4"/>
+    <circle cx="1114" cy="263" r="9.5" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+    <g stroke="#B91C1C" stroke-width="1.8" stroke-linecap="round">
+      <line x1="1110" y1="259" x2="1118" y2="267"/>
+      <line x1="1118" y1="259" x2="1110" y2="267"/>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- FACHKARTEN                                                            -->
+  <!-- ===================================================================== -->
+
+  <!-- Karte 1: Fachmodell -->
+  <g id="f07-card-ontology" filter="url(#f07-card-shadow)">
+    <rect x="46" y="114" width="1050" height="38" rx="8" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.5"/>
+    <rect x="52" y="120" width="4" height="26" rx="2" fill="#1E3A5F"/>
+    <text x="68" y="138" class="f07-card-title">Fachmodell</text>
+    <text x="1080" y="138" text-anchor="end" class="f07-card-navy">Datenobjekte · Datenschutzklassen · Schutzregeln</text>
+  </g>
+
+  <!-- Karte 2: Organisation -->
+  <g id="f07-card-org" filter="url(#f07-card-shadow)">
+    <rect x="48" y="228" width="280" height="70" rx="8" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.5"/>
+    <rect x="54" y="238" width="4" height="50" rx="2" fill="#0F766E"/>
+    <text x="70" y="257" class="f07-card-title">Organisation</text>
+    <text x="70" y="280" class="f07-card-sub">Einheiten · Kostenstellen · Stellen</text>
+  </g>
+
+  <!-- Karte 3: Rollen & Gruppen -->
+  <g id="f07-card-groups" filter="url(#f07-card-shadow)">
+    <rect x="424" y="228" width="278" height="70" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+    <rect x="430" y="238" width="4" height="50" rx="2" fill="#B45309"/>
+    <text x="446" y="257" class="f07-card-title">Rollen &amp; Gruppen</text>
+    <text x="446" y="280" class="f07-card-sub">Fachrollen · Zeitfenster</text>
+  </g>
+
+  <!-- Karte 4: Regelwerke -->
+  <g id="f07-card-norms" filter="url(#f07-card-shadow)">
+    <rect x="270" y="356" width="308" height="70" rx="8" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.5"/>
+    <rect x="276" y="366" width="4" height="50" rx="2" fill="#1E3A5F"/>
+    <text x="292" y="385" class="f07-card-title">Regelwerke</text>
+    <text x="292" y="408" class="f07-card-sub">Gesetz · Tarif · Betrieb · Vertrag</text>
+  </g>
+
+  <!-- Karte 5: Identitäten -->
+  <g id="f07-card-identities" filter="url(#f07-card-shadow)">
+    <rect x="822" y="228" width="274" height="70" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <rect x="828" y="238" width="4" height="50" rx="2" fill="#2563EB"/>
+    <text x="844" y="257" class="f07-card-title">Identitäten</text>
+    <text x="844" y="280" class="f07-card-sub">Anmeldung · Kern-Befugnis</text>
+  </g>
+
+  <!-- Karte 6: Personen -->
+  <g id="f07-card-people" filter="url(#f07-card-shadow)">
+    <rect x="822" y="356" width="274" height="70" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>
+    <rect x="828" y="366" width="4" height="50" rx="2" fill="#B91C1C"/>
+    <text x="844" y="385" class="f07-card-title">Personen</text>
+    <text x="844" y="408" class="f07-card-sub">Personalstamm · Zeilenschutz</text>
+  </g>
+
+  <!-- Karte 7: Fähigkeiten -->
+  <g id="f07-card-capabilities" filter="url(#f07-card-shadow)">
+    <rect x="262" y="532" width="444" height="92" rx="8" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.6"/>
+    <rect x="268" y="542" width="4" height="72" rx="2" fill="#1E3A5F"/>
+    <text x="284" y="558" class="f07-card-title">Fähigkeiten</text>
+    <text x="692" y="558" text-anchor="end" class="f07-card-teal">Ausführung (5 Stufen)</text>
+
+    <!-- 5 Stufen Mikro-Kacheln (5 x 79px + 4 x 5px = 415px, x=280..695) -->
+    <rect x="280" y="573" width="79" height="38" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="319.5" y="588" text-anchor="middle" class="f07-chip-lvl" fill="#1E3A5F">Stufe 4</text>
+    <text x="319.5" y="604" text-anchor="middle" class="f07-chip-lbl">Regeln</text>
+
+    <rect x="364" y="573" width="79" height="38" rx="5" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="403.5" y="588" text-anchor="middle" class="f07-chip-lvl" fill="#2563EB">Stufe 3</text>
+    <text x="403.5" y="604" text-anchor="middle" class="f07-chip-lbl">Versionen</text>
+
+    <rect x="448" y="573" width="79" height="38" rx="5" fill="#ECFDF5" stroke="#99F6E4" stroke-width="1"/>
+    <text x="487.5" y="588" text-anchor="middle" class="f07-chip-lvl" fill="#0F766E">Stufe 2</text>
+    <text x="487.5" y="604" text-anchor="middle" class="f07-chip-lbl">Vorgänge</text>
+
+    <rect x="532" y="573" width="79" height="38" rx="5" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+    <text x="571.5" y="588" text-anchor="middle" class="f07-chip-lvl" fill="#B45309">Stufe 1</text>
+    <text x="571.5" y="604" text-anchor="middle" class="f07-chip-lbl">Haltepunkte</text>
+
+    <rect x="616" y="573" width="79" height="38" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="655.5" y="588" text-anchor="middle" class="f07-chip-lvl" fill="#1E3A5F">Stufe 0</text>
+    <text x="655.5" y="604" text-anchor="middle" class="f07-chip-lbl">Objekte</text>
+  </g>
+
+  <!-- Karte 8: Strukturkarte -->
+  <g id="f07-card-lattice" filter="url(#f07-card-shadow)">
+    <rect x="822" y="532" width="274" height="92" rx="8" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.5"/>
+    <rect x="828" y="542" width="4" height="72" rx="2" fill="#0F766E"/>
+    <text x="844" y="564" class="f07-card-title">Strukturkarte</text>
+    <text x="844" y="588" class="f07-card-teal">Lese-Ansicht · Werkbank</text>
+    <text x="844" y="608" class="f07-card-sub">Befugnisgefiltert · ohne Personen</text>
+  </g>
+
+  <!-- Karte 9: Bestand -->
+  <g id="f07-card-bestand" filter="url(#f07-card-shadow)">
+    <rect x="48" y="668" width="472" height="66" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <rect x="54" y="678" width="4" height="46" rx="2" fill="#2563EB"/>
+    <text x="70" y="696" class="f07-card-title">Bestand</text>
+    <text x="70" y="718" class="f07-card-sub">Datenspeicher · Zeilenschutz</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PFEIL-BESCHRIFTUNGEN (OHNE ÜBERLAPPUNGEN)                             -->
+  <!-- ===================================================================== -->
+  <g id="f07-edge-labels">
+    <!-- 1. stuft ein -->
+    <rect x="56" y="170" width="76" height="22" rx="11" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1"/>
+    <text x="94" y="185" text-anchor="middle" class="f07-edge-teal">stuft ein</text>
+
+    <!-- 2. leitet ab -->
+    <rect x="342" y="237" width="68" height="20" rx="10" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1"/>
+    <text x="376" y="251" text-anchor="middle" class="f07-edge-teal">leitet ab</text>
+
+    <!-- 3. ordnet zu -->
+    <rect x="172" y="334" width="76" height="20" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="210" y="348" text-anchor="middle" class="f07-edge-blue">ordnet zu</text>
+
+    <!-- 4. weist zu -->
+    <rect x="728" y="237" width="68" height="20" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="762" y="251" text-anchor="middle" class="f07-edge-blue">weist zu</text>
+
+    <!-- 5. Konto -> Person -->
+    <rect x="920" y="315" width="112" height="20" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="976" y="329" text-anchor="middle" class="f07-edge-blue">Konto → Person</text>
+
+    <!-- 6. spiegelt -->
+    <rect x="60" y="459" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1"/>
+    <text x="94" y="474" text-anchor="middle" class="f07-edge-teal">spiegelt</text>
+
+    <!-- 7. speist Regeln -->
+    <rect x="374" y="459" width="100" height="22" rx="11" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1"/>
+    <text x="424" y="474" text-anchor="middle" class="f07-edge-teal">speist Regeln</text>
+
+    <!-- 8. Konto & Befugnis (x=633..745, 17px klar vor Biegung x=762!) -->
+    <rect x="633" y="459" width="112" height="22" rx="11" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1"/>
+    <text x="689" y="474" text-anchor="middle" class="f07-edge-teal">Konto &amp; Befugnis</text>
+
+    <!-- 9. liest / ändert -->
+    <rect x="404" y="636" width="94" height="20" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="451" y="650" text-anchor="middle" class="f07-edge-blue">liest / ändert</text>
+
+    <!-- 10. projiziert -->
+    <rect x="727" y="552" width="74" height="20" rx="10" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1"/>
+    <text x="764" y="566" text-anchor="middle" class="f07-edge-teal">projiziert</text>
+
+    <!-- 11. ✕ Keine Personendaten -->
+    <rect x="875" y="459" width="168" height="22" rx="11" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.2"/>
+    <text x="959" y="474" text-anchor="middle" class="f07-edge-red">✕ Keine Personendaten</text>
+
+    <!-- 12. ✕ Kein Recht aus Bestand -->
+    <rect x="871" y="690" width="176" height="22" rx="11" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.2"/>
+    <text x="959" y="705" text-anchor="middle" class="f07-edge-red">✕ Kein Recht aus Bestand</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- LEGENDE (3 EINTRÄGE)                                                  -->
+  <!-- ===================================================================== -->
+  <g id="f07-legend">
+    <!-- Gespeichert -->
+    <line x1="396" y1="774" x2="428" y2="774" stroke="#2563EB" stroke-width="2" marker-end="url(#f07-arrow-stored)"/>
+    <text x="438" y="778" class="f07-legend">Gespeichert</text>
+
+    <!-- Abgeleitet -->
+    <line x1="554" y1="774" x2="586" y2="774" stroke="#0F766E" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#f07-arrow-derived)"/>
+    <text x="596" y="778" class="f07-legend">Abgeleitet</text>
+
+    <!-- Gesperrt -->
+    <line x1="698" y1="774" x2="722" y2="774" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="3 3"/>
+    <circle cx="730" cy="774" r="7" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.4"/>
+    <g stroke="#B91C1C" stroke-width="1.5" stroke-linecap="round">
+      <line x1="727" y1="771" x2="733" y2="777"/>
+      <line x1="733" y1="771" x2="727" y2="777"/>
+    </g>
+    <text x="745" y="778" class="f07-legend">Gesperrt</text>
+  </g>
+</svg>

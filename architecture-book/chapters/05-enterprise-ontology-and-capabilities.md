@@ -189,6 +189,12 @@ Four fail-closed guards protect `org/` outputs:
 - **Two-approval Gate rule:** `gate/regel.json` guards both `org/` files under `org-governance-freigabe` (`approved >= 2` distinct non-author reviewers).
 - **Startup `BFF` check:** `apps/bff` recomputes `applicability_digest`, cohort digests, and cross-file parity at startup and halts on drift.
 
+![Abstracted Nexus Core Relationship Model linking Ontology, Org, Groups, Norms, Identities, People, Capabilities, Bestand, and Lattice](../assets/fig-13-org-identity-capability-model.svg)
+
+*Figure 13: Nexus Core Relationship Model.*
+
+Figure 13 maps how ontology, control-plane declarations, and identities drive capabilities, `Bestand`, and `Lattice`. Two hard walls isolate personal data and block DB-to-authority paths.
+
 ### Proactive `horizon_scan` and Zero-SMT `actor_envelope` (`NS-5`)
 
 `bind` embeds a timestamp-free `horizonScan` (`nexus-horizon-scan/v1`) inside `schedulers/schedules.json` under `boundDigest` (`<= 900 KiB`). No extra drift scheduler runs. `horizon_scan` (drift scanner) evaluates `T-30` (`RiskClass 0` advisory Hold), `T-7` (`RiskClass 1` `gate-owner` escalation), and `T-0` (`SHA-256(subjectKey) % bucketCount` cutover). It refuses `T-90` shadow epochs.
