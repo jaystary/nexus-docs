@@ -4,7 +4,7 @@
 >
 > - **Multi-tenant `vCluster` isolation:** Section 09.1 explains how `nexus-workspaces` isolates enterprise Streams and developer sandboxes on one host cluster.
 > - **Tier-2 ontology and lifecycles:** Section 09.2 details the `fleet:` ontology (`Factory`, `Stream`, `Task`, `BindingAdapter`, `DataClass`, `UsageKind`) and lifecycle states.
-> - **Controller verification:** Section 09.3 covers Rust `workspace-controller`, 12 `Kani` proofs, `W1`–`W8`, tombstones, `isolatedConfirmationOrigin`, and `N21b`/`N11c`/`batchMax`.
+> - **Controller verification:** Section 09.3 covers Rust `workspace-controller`, 15 `Kani` proofs, `W1`–`W8`, `B3A` partition locks, FGAP v2 pruning, Forgejo push-reconciliation, and `isolatedConfirmationOrigin`.
 > - **Host containment and `Kata`:** Section 09.4 traces `vCluster` `0.38.0`, all 17 host `CEL` admission policies, `Kata` (`U15`) on `m7i`, and `NC-5` OCR profiles.
 > - **Developer surfaces and budgets:** Sections 09.5 and 09.6 cover `Connect Portal`, `Sidebar`, `Unkernel` `Hybrid Desktop`, `Wisp`, and `CUR 2.0` epic budgets.
 
@@ -60,7 +60,7 @@ Deletion starts from `detached`. After prune finishes, a `RiskClass 3` PR delete
 
 Two Rust crates run the control plane. `workspace-model` parses strict YAML, emits canonical `RFC 8785` (canonical JSON spec) JSON, and checks declarations. `workspace-controller` runs the `Forgejo` (self-hosted Git server) webhook `Gate`, `Keycloak`/`Argo CD` sync, `Connect Portal` (workspace portal), quiesce, metering, and `BudgetReconciler` (budget guard).
 
-Verification covers 384 Rust tests (`11` `#[ignore]`), 12 `Kani` (bounded Rust checker, `0.68.0`) proofs, 599 Python tests, and 32 preflight check definitions.
+Verification covers 429 Rust tests (`13` `#[ignore]`), 15 `Kani` (bounded Rust checker, `0.68.0`) proofs, 634 Python tests, and 32 preflight check definitions.
 
 ### Core Requirements `W1`–`W8`
 
@@ -75,24 +75,27 @@ Verification covers 384 Rust tests (`11` `#[ignore]`), 12 `Kani` (bounded Rust c
 | `W7` | Zero installation, `Factory`, or `Stream` names in code or charts. | Two-name parity guard |
 | `W8` | Zero CRDs; touches only `workspace-members` RBAC and `/openid/v1/jwks`. | `VirtualRbacGuard`, `Kani` |
 
-### Twelve `Kani` Bounded Safety Proofs
+### Fifteen `Kani` Bounded Safety Proofs
 
-Mock-only tests miss edge transitions and integer overflows. Both crates compile pure models into 12 `Kani` harnesses and bisimulate every cell against production code:
+Mock-only tests miss edge transitions and integer overflows. Both crates compile pure models into 15 `Kani` harnesses (`11` in `workspace-controller`, `4` in `workspace-model`) and bisimulate every cell against production code:
 
 - **Lifecycle and DNS (2 harnesses):** These harnesses check totality within bounds over 72 `(lifecycle, usesKernel, access)` cells, deletions (`W2`, `W15`, `W34`, `W36`), and DNS rules.
-- **Pod safety and RBAC (3 harnesses):** These harnesses check `effective_pod_grace_period` clamping (`1..=30 s`, `Adm-A7`, `W37`) within bounds. They also check `VirtualRbacGuard` (`workspace-members`, `W8`) and unlabeled-pod rejection (`U3`).
+- **Pod safety, RBAC, and `B3A`/`B4` locks (6 harnesses):** Three harnesses check `effective_pod_grace_period` (`1..=30 s`, `Adm-A7`, `W37`), `VirtualRbacGuard` (`W8`), and unlabeled-pod rejection (`U3`). Three more check `B3A` rebucketing locks, dynamic-unit bans under `B3A`/`B4` (`workspace-model/src/kani_proofs.rs:450`), and protected group pruning.
 - **`K4` quiesce gate (1 harness):** This harness checks within bounds that drain exits require `quiesced == true`, zero open runs, and zero `Hold` (approval pause) records. It also checks timer bounds (`seq <= 2^53 - 1`) and monotonic backoff.
 - **Metering and backfill (6 harnesses):** These harnesses check leap years, `3600 s` `UtcHourBucket` spans, `0..=3600 s` overlap, `betrieb/<stream>` billing (`W12`, `W14`), and `BoundedBackfillModel` bounds.
 
-### Dual `Gate`, `isolatedConfirmationOrigin`, and `N21b`/`N11c`/`batchMax`
+### Dual `Gate`, `B3A` Partition Lock, FGAP v2 Pruning, and Forgejo Revocation (`#219`–`#221`)
 
 On every `Forgejo` PR, `workspace-controller` runs offline `check`, board checks (`W43`–`W48`), and live pre-gate checks (`K4` `stream-open` or prune checks). It calls `POST /v1/gate` (`kind: "code"`) over `mTLS` (mutual TLS) 1.3 with `SPIFFE` (workload identity spec) identities and zero `Authorization` headers.
 
-When canonical `RFC 8785` `declarations.authority` bytes change in `kernel/enterprise.generated.yaml`, it calls `POST /v1/publish` (`W35`) before `POST /v1/gate` (`kind: "authority"`). It verifies Ed25519 receipts, rejects eight weak keys, and checks `parsed.key == canonical_request_key`.
+When `declarations.authority` bytes change in `kernel/enterprise.generated.yaml`, `workspace-controller` checks `accounts[].approval_keys` (`check.rs:641`) and forwards signed `body.genesis` attestations (`pipeline.rs:1644`). It aligns N62c `key-authority` `keys.json` and MCP `managed-mtls` contracts (`#219`), then calls `POST /v1/publish` (`W35`) and `POST /v1/gate` (`kind: "authority"`). It verifies Ed25519 receipts, rejects eight weak keys, and checks `parsed.key == canonical_request_key`.
 
-Three checks close origin, view, and adapter boundaries before merge:
+Six checks close origin, partition, pruning, revocation, view, and adapter boundaries:
 
-- **`isolatedConfirmationOrigin` (`W5`, `UX-1a`):** Shared origins let sibling apps steal cookies or spoof approvals. When `stream.mcp`, `stream.applications`, and `usesKernel: true` co-exist, `check` requires `isolatedConfirmationOrigin: true`. It locks `<stream>.<entry.appDomain>` to one `/` app, isolates its namespace, forbids `stream.terminal`, and sets `nexus_channel: "first-party"` on `stream-<name>-apps` and `stream-<name>-kernel`. Hardware step-up (`WebAuthn`, `require_uv = risk_class >= 2 || four_eyes`) lives in `I/O shell` Hold v3 without HTTP routes today. Phase-1 `Werkbank` uses `reviewId` (Chapter 03, [Appendix B.6](appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries)).
+- **`isolatedConfirmationOrigin` and `--cookie-refresh=2m` (`W5`, `#220`):** When `stream.mcp`, `stream.applications`, and `usesKernel: true` co-exist, `check` requires `isolatedConfirmationOrigin: true`. It locks `<stream>.<entry.appDomain>` to one `/` app, forbids `stream.terminal`, and enforces `--cookie-refresh=2m` (`applications.yaml:280`). It also sets `nexus_channel: "first-party"` on `stream-<name>-apps` and `stream-<name>-kernel` for live Hold v3 `WebAuthn`.
+- **`B3A` partition lock and dynamic-unit ban (`#221`):** `gate/client.rs:82` and `validate.rs:4948` require `nexus-partition-cosign-v1` co-signatures for `B3A` statutory role (`betriebsrat`, `sbv`, `jav`) rebucketing. Those checks also forbid dynamic project units under `B3A` or `B4` subtrees (`Kani`-checked).
+- **FGAP v2 group pruning (`identity/groups.rs:33–141`, `#221`):** `workspace-controller` syncs live `e_auth` protection sets and prunes stale Realm Groups (`1..=100` groups/pass, `1..=500` memberships/pass). It preserves `B3A`, `B4`, and platform bootstrap groups untouched.
+- **Forgejo v17.0.1 push-reconciler (`git/revocation.rs:76, 767`, `#220`):** A leader-gated reconciler enforces `MAX_REVOCATION_SLA <= 10 s` on Keycloak revocations. It revokes Forgejo PATs, SSH keys, team memberships, and suspended accounts immediately.
 - **`N21b` and `N11c` (`enterprise.rs`, `scheduler.rs`):** `check` limits `call: "view"` to non-`stockOnly` `over: "object"` views (`N21b`) for `bearbeitung:`/`beteiligte:` subjects. For `N11c`, it admits `person:<capability>` only on `project`, `records`, `holds`, and `signals` for declared capabilities, and mirrors `schedulers[].viewObjectTypes[]` (`0..=16`) into Layer-2 `installationCalls`.
 - **`N18d` `batchMax` (`adapter.rs`):** Every `adapters/<adapter>/binding.json` caps `types[].acts[].batchMax` to integers `1..=200` for `schema-pg-adapter` advisory-lock safety.
 
@@ -214,7 +217,7 @@ Six live AWS EKS items remain `(unverified)` ([Appendix B.6](appendix-b-referenc
 ## Key Takeaways
 
 - **Hard virtual walls:** `nexus-workspaces` runs OSS `vCluster` `0.38.0` per `Stream` under 17 `CEL` admission policies, `SPIRE`, and declared `Cilium` DNS (`W1`–`W8`; L7 unverified on EKS).
-- **Checked controller:** Twelve `Kani` bounded proofs, dual `Gate` checks, `isolatedConfirmationOrigin`, and `N21b`/`N11c`/`batchMax` block unsafe drifts.
+- **Checked controller:** Fifteen `Kani` bounded proofs, dual `Gate` checks, `B3A` partition locks, FGAP v2 pruning, `<= 10 s` Forgejo push-reconciliation, and `isolatedConfirmationOrigin` (`--cookie-refresh=2m`) block unsafe drifts.
 - **Hardware and browser walls:** `Kata` `kata-clh-runtime-rs` on `m7i` isolates developer and `NC-5` pods. `Unkernel` runs 4-CPU Alpine `3.24.4` under `COOP`/`COEP`/`CORP`.
 - **Zero-key workbench:** `Connect Portal` (zero-JS, `PKCE` `S256`), `< 200 ms` *(proposal)* PTYs, locked `Wisp` (`nexus-exec`, `9p2000.L`), `13m` `HANDOVER`, and `SPIFFE` sidecars drop keys and `sshd`.
 - **Bill-exact budgets:** `CUR 2.0` reconciles to `0.00000001` and drives non-Git `BudgetReconciler` suspension that rational differential tests verify.

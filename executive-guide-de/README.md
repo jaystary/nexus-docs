@@ -10,35 +10,34 @@ Herkömmliche IT-Systeme verfehlen diesen Anspruch häufig. Sie verstreuen Gesch
 
 Nexus löst dieses Problem mit einem klaren Grundprinzip: Code rechnet, Regeln entscheiden und der Kern protokolliert jeden Schritt. Der zentrale, branchenneutrale Kern führt jeden Vorgang deterministisch aus und prüft jede Befugnis live. KI-Assistenten arbeiten streng außerhalb dieser Steuerung und bereiten nur vor. Menschen prüfen kritische Entscheidungen und geben sie allein frei.
 
-Dieses Handbuch richtet sich an Product Owner, Fachbereiche und Geschäftsführung. Es erklärt Geschäftslogik, Entscheidungswege, Risikogrenzen und Prüfnachweise ohne Entwicklerjargon. Alle Kennzahlen und Ausbaustufen stimmen exakt mit dem geprüften Stand vom `2026-11-29` im [Architekturhandbuch](../architecture-book/README.md) überein.
+Dieses Handbuch richtet sich an Product Owner, Fachbereiche und Geschäftsführung. Es erklärt Geschäftslogik, Entscheidungswege, Risikogrenzen und Prüfnachweise ohne Entwicklerjargon. Alle Kennzahlen und Ausbaustufen stimmen exakt mit dem geprüften Stand vom `2026-12-04` im [Architekturhandbuch](../architecture-book/README.md) überein.
 
 **Wichtige Einordnung vorab:** Nexus läuft heute noch nicht im Produktivbetrieb. Belegt sind Offline-Beweise, automatisierte Tests gegen echte Datenbanken und ein Cloud-Probelauf auf einem früheren Stand.
 
-### Geprüfte Kennzahlen auf einen Blick (Stand `2026-11-29`)
+### Geprüfte Kennzahlen auf einen Blick (Stand `2026-12-04`)
 
 | Bereich | Geprüfter Stand | Geschäftliche Bedeutung |
 |---|---|---|
-| **Fähigkeiten** | 21 gebundene aus 22 beschriebenen | 21 Fachabläufe bestehen alle Tests und liegen gebunden vor. Die 22. Fähigkeit `Regelwerk-Pflege` besteht Offline-Prüfungen und wartet auf ihre Einbindung. |
-| **Regelwerke** | 40 signierte Regelversionen | 10 Versionen bilden gesetzliche Regeln ab, und 30 Versionen bilden betriebliche Regeln ab. |
+| **Fähigkeiten** | Alle 22 Fähigkeiten fest gebunden | Alle 22 Fachabläufe inklusive `Regelwerk-Pflege` bestehen alle Tests und liegen gebunden vor. |
+| **Regelwerke** | 48 signierte Regelversionen | 10 gesetzliche, 6 tarifliche und 32 betriebliche Versionen bilden den geprüften Regelbestand ab. |
 | **Schichten** | 4 strenge Vorrangstufen | Gesetz schlägt Tarif, Tarif schlägt Betrieb und Betrieb schlägt Vertrag. |
+| **Rollenklassen** | 4-Klassen-Rollenmodell (`B1`–`B4`) | Nexus trennt Grundausstattung, Fachrollen, Mitbestimmung (`B3A`), Aufsicht (`B3B`) und Infrastruktur (`B4`) mathematisch geprüft. |
 | **Risikoklassen** | 4 Stufen (0 bis 3) | Das Prüftor bewertet jede Änderung ohne KI von 0 (Entwurf) bis 3 (Grundsatzänderung). |
 | **Datenschutzklassen** | 5 Stufen | Nexus trennt Daten von öffentlich über normal, vertraulich und streng-vertraulich bis besonders nach Artikel 9 DSGVO. |
-| **Regelwerk-Pflege** | 4 Haltepunkte (Zielbild, offline geprüft) | Der Freigabeprozess trennt Autor, Fachprüfer und Freigeber strikt über vier Haltepunkte. |
+| **Freigabe & Zweitfaktor** | Hardware-Zweitfaktor & Originalanzeige | Kritische Haltepunkte prüfen Hardware-Signatur, Benutzerprüfung, neutrale Voreinstellung und Pflichtbegründung direkt gegen den Kern. |
 | **Fristen-Horizont** | 3 Frühwarnstufen (`T-30`, `T-7`, `T-0`) | Der Frühwarndienst meldet kommende Regel-, Vertrags- und Schlüsselfristen vor und am Stichtag. |
 | **Betriebsmodi** | Modi A, B und C | Betriebsmodus A erfordert menschliche Bestätigung. Betriebsmodus B dient als Zielbild (noch nicht freigegeben). Betriebsmodus C arbeitet komplett ohne KI. |
 
 ### Offene Ausbaustufen und Grenzen (verbindliche Gesamtübersicht)
 
-Dieses Handbuch trennt geprüfte Fähigkeiten ehrlich von offenen Ausbaustufen. Die folgende Übersicht fasst alle wesentlichen offenen Grenzen vom Stand `2026-11-29` zusammen:
+Dieses Handbuch trennt geprüfte Fähigkeiten ehrlich von offenen Ausbaustufen. Die folgende Übersicht fasst alle wesentlichen offenen Grenzen vom Stand `2026-12-04` zusammen:
 
-- **Kein Produktivbetrieb und offene Cloud-Live-Prüfungen:** Live-Cloud-Prüfungen für den aktuellen Kernstand, große Lasttests und mehrere Cloud-Bausteine stehen noch aus.
-- **Einbindung der `Regelwerk-Pflege` und Warnzustellung:** Die 22. Fähigkeit, die zugehörigen Einlese-Dienste und die Drosselung verdeckter Fristensignale laufen heute nur in Offline-Tests.
-- **Live-Anbindung der `Normen-Linse` und einheitliche Oberflächen (UX — Work in Progress):** Die `Normen-Linse` zeigt heute eine Vorschau. Gemeinsame Navigationsleiste und strukturierte Haltepunkt-Formulare wachsen noch zusammen.
-- **Zweiter Bestätigungsfaktor nach Phase 1:** Phase 1 bestätigt Haltepunkte in der Werkbank über eine `Freigabe-Kennung`. Der Hardware-Zweitfaktor besteht Kerntests und wartet auf die Web-Schnittstelle.
-- **Live-Betrieb des externen Zeugen:** Die unabhängige Prüfsoftware besteht Offline-Prüfungen. Ihr Live-Betrieb im getrennten Prüfkonto steht noch aus.
-- **Weitere technische und konzeptionelle Grenzen:** Betriebsmodus B, vollautomatische KI-Regelsynthese, einzelne formale Kernbeweise, einheitliche Versionsstände zwischen Code-Archiven und automatische Freigabesperren im Code-Archiv bleiben offen.
+- **Kein Produktivbetrieb und offene Cloud-Live-Prüfungen:** Live-Cloud-Prüfungen für den aktuellen Kernstand, den Berechtigungsspeicher mit Schlüsseltrennung und große Lasttests stehen noch aus.
+- **Live-Betrieb des externen Zeugen:** Die unabhängige Prüfsoftware besteht Offline-Prüfungen inklusive pseudonymer Rechte-Nachrechnung. Ihr Live-Betrieb im getrennten Prüfkonto steht noch aus.
+- **Einheitliche Benutzeroberfläche (UX — Work in Progress):** Die Werkbank bietet 5 Reiter für Berechtigungen, Originalanzeige mit Hardware-Zweitfaktor und Live-Normendienst. Die einheitliche Navigationsleiste über alle Oberflächen wächst weiter zusammen.
+- **Weitere technische und konzeptionelle Grenzen:** Betriebsmodus B, vollautomatische KI-Regelsynthese und die Drosselung verdeckter Fristensignale bleiben offen. Auch einzelne formale Kernbeweise, einheitliche Versionsstände und automatische Freigabesperren im Code-Archiv warten noch.
 
-Alle technischen Details dokumentiert das [Architekturhandbuch im Anhang B.6](../architecture-book/chapters/appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries) transparent. Jedes Kapitel greift nur die für sein Thema wichtigen Ausbaustufen auf.
+Den prüffähigen Gesamtüberblick bietet das [Berechtigungskonzept & die Verfahrensdokumentation in Kapitel 07](chapters/07-datenschutz-trennung-reifegrad.md#berechtigungskonzept-und-verfahrensdokumentation). Alle technischen Details dokumentiert das [Architekturhandbuch im Anhang B.6](../architecture-book/chapters/appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries) transparent. Jedes Kapitel greift nur die für sein Thema wichtigen Ausbaustufen auf.
 
 ## Lese-Pfade nach Rolle
 
@@ -78,23 +77,23 @@ Jedes Kapitel und der Anhang folgen kontrolliertem Fachdeutsch, angelehnt an die
 ### Teil II: Fähigkeiten, Normen und Zusammenarbeit von Mensch und KI
 
 - **Kapitel 04:** [Von der Fachanforderung zur geprüften Unternehmens-Fähigkeit](chapters/04-faehigkeiten-modi-kosten.md).  
-  Gemeinsames Fachmodell mit 21 gebundenen Fähigkeiten in vier Geschäftsbereichen und neun Routine-Prüfungen. Betriebsmodi A, B und C sowie Kostenbuch mit harten Monatsbudgets.
+  Gemeinsames Fachmodell mit allen 22 gebundenen Fähigkeiten in vier Geschäftsbereichen und neun Routine-Prüfungen. Betriebsmodi A, B und C sowie Kostenbuch mit harten Monatsbudgets.
 - **Kapitel 05:** [Gesetze, Tarife und Betriebsvereinbarungen sicher steuern (Normen)](chapters/05-normen-gesetze-tarife.md).  
-  Vier Schichten und 40 signierte Regelversionen (10 gesetzliche, 30 betriebliche). Vier menschliche Haltepunkte mit Betriebsrat (Zielbild, offline geprüft), Normen-Linse, Fristen-Horizont (`T-30`, `T-7`, `T-0`) und Sicherheitsmauer.
+  Vier Schichten und 48 signierte Regelversionen (10 gesetzliche, 6 tarifliche, 32 betriebliche). Gebundene `Regelwerk-Pflege` über vier Haltepunkte mit Live-Berechtigungsabgleich, Normen-Linse, Fristen-Horizont (`T-30`, `T-7`, `T-0`) und Sicherheitsmauer.
 - **Kapitel 06:** [Wie Menschen und KI zusammenarbeiten (UX — Work in Progress)](chapters/06-mensch-und-ki-oberflaechen.md).  
-  Das Mehr-Oberflächen-Modell trennt Werkbank, KI-Assistent (MCP, Schnittstelle für KI-Werkzeuge), Arbeitsbereiche und Kommandozeile (CLI, Text-Steuerung). KI bereitet Entwürfe vor, während berechtigte Menschen allein in der Werkbank freigeben.
+  Das Mehr-Oberflächen-Modell trennt Werkbank (inkl. Hardware-Zweitfaktor und 5-Reiter-Mitgliederverwaltung), KI-Assistent (MCP mit Dauerrollen-Grenze), Arbeitsbereiche und Kommandozeile (CLI). KI bereitet Entwürfe vor, während berechtigte Menschen allein in der Werkbank freigeben.
 
 ### Teil III: Datenschutz, Reifegrad und Praxisleitfaden
 
-- **Kapitel 07:** [Datenschutz, Bereichstrennung und ehrliche Reifegrad-Einordnung](chapters/07-datenschutz-trennung-reifegrad.md).  
-  Abgeschottete Arbeitsbereiche (Streams), fünf Datenschutzklassen bis Artikel 9 DSGVO und Zeilenschutz ohne Existenz-Verrat. Unveränderliches Nachweisprotokoll, externer Zeuge (in Arbeit) und ehrlicher Reifegrad.
+- **Kapitel 07:** [Datenschutz, Bereichstrennung, Berechtigungskonzept und Reifegrad](chapters/07-datenschutz-trennung-reifegrad.md).  
+  Abgeschottete Arbeitsbereiche (Streams), fünf Datenschutzklassen bis Artikel 9 DSGVO, Artikel-17-Schlüssellöschung und prüffähiges Berechtigungskonzept & Verfahrensdokumentation. Unveränderliches Nachweisprotokoll, externer Zeuge (in Arbeit) und ehrlicher Reifegrad.
 - **Kapitel 08:** [Praxisleitfaden für Product Owner und Geschäftsführung](chapters/08-praxisleitfaden-po-und-fuehrung.md).  
   Neue Rollenverteilung, Fünf-Punkte-Raster und sechs Pflichtfragen vor jeder neuen Fähigkeit. Fünf Stolpersteine mit technischen Schutzmechanismen sowie sicherer Start im Betriebsmodus C.
 
 ### Anhang
 
 - **Anhang:** [Verbindliches Fach-Glossar (Deutsch & Nexus-Begriffe)](chapters/anhang-glossar.md).  
-  46 verbindliche Definitionen in kontrolliertem Fachdeutsch mit höchstens 20 Wörtern pro Eintrag. Enthält die Übersetzungstabelle zum Architekturhandbuch.
+  52 verbindliche Definitionen in kontrolliertem Fachdeutsch mit höchstens 20 Wörtern pro Eintrag. Enthält die Übersetzungstabelle zum Architekturhandbuch.
 
 ## Abbildungsverzeichnis
 

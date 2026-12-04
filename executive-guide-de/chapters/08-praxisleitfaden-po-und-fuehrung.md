@@ -15,11 +15,11 @@ Klassische Projekte trennen Fachanforderung, Umsetzung und Prüfung zeitlich von
 | **Betriebsrat** | Erhält neue Abläufe spät und prüft Datenschutz nur auf Papier. | Bestätigt mitbestimmungspflichtige Betriebsregeln im Zielbild direkt am dritten Haltepunkt. | Technische Sperren verhindern Leistungs- und Verhaltenskontrolle dauerhaft. |
 | **IT-Entwicklung** | Versteckt Sonderregeln und Ausnahmen tief im Programmcode. | Baut kleine, geprüfte Rechenbausteine und Anbindungen für den Kern. | Weniger Fehlerquellen und schnelle Anpassungen bei Regelwechseln. |
 
-### Praxisbeispiel: Tarifänderung im Zielbild mit klarer Rollentrennung
+### Praxisbeispiel: Tarifänderung mit klarer Rollentrennung
 
-Ein neuer Tarifvertrag hebt zum 1. Januar mehrere Entgeltstufen an. Im Zielbild der `Regelwerk-Pflege` grenzt der Autor in Stufe 1 den Geltungsbereich ab, und eine unabhängige Fachperson entwirft die Regel in Stufe 2. Zwei unabhängige mathematische Regelbeweiser prüfen alle zwölf Regelpflichten auf Lücken, Widersprüche und Rechenfehler. Ein unabhängiger Fachprüfer und bei Betriebsregeln der Betriebsrat bestätigen den Entwurf am dritten Haltepunkt in der Werkbank. Erst danach gibt die Geschäftsführung oder Betriebsleitung als Freigeber die Regelversion am vierten Haltepunkt frei.
+Ein neuer Tarifvertrag hebt zum 1. Januar mehrere Entgeltstufen an. In der fest gebundenen `Regelwerk-Pflege` grenzt der Autor in Stufe 1 den Geltungsbereich ab, und eine unabhängige Fachperson entwirft die Regel in Stufe 2. Zwei unabhängige mathematische Regelbeweiser prüfen alle zwölf Regelpflichten auf Lücken, Widersprüche und Rechenfehler. Ein unabhängiger Fachprüfer und bei Betriebsregeln der Betriebsrat bestätigen den Entwurf am dritten Haltepunkt in der Werkbank. Erst danach gibt die Geschäftsführung oder Betriebsleitung als Freigeber die Regelversion am vierten Haltepunkt per Hardware-Zweitfaktor frei.
 
-Der Kern erzwingt dabei eine strenge Drei-Rollen-Trennung: Autor, Fachprüfer und Freigeber sind stets drei verschiedene Personen. Die Geschäftsführung entscheidet am vierten Haltepunkt ohne den Betriebsrat und ohne das Entwurfsteam. Gleichzeitig schützt Nexus Mitarbeitende nach Paragraf 87 Absatz 1 Nummer 6 Betriebsverfassungsgesetz. Der Kern sperrt Ranglisten, persönliche Geschwindigkeitswerte und minutengenaue Stempel in betrieblichen Auswertungen und Nachweis-Exporten. Die 22. Fähigkeit `Regelwerk-Pflege` besteht heute alle Offline-Prüfungen und wartet noch auf ihre Einbindung.
+Der Kern erzwingt dabei eine strenge Drei-Rollen-Trennung ohne Vertretungs-Abkürzungen: Autor, Fachprüfer und Freigeber sind stets drei verschiedene Personen. Die Geschäftsführung entscheidet am vierten Haltepunkt ohne den Betriebsrat und ohne das Entwurfsteam. Gleichzeitig schützt Nexus Mitarbeitende nach Paragraf 87 Absatz 1 Nummer 6 Betriebsverfassungsgesetz. Der Kern sperrt Ranglisten, persönliche Geschwindigkeitswerte und minutengenaue Stempel in betrieblichen Auswertungen und Nachweis-Exporten. Die `B3A`-Schutzmauer schirmt gewählte Betriebsrats-Mandate zudem dauerhaft gegen Arbeitgeber-Änderungen ab.
 
 ## Entscheidungs-Checkliste: Wann lohnt sich ein algorithmischer Prozess?
 
@@ -43,11 +43,11 @@ Bewerten Sie jeden geplanten Geschäftsablauf anhand dieses Fünf-Punkte-Rasters
 
 ## Die sechs Pflichtfragen vor jeder neuen Fähigkeit
 
-Nexus bindet heute 21 von 22 beschriebenen Fähigkeiten fest ein und verwaltet 40 signierte Regelversionen (10 gesetzliche, 30 betriebliche). Das gemeinsame Fachmodell beschreibt dafür 43 fachliche Aktionen. Product Owner, Fachbereich und Führung klären diese sechs Pflichtfragen verbindlich vor dem Start jeder neuen Fähigkeit.
+Nexus bindet heute alle 22 Fähigkeiten fest ein und verwaltet 48 signierte Regelversionen (10 gesetzliche, 6 tarifliche, 32 betriebliche). Das gemeinsame Fachmodell beschreibt dafür 54 fachliche Aktionen. Product Owner, Fachbereich und Führung klären diese sechs Pflichtfragen verbindlich vor dem Start jeder neuen Fähigkeit.
 
 ### 1. Welche Regel-Schichten gelten?
 
-Legen Sie fest, welche der vier Schichten gelten: Gesetz, Tarif, Betrieb und Vertrag. Von den 40 signierten Regelversionen bilden 10 gesetzliche Regeln und 30 betriebliche Regeln ab. Höhere Schichten schlagen tiefere Schichten ohne Ausnahme. Beim **Mindestlohn** senkt kein Vertrag die gesetzliche Grenze ab, und Gesetze verbieten jede Abweichung.
+Legen Sie fest, welche der vier Schichten gelten: Gesetz, Tarif, Betrieb und Vertrag. Von den 48 signierten Regelversionen bilden 10 gesetzliche, 6 tarifliche und 32 betriebliche Regeln ab. Höhere Schichten schlagen tiefere Schichten ohne Ausnahme. Beim **Mindestlohn** senkt kein Vertrag die gesetzliche Grenze ab, und Gesetze verbieten jede Abweichung.
 
 - Nennen Sie alle maßgeblichen Gesetze, Tarife, Betriebsregeln und Untergrenzen schriftlich vor dem Start.
 
@@ -63,11 +63,11 @@ Bestimmen Sie alle Stellen, an denen ein Haltepunkt (Hold) den Vorgang bis zur F
 
 - Benennen Sie je Haltepunkt eine klare Rolle mit mindestens drei Berechtigten und striktem Vier-Augen-Prinzip.
 
-### 4. Wie begrenzen Sie jede Vertretung?
+### 4. Wie begrenzen Sie jede Rollenklasse und Vertretung?
 
-Der Kern befristet Rollenmitgliedschaften standardmäßig auf 180 Tage und zeitliche Ausnahmen auf höchstens 90 Tage. Abgelaufene Befugnisse gewähren sofort null Rechte. Bei jeder Vertretung oder Weitergabe verengt der Kern finanzielle Betragsgrenzen streng nach unten. Das Vier-Augen-Prinzip sperrt neben dem Auslöser auch die betroffene Person und deren Vertreter gegen Selbstfreigaben.
+Ordnen Sie jede Rolle einer der vier Klassen (`B1` Grundausstattung bis `B4` Infrastruktur) aus dem [Berechtigungskonzept in Kapitel 07](07-datenschutz-trennung-reifegrad.md#berechtigungskonzept-und-verfahrensdokumentation) zu. Der Kern befristet Rollenmitgliedschaften standardmäßig auf 180 Tage und befristete Vertretungen mit engeren Betragsgrenzen streng nach unten. Bei Versetzung oder Schließung einer Projekt-Einheit entzieht der Kern sämtliche abgeleiteten Rechte sofort. Das Vier-Augen-Prinzip sperrt Auslöser, betroffene Person und Vertreter gegen Selbstfreigaben, während KI-Assistenten niemals Vertretungsrechte erhalten.
 
-- Befristen Sie jede Vertretung eindeutig und tragen Sie feste, niedrigere oder gleiche Betragsobergrenzen ein.
+- Befristen Sie jede Vertretung eindeutig, tragen Sie feste Betragsobergrenzen ein und sperren Sie kritische Rollen gegen Vertretung.
 
 ### 5. Welche Datenschutzklasse gilt für die Daten?
 
@@ -102,14 +102,14 @@ Ein sicherer Start beginnt klein, messbar und ohne KI-Abhängigkeit. Im Betriebs
 3. Üben Sie den Wechsel in Betriebsmodus C und die Rückkehr regelmäßig mit dem Betriebsteam.
 4. Planen Sie alle offenen Ausbaustufen vor einem Produktivbetrieb realistisch in Ihren Projektplan ein.
 
-Für Ihre Projektplanung sind folgende offene Ausbaustufen vom Stand `2026-11-29` entscheidend (vollständige Übersicht in der [Einführung](../README.md)):
+Für Ihre Projektplanung sind folgende offene Ausbaustufen vom Stand `2026-12-04` entscheidend (vollständige Übersicht in der [Einführung](../README.md)):
 
-- **Kein Produktivbetrieb und offene Cloud-Live-Prüfungen:** Live-Cloud-Prüfungen des aktuellen Kernstands und große Lasttests stehen noch aus.
-- **`Regelwerk-Pflege` und `Normen-Linse` live:** Die 22. Fähigkeit wartet auf ihre Einbindung, und die `Normen-Linse` wartet auf die Live-Anbindung an den `Regelspeicher`.
-- **Hardware-Zweitfaktor nach Phase 1:** Phase 1 nutzt die `Freigabe-Kennung` in der Werkbank. Der Hardware-Zweitfaktor folgt nach Phase 1.
-- **Externer Zeuge im Live-Betrieb:** Der unabhängige Nachweisprüfer besteht Offline-Tests und wartet auf seinen Live-Betrieb im getrennten Prüfkonto.
+- **Kein Produktivbetrieb und offene Cloud-Live-Prüfungen:** Live-Cloud-Prüfungen des aktuellen Kernstands, des Berechtigungsspeichers, des Normendienstes und große Lasttests stehen noch aus.
+- **Externer Zeuge im Live-Betrieb:** Der unabhängige Nachweisprüfer rechnet Prüfpunkte und pseudonyme Rechte-Ketten offline nach und wartet auf seinen Live-Betrieb im getrennten Prüfkonto.
+- **Navigation und Signal-Drosselung:** Die einheitliche Navigationsleiste über alle Oberflächen und die Drosselung verdeckter Fristensignale folgen vor dem Vollbetrieb.
+- **Betriebsmodus B und offene Restpunkte:** Betriebsmodus B, vollautomatische KI-Regelsynthese und einzelne Versions-Abgleiche bleiben bewusst offen.
 
-Alle technischen Details dokumentiert das [Architekturhandbuch im Anhang B.6](../../architecture-book/chapters/appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries).
+Alle technischen Details und das vollständige Prüfungs-Verzeichnis dokumentiert das [Architekturhandbuch im Anhang B.6–B.7](../../architecture-book/chapters/appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries).
 
 ## Kernaussagen für die Praxis
 

@@ -38,10 +38,10 @@ Nexus rejects shared confirmation origins. Contract `W5` (`UX-1a`) in `nexus-wor
 Three locks seal this origin:
 
 - **No terminal co-location:** The `vCluster` (virtual cluster) chart forbids `stream.terminal` on isolated Streams.
-- **Channel-bound `OIDC` claims:** `workspace-controller` (Stream host controller) adds `nexus_channel: "first-party"` to `stream-<name>-apps` and `stream-<name>-kernel` strictly when `isolatedConfirmationOrigin: true` holds. Unisolated Streams omit it and fail closed.
+- **Channel-bound `OIDC` claims:** `workspace-controller` (Stream host controller) adds `nexus_channel: "first-party"` to `stream-<name>-apps` and `stream-<name>-kernel` strictly when `isolatedConfirmationOrigin: true` holds. `kernel-node` (`edge.rs:51, 56, 108`) enforces `nexus_channel == "first-party"`, omitted or `"first-party"` `client_trust_tier`, and zero RFC 8693 `act` claims on Hold answers and authority writes.
 - **Anti-CSRF checks:** `apps/bff` requires `Content-Type: application/json` (`415`) and blocks `Sec-Fetch-Site: same-site`/`cross-site` (`403`) on `POST`/`PUT`. `POST /v1/werkbank/reviews/{reviewId}/confirm` checks exact `Origin` (`-werkbank-origin`) and `X-Nexus-Review-Confirm: 1`.
 
-`nexus_channel: "first-party"` routes channels, yet bearer claims never prove browser origin inside `Pure core` (kernel pure crates) `kernel-core`. `I/O shell` (kernel I/O crates) Hold v3 (`kernel-shell`, `webauthn.rs`) implements `WebAuthn` (hardware browser auth) dynamic linking (`require_uv = risk_class >= 2 || four_eyes`) for step-up confirmations (`nexus_v2#293`, `OD-NS-04`). `kernel-node` exposes zero Hold v3 HTTP routes today, and Phase-1 `Werkbank` confirms Holds through `reviewId` with zero MFA step-up (`OD-UX-5`, Chapter 03, [Appendix B.6](appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries)).
+`nexus_channel: "first-party"` blocks cross-channel token replay, while Hold v3 `WebAuthn` (`#370`, `#193`, `#195`) binds browser origin and human verification cryptographically. `apps/bff/hold_v3.go:54` and `HoldV3WysiwysModal.tsx:81` fetch canonical Hold v3 `delta` blobs directly from `kernel-node` (`WYSIWYS`, exact-view signing). Both enforce `UV=true`, keep defaults neutral with zero pre-selected choice, and require a written reason for reject or rework dispositions (`Fix #1`).
 
 ![Human and agent surface trust boundaries across Werkbank, BFF, agentgateway, MCP, intake-broker, and CLI](../assets/fig-07-surfaces-and-mcp-boundary.svg)
 
@@ -80,7 +80,7 @@ Unknown archetypes hit `ErrorBoundary`. Floats, open maps, or unsafe integers sh
 - **`OD-UX-2` (Human units, zero jargon):** Screens and text fallbacks show human units (`1.500,00 €`, `4,5 Std.`, `4:30`). Exact `BigInt` math converts `x-unit` (`eur-cents`, `cent`, `minutes`) and hides raw integers. Visible copy omits protocol, CSP, and RFC jargon. A collapsed `Technische Details` drawer holds proof. Prior chat text prefills fields with `Rule-12` `proposalUnverified: true` badges.
 - **`OD-UX-3` (Intake):** Document uploads cap at `10 MiB` through `intake-broker`. Sensitive and Art. 9 `besonders` files stay on `Werkbank`.
 - **`OD-UX-4` (Clearance):** Public loopback clients (RFC 8252 §8.6) cap at non-personal `normal` (`dataClasses[0]`). Cloud connectors stay off (`hostedModelClearance`).
-- **`OD-UX-5` (`reviewId`, no MFA):** `RiskClass 2`/`3` starts and Holds use `rev_<token>` (`/werkbank?review=<id>`) with no Phase-1 `WebAuthn` step-up.
+- **`OD-UX-5` (`reviewId` + Hold v3 `WebAuthn`):** `RiskClass 2`/`3` starts and Holds route through `rev_<token>` (`/werkbank?review=<id>`) into `HoldV3WysiwysModal`. That modal enforces direct-from-kernel `WYSIWYS` verification, `UV=true` `WebAuthn`, neutral defaults, and mandatory reject or rework reasons (`#193`, `#195`).
 - **`OD-UX-6` (Closed catalog):** `generator/build/ui_manifest.py` rejects `customChild` and unknown archetypes.
 
 ---
@@ -93,35 +93,36 @@ Unknown archetypes hit `ErrorBoundary`. Floats, open maps, or unsafe integers sh
 |---|---|---|---|
 | `Stream` | `Übersicht` (`/`, `/uebersicht`) | `/uebersicht` | `overview`, `rights`, `views`, `holds`, `mode`, `N21b` |
 | `Stream` | `Werkbank` (`/werkbank`) | `vorgaenge`, `stelle`, `beginnen`, `reviews` | `views`, `project`, `records`, `holds`, `fold`, `begin` |
-| `Stream` | `Holds` (`/holds`) | `entscheidungen`, `holds/{id}/answer` | `holds`, `project`, `answer`, `answer-typed` |
+| `Stream` | `Holds` (`/holds`) | `entscheidungen`, `holds/{id}/answer`, `hold-v3/*` | `holds`, `project`, `answer`, `answer-typed`, `hold-v3-*` |
 | `Stream` | `Bestand` (`/dinge/:type`) | `/dinge/{type}`, `/{key}` | `N21b` `POST /v1/views` + `FORCE RLS` |
 | `Stream` | `Capabilities` (`/capabilities`) | `/freigaben` | `read-model.json`, `gate.json`, `release-history` |
 | `Stream` | `Charter` (`/charter`) | `/charter` | `bff/charter.json`, live `POST /v1/stream-open` |
-| `Stream` | `Normen-Linse` (`/normen`) | `effective_lens.py` *(proposal)* | 3 archetypes, norms, `OSCAL`, `CRIT-07` |
-| `Stream` | `Events` (`/events`) | `/ereignisse` | `POST /v1/signals` (`factory\|stream`) |
+| `Stream` | `Normen-Linse` (`/normen`) | `/modules/normen/*` | `normen-api` (`30` paths), `OSCAL`, `CRIT-07` |
+| `Stream` | `Events` (`/events`) | `/ereignisse` | `POST /v1/signals` (`factory\|stream`), SSE stream |
 | `Factory` | `Blueprint` (`/blueprint`) | `/freigaben` | Catalogue, topology, rights, classes, digests |
-| `Factory` | `Mitglieder & Gruppen` (`/mitglieder`) | `/mitglieder`, `.../aktivieren` | `mitglieder.json`, `rights`, `mode`, `activate` |
-| `Factory` | `Lattice` (`/lattice`) | `/lattice` | `views`, `holds`, `mode`, `org/applicability.json` |
-| `Factory` | `Kosten` (`/kosten`) | `/kosten` | `POST /v1/budgets`, `psp-cost-postings/v1` |
+| `Factory` | `Mitglieder & Gruppen` (`/mitglieder`) | `/mitglieder`, `/authority/*`, `/einheiten*` | Live N21 `authority/*` (`16 MiB`), 5-tab UX, `activate` |
+| `Factory` | `Lattice` (`/lattice`) | `/lattice` | `views`, `holds`, `mode`, `org/applicability.json`, activity jump |
+| `Factory` | `Kosten` (`/kosten`) | `/kosten` | `POST /v1/budgets`, live CUR `kosten-api`, `psp-cost-postings/v1` |
 | `Factory` | `Ausfall & Modus` (`/ausfall`) | `/modus` | Direct passthrough of `POST /v1/mode` |
 
-Every page obeys `Werkbank` Rules 3 and 9. On `403` refusals or unbound feeds, pages print `"Nicht belegt"` or `"Teilansicht"` (`≥ N`) and drop hidden Streams, capabilities, and rollups.
+Every page obeys `Werkbank` Rules 3 and 9. On `403` refusals or unbound feeds, pages print `"Nicht belegt"` or `"Teilansicht"` (`≥ N`) and drop hidden Streams, capabilities, and rollups. Run projections serialize empty `wartetAuf: []` arrays explicitly (`#192`) so UI state matches kernel fold outputs cleanly.
 
-### `Normen-Linse`, `Lattice`, and Unified `Meine Zeit` (`UX-6`)
+### 5-Tab `/mitglieder` Authority UX, `Normen-Linse`, `Lattice`, and `Meine Zeit`
 
-- **`Normen-Linse` (effective norm lens, `/normen`, `#118`):** `EffectiveNormLensPage.tsx` composes three archetypes inside `nexus-shell@v1` (`evaluationSource === false`). Pane 1 (`timeline-detail`) runs `(valid_date, recorded_epoch)` replay and site transfers (`0 Vertragsumschreibungen`). Pane 2 (`data-table`) shows four-layer `Schicht` (normative layer) rules in human units with safe CSV. Pane 3 (`document-dropzone-diff`) links `(page, bbox)` clauses, 300-DPI PNG SHA-256 hashes, and `OSCAL` parameters. Restricted scopes show a zero-prose `CRIT-07` shield (`conflict_in_restricted_scope`) with zero telemetry.
-- **`Lattice` (`/lattice`, Slice B):** `Lattice` renders a 2D Canvas graph (`Factory -> Stream -> Capability -> Object`) across `L4`–`L0`. `apps/bff` checks `org/applicability.json` `RFC 8785` (canonical JSON spec) digests at startup and strips transitive `fleet:personenbezogen` subclasses.
+- **5-Tab `/mitglieder` UX (`MitgliederPage.tsx:36, 495–500`, `#194`):** Live N21 authority replaces static `900 KiB` ConfigMap snapshots across five tabs. Tab 1 (`Übersicht & Nachweis`) shows the live directory, and Tab 2 (`Prüfen & Vergleichen`) runs Prove & Compare checks. Tab 3 (`Zusatzrolle & Vertretung`) handles Clean-Manager Mode-2 grants and bounded `Vertretung` with one-click eager revoke. Tab 4 (`Projekt-Einheiten`) spawns dynamic project units with atomic revoke-on-close, and Tab 5 (`Austritt & Schutzbereich`) runs conjunctive offboarding and the `B3A` firewall.
+- **`Normen-Linse` (effective norm lens, `/normen`):** `EffectiveNormLensPage.tsx` composes three archetypes inside `nexus-shell@v1` (`evaluationSource === false`). Pane 1 (`timeline-detail`) runs `(valid_date, recorded_epoch)` replay and site transfers (`0 Vertragsumschreibungen`). Pane 2 (`data-table`) shows four-layer `Schicht` (normative layer) rules in human units with safe CSV. Pane 3 (`document-dropzone-diff`) links `(page, bbox)` clauses, 300-DPI PNG SHA-256 hashes, and `OSCAL` parameters. Restricted scopes show a zero-prose `CRIT-07` shield (`conflict_in_restricted_scope`) with zero telemetry.
+- **`Lattice` (`/lattice`, Slice B, `#192`):** `Lattice` renders a 2D Canvas graph (`Factory -> Stream -> Capability -> Object`) across `L4`–`L0`. It receives live SSE updates and adds jump-to-activity inspector links (`Inspector.tsx:149`). `apps/bff` checks `org/applicability.json` `RFC 8785` (canonical JSON spec) digests at startup and strips transitive `fleet:personenbezogen` subclasses.
 - **Unified `Meine Zeit` (time-tracking app, `UX-6`, `zeit 4.3.0`):** Staff log statutory work time and project hours in one `nexus-editable-grid@v1` table. One `Speichern` click emits `ex:Arbeitszeit` (`S/F/R`, zero `L` manager access under ArbZG) and `ex:Zeiteintrag` (`S/L/F/R`). `zeit 4.3.0` runs `RiskClass 1` `ArbeitszeitErfassen` batches (`1..=200` open days) under `(person, tag)` keys and `uq_arbeitszeit_aktiv_person_tag`. It auto-fills single assignments, edits open past days, and gives quiet `de/arbzg/tagespruefung` hints without journal `reason` breach flags.
 
 ### Loopback Server and Single-Hop SSO
 
-`apps/werkbank/server` binds strictly to pod loopback `127.0.0.1:8082` behind co-located `apps/bff` (`main.go:1–2, 23, 76` rejects non-loopback binds). It serves the 14 SPA routes plus `/dinge/<type>` (`Cache-Control: no-store`, `404` elsewhere). `charts/werkbank/` deploys both distroless containers (`UID/GID 65532`, read-only rootfs, `128Mi` `ephemeral-storage`) with zero `oauth2-proxy` and zero `Secret`s. Per-Stream `Deployment/apps-login` (`oauth2-proxy` `v7.15.6`, OIDC login proxy) runs `OIDC` (identity protocol) `PKCE` (login code proof) `S256` login and `__Host-ws_app`. `GET /v1/werkbank/sitzung` supplies validated `https://` links (`portalUrl`, `desktopUrl`, `terminalUrl`, `accountUrl`, `logoutUrl`).
+`apps/werkbank/server` binds strictly to pod loopback `127.0.0.1:8082` behind co-located `apps/bff` (`main.go:1–2, 29, 73` rejects non-loopback binds). It serves the 14 SPA routes plus `/dinge/<type>` (`Cache-Control: no-store`, `404` elsewhere). `charts/werkbank/` deploys both distroless containers (`UID/GID 65532`, read-only rootfs, `128Mi` `ephemeral-storage`) with zero `oauth2-proxy` and zero `Secret`s. Per-Stream `Deployment/apps-login` (`oauth2-proxy` `v7.15.6`, OIDC login proxy, `--cookie-refresh=2m`) runs `OIDC` (identity protocol) `PKCE` (login code proof) `S256` login and `__Host-ws_app`. `GET /v1/werkbank/sitzung` supplies validated `https://` links (`portalUrl`, `desktopUrl`, `terminalUrl`, `accountUrl`, `logoutUrl`).
 
 ---
 
-## 06.4 Thin Stdlib-Only `apps/bff`: Zero Shadow State and Discovery
+## 06.4 Thin Stdlib-Only `apps/bff`: Live N21 Proxy and Zero Shadow State
 
-`apps/bff` serves 34 OpenAPI routes at `nexus-enterprise@4cfae07` using strictly the Go 1.26 standard library (zero external packages). Those 34 routes combine 32 core `/v1/werkbank/` endpoints with optional upload-broker proxies (`/v1/uploads/tickets`, `/v1/uploads/{uploadId}/intake`). It mounts zero database secrets, keeps zero shadow state, and computes zero rights.
+`apps/bff` serves 45 OpenAPI routes at `nexus-enterprise@7f4f8f5` using strictly the Go 1.26 standard library (zero external packages). Those 45 routes add Hold v3 `WebAuthn` (`apps/bff/hold_v3.go`), live N21 authority (`apps/bff/authority.go:625–791`), and SSE endpoints beside core `/v1/werkbank/` routes. `apps/bff/kernel.go:29` raises `maxAuthorityResponseBytes` to `16 MiB` (`16 << 20`), retiring the `900 KiB` static ConfigMap bottleneck while keeping zero shadow state and computing zero rights.
 
 ### Token Exchange and `SPIFFE` `mTLS`
 
@@ -139,7 +140,7 @@ Legacy stacks relied on static component lists (`komponenten.yaml`). `apps/bff` 
 - **Unified discovery (`UX-2a`):** `GET /v1/werkbank/discover` (`nexus-discover/v1`) returns `items[]`. `GET /v1/werkbank/uebersicht` builds `wertstroeme[]` and `register[]`. `apps/bff` applies RBAC and `destinationClearance` filters first, then ranks and pages results.
 - **Cursors and scaling:** Singleflight coalescing (TTL `0`) and HMAC-SHA-256 cursors key on `(iss, sub, stream, client_id, destinationClearance, authz_rev)`. Replayed cursors return `403 view-cursor`. `apps/bff` chunks `POST /v1/views` to `<= 64` capabilities (`CAPABILITIES_MAX = 64`) and caps concurrency (`16` global, `8` per request).
 - **Strict JSON and `branchRiskProof`:** `validateStrictJSON` rejects duplicate keys at any depth (`RFC 8785` §3.1). `inlineRisk1Allowed` holds only for static single-release branches (`writeRiskCeiling <= 1`, zero `use`/`ask`/`agent` steps).
-- **Typed staging (`nexus_v2#274`):** Plain Hold answers call `POST /v1/answer`. Typed answers and `staging/{ref}` keep personal and Art. 9 data out of journal `reason`. `apps/bff` checks schemas and digests before dialing `schema-pg-adapter` over HTTP/2 `mTLS` with `SPIFFE` identities and `nexus:request-assertion:v1` HMAC headers. Although `nexus_v2@4b87c62` already declares `/v1/answer-typed` and `/v1/staging*` in `openapi.json`, `nexus-enterprise` pins `6dfcc9ce` and `apps/bff` returns `501` until BFF typed-answer wiring (`nexus_v2#274`) lands.
+- **Typed staging (`nexus_v2#274`):** Plain Hold answers call `POST /v1/answer`, while Hold v3 answers route through `POST /v1/hold-v3-answer` (`apps/bff/hold_v3.go`). Typed answers and `staging/{ref}` keep personal and Art. 9 data out of journal `reason`. `apps/bff` checks schemas and digests before dialing `schema-pg-adapter` over HTTP/2 `mTLS` with `SPIFFE` identities and `nexus:request-assertion:v1` HMAC headers. `nexus-enterprise` pins `4b87c62d` in `kernel-commit`, while BFF typed-answer wiring (`nexus_v2#274`) remains tracked for unbound `review-*` staging paths.
 
 ---
 
@@ -164,11 +165,12 @@ Per-capability tools leak domain nouns and bloat prompts. `apps/mcp` exposes str
 
 `apps/mcp` exposes zero Hold-answer routes and zero `RiskClass 2`/`3` commits. `sanitizeForMCP` strips raw `lauf:run/...` chains from all responses.
 
-### Presenter Binding, `preparedToken`, and Embedded `nexus-shell@v1.html`
+### Presenter Binding, `DPoP`, PG18 `LOGGED` Nonces, and Standing-Only AI OBO Ceiling
 
 - **JWS and admission:** `apps/mcp` verifies `RS*`, `PS*`, `ES*`, or `EdDSA` signatures (refusing `alg: none`, `HS*`), `iss`, `aud`, `nbf`, `exp`, and `human == true`. It enforces `Origin` lists (`403`), paired `(nexus_channel, client_trust_tier)` claims (refusing `first-party`), exact Stream clients, and bare `applicationRoles`.
-- **RFC 8705 §3 `cnf.x5t#S256`:** When a token carries `cnf`, `apps/mcp` checks `x5t#S256` against the TLS 1.3 peer cert. Proxy setups pass `-client-cert-header` (loopback or `RequireAndVerifyClientCert` `mTLS`) and forward it to `apps/bff`. Managed `client-x509` clients (`stream-<name>-mcp-managed`, literal `subjectDn`) cap at `vertraulich`. Art. 9 `besonders` never enters `MCP` or CLI.
-- **Scopes and `preparedToken`:** `apps/mcp` checks `nexus:mcp:read`, `nexus:mcp:draft`, and `nexus:upload`. `prepare_capability_start` seals a 15-minute AEAD `prep_...` token in `_meta.ui.preparedToken`. Edits invalidate prior nonces. Commits consume them on `2xx`/`4xx` and release them on `5xx` for `idempotencyKey` retries.
+- **RFC 8705 `mTLS` and RFC 9449 `DPoP` (`apps/mcp/dpop.go:251`, `#193`):** When a token carries `cnf.x5t#S256`, `apps/mcp` verifies the TLS 1.3 peer cert (`managed-mtls` caps at `vertraulich`). For `DPoP` (sender-constrained token proof, `cnf.jkt`), `verifyDPoPProof` validates `typ=dpop+jwt`, `htu`, `ath`, and single-use `jti` proofs. Art. 9 `besonders` never enters `MCP` or CLI.
+- **Shared PG18 `LOGGED` nonce store (`apps/mcp/pg_nonce_store.go:765–787`, `#193`):** `pgNonceStore` stores `mcp_nonce_entries` and `mcp_prep_slots` in crash-durable WAL-`LOGGED` `PG18` tables (never `UNLOGGED`). Multi-replica `DPoP` `jti` proofs and 15-minute AEAD `prep_...` nonces never replay across restarts.
+- **Standing-Only AI OBO ceiling (`apps/mcp/standing_policy.go:539, 572`, `#196`):** `apps/mcp` resolves live standing operational roles from N21 `POST /v1/authority/directory` and enforces `EffectiveAgentRights = StandingOperational ∩ JWT`. Delegated `TempMembership` (`Vertretung`), `B3A`, `B3B`, and `B4` roles never authorize AI on-behalf-of (`OBO`) calls.
 - **Embedded `nexus-shell@v1.html`:** `pnpm build:mcp-apps` compiles the six archetypes into `apps/mcp/embedded/nexus-shell@v1.html` (`default-src 'none'`, `script-src 'sha256-<hash>'`, `connect-src 'none'`). `pnpm run verify:mcp-apps` checks byte parity and zero `fetch(`/XHR/WebSocket tokens. `apps/mcp` sends `_meta.ui.csp` (`connectDomains: []`, `resourceDomains: []`).
 
 ---
@@ -207,35 +209,34 @@ Unchecked LLM uploaders mix hostile PDFs, egress, and secrets in one pod. Nexus 
 | Isolated origin (`W5`) | `isolatedConfirmationOrigin: true` gates `first-party` | Non-first-party `403`; `stream.terminal` fails render |
 | `Rule-1` & archetypes | Zero domain nouns; 6 archetypes; zero `customChild` | Vitest/AST fail CI; unknown hits `ErrorBoundary` |
 | Strict JSON (`RFC 8785`) | Recursive + Unicode duplicate-key check | Bad JSON fails (`400`) before decode |
-| `MCP` presenter & clearance | `cnf.x5t#S256`; `normal`/`vertraulich`; zero `besonders` | Bad cert `401`; foreign scope `403`; `run/` stripped |
-| Single-use `prep_`/`rev_` | Edit invalidates `prep_...`; atomic `rev_...` | Replay `409`; ambiguous `5xx` lets callers retry |
+| `MCP` presenter & standing OBO | `cnf.x5t#S256`, `DPoP`, PG18 `LOGGED` nonces, `StandingOperational ∩ JWT` | Bad cert/DPoP `401`; delegated `TempMembership` `403`; `run/` stripped |
+| Hold v3 `WYSIWYS` & `prep_`/`rev_` | Direct-from-kernel delta, `UV=true`, neutral defaults, mandatory reject reason | Replay `409`; missing reason or `UV=false` fails closed |
 | Zero-egress intake (`C9`) | Non-Stream `SPIFFE` `mTLS`; `<= 10 MiB`; zero egress | Refuses `/stream/*`; ambient auth `400`; oversize `413` |
 | `Mode C` (AI-free deterministic mode) | Zero AI model calls across all five surfaces | All 13 pages, Holds, and starts keep working |
 
 ### Evidence and Open Boundaries
 
-At `nexus-enterprise@4cfae07`, CI runs `153` Go tests (`^func Test` across 31 `apps/*_test.go` files) covering JWS, RFC 8705, `PKCE`, `Rule-1`, and upload proxying. CI also runs `24` Vitest + `axe-core` files (`148` TS tests), `verify:mcp-apps`, `Playwright` (browser E2E runner), and live `e2e/ux2b_intake_broker_e2e.py` on `PG18` `FORCE RLS`. `nexus_iac` runs live `agentgateway` `v1.7.0` RFC 9728 and upload-header tests.
+At `nexus-enterprise@7f4f8f5`, CI runs `215` Go tests across 40 `apps/*_test.go` files. Those Go tests verify JWS, RFC 8705, `DPoP`, PG18 `LOGGED` nonces, Hold v3 `WYSIWYS`, live N21 authority, standing OBO, `PKCE`, and `Rule-1`. CI also runs `29` Vitest + `axe-core` files (`233` TS tests), `verify:mcp-apps`, and `Playwright` (`wysiwys.e2e.mjs`, `org-authority.e2e.mjs`). Live `e2e/ux2b_intake_broker_e2e.py` tests `PG18` `FORCE RLS`, and `nexus_iac` runs live `agentgateway` `v1.7.0` tests.
 
-Four open boundaries stay explicit ([Appendix B.6](appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries)):
+Three open boundaries stay explicit ([Appendix B.6](appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries)):
 
 - **In-Stream reachability:** `vCluster` syncs no in-Stream `NetworkPolicy`, so sibling pods reach `BFF` until `W5` restricts ingress. `Keycloak` and kernel still gate calls.
-- **BFF typed-answer wiring (`nexus_v2#274`):** `nexus_v2@4b87c62` already declares `/v1/answer-typed` and `/v1/staging*` in `openapi.json`, while `nexus-enterprise` pins `6dfcc9ce`. Direct `schema-pg-adapter` staging runs today, and unbound `review-*` calls return `501` until BFF wiring lands.
-- **Live `Normen-Linse` `BFF`:** `EffectiveNormLensPage.tsx` shows an unconnected state plus a preview while `PG18` `rule_store` `BFF` routes stay proposal-level.
-- **Hold v3 `WebAuthn` step-up:** Phase 1 omits `WebAuthn` step-up (`OD-UX-5`), while `nexus_v2#293` (`OD-NS-04`) tracks `kernel-node` HTTP routes for `I/O shell` Hold v3 dynamic linking.
+- **BFF typed-answer wiring (`nexus_v2#274`):** `nexus-enterprise` pins `4b87c62d` in `kernel-commit`, while direct `schema-pg-adapter` staging runs today and unbound `review-*` typed-answer staging paths remain tracked under `nexus_v2#274`.
+- **Live AWS E2E probes:** Hold v3 `WebAuthn`, 5-tab `/mitglieder` N21 flows, and `normen-api` pass local container and `Playwright` suites. Live AWS EKS cluster probes remain pending.
 
 ### Cross-Tier Repository Connections
 
-- **To `nexus_v2`:** `apps/bff` and `apps/intake-broker` call the 51-route `kernel-node` API and `schema-pg-adapter` over HTTP/2 `mTLS` with `SPIFFE` identities.
-- **To `nexus-workspaces`:** `workspace-controller` reconciles `apps-login`, `Connect Portal` (workspace portal), `isolatedConfirmationOrigin`, and `Keycloak` clients (`-apps`, `-kernel`, `-mcp`, `-mcp-managed`, `-mcp-cloud-*`, `-mcp-kernel`). `Werkbank` links to `Unkernel` (browser Wasm Linux), `Wisp` (binary WebSocket mux), and `Kata` (micro-VM runtime).
-- **To `nexus-normen`:** `Normen-Linse` and `Lattice` project `Schicht` rules, `OSCAL` 1.2.3, `DSSE` (signing envelope), `CRIT-07`, and `BINDING_V2` `FORCE RLS`.
-- **To `nexus_iac`:** Host charts deploy `agentgateway` `v1.7.0`, `Cilium` (eBPF network plugin), `SPIRE` (workload identity server), and `Keycloak` `26.8.2`. `Argo CD` (GitOps controller) deploys `charts/werkbank` and `charts/intake-broker` with `Helm` (Kubernetes chart engine).
+- **To `nexus_v2`:** `apps/bff` and `apps/intake-broker` call the 64-route `kernel-node` API (including `/v1/hold-v3-*` and `/v1/authority/*`) and `schema-pg-adapter` over HTTP/2 `mTLS` with `SPIFFE` identities.
+- **To `nexus-workspaces`:** `workspace-controller` reconciles `apps-login` (`--cookie-refresh=2m`), `Connect Portal` (workspace portal), `isolatedConfirmationOrigin`, `B3A` partition locks, FGAP v2 pruning, and `Keycloak` clients. `Werkbank` links to `Unkernel` (browser Wasm Linux), `Wisp` (binary WebSocket mux), and `Kata` (micro-VM runtime).
+- **To `nexus-normen`:** `Normen-Linse` and `Lattice` project `normen-api` (`30` paths), `Schicht` rules, `OSCAL` 1.2.3, `DSSE` (signing envelope), `CRIT-07`, and `BINDING_V2` `FORCE RLS`.
+- **To `nexus_iac`:** Host charts (`0.1.57`) deploy `agentgateway` `v1.7.0`, `Cilium` (eBPF network plugin), `SPIRE` (workload identity server), and `Keycloak` `26.8.2` (with Back-Channel Logout). `Argo CD` (GitOps controller) deploys `charts/werkbank` and `charts/intake-broker` with `Helm` (Kubernetes chart engine).
 
 ---
 
 ## Key Takeaways
 
-- **Isolated confirmation origins:** `isolatedConfirmationOrigin: true` separates first-party `Werkbank` from untrusted apps, terminals, and `MCP`/CLI channels.
+- **Isolated confirmation origins and Hold v3 `WebAuthn`:** `isolatedConfirmationOrigin: true`, `nexus_channel == "first-party"`, direct-from-kernel `WYSIWYS`, `UV=true`, neutral defaults, and mandatory reject reasons seal approvals.
 - **Domain-neutral surfaces:** `Rule-1` guards, six archetypes (`OD-UX-6`), and human-unit `BigInt` math (`OD-UX-1..6`) stop injection and jargon.
-- **Thirteen EN5 pages:** Loopback `Werkbank` (`127.0.0.1:8082`) and stdlib-only `apps/bff` (34 routes) project `Übersicht`, `Bestand`, `Normen-Linse`, `Lattice`, `Kosten`, and `Meine Zeit` (`UX-6`).
-- **Constrained agents and CLIs:** `apps/mcp` (`2025-11-25`/`2026-07-28`) and `apps/cli` enforce 10 meta-tools, RFC 8705 binding, `preparedToken`, and `RiskClass 1` commits.
-- **Off-Stream upload isolation:** `intake-broker` and zero-egress `dokument-leser` (`C9`, `UX-2b`) enforce `<= 10 MiB` tickets, refuse `/stream/*`, and persist files before `POST /v1/begin`.
+- **Live 5-tab `/mitglieder` and 13 EN5 pages:** Loopback `Werkbank` (`127.0.0.1:8082`) and 45-route `apps/bff` (`16 MiB` proxy) drive Prove & Compare, grants, `Vertretung`, and project units. They also project `Normen-Linse`, `Lattice`, and `Meine Zeit`.
+- **Constrained agents and CLIs:** `apps/mcp` (`2025-11-25`/`2026-07-28`) and `apps/cli` enforce 10 meta-tools, RFC 8705/`DPoP` binding, PG18 `LOGGED` nonces, `StandingOperational ∩ JWT` OBO ceilings, and `RiskClass 1` commits.
+- **Off-Stream upload isolation:** `intake-broker` and zero-egress `dokument-leser` (`C9`, `UX-2b`) enforce `<= 10 MiB` tickets, refuse `/stream/*`, and persist files before `POST /v1/begin`. See [Appendix B.7](appendix-b-reference-matrix.md#b7-auditor-ready-berechtigungskonzept-and-verfahrensdokumentation-summary) for the auditor-ready `Berechtigungskonzept`.

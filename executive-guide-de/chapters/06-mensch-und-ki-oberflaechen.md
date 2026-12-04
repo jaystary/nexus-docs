@@ -6,7 +6,7 @@
 
 Nutzererlebnis und Benutzeroberfläche (UX) wachsen derzeit aktiv mit der Plattform (Work in Progress). Das Team baut Ansichten, Übergänge und Bedienwege schrittweise aus. Product Owner, Fachbereiche und Geschäftsführung sehen dadurch jederzeit den tatsächlichen Stand.
 
-Zentrale Abläufe bestehen bereits alle Prüfungen im Testbetrieb. Die Werkbank steuert Vorgänge, Freigaben, Bestände und Kosten über 13 Seiten. Der KI-Assistent (MCP, Schnittstelle für KI-Werkzeuge) hilft über 10 neutrale Werkzeuge. Arbeitsbereiche (Streams) und Kommandozeile (CLI, Text-Steuerung für Betriebsteams) sichern Entwicklung und Betrieb ab. Derzeit ergänzt das Team die gemeinsame Navigationsleiste, die Live-Anbindung der `Normen-Linse`, strukturierte Haltepunkt-Formulare und den zweiten Bestätigungsfaktor nach Phase 1.
+Zentrale Abläufe bestehen alle Prüfungen im Testbetrieb. Die Werkbank steuert Vorgänge, Freigaben mit Hardware-Zweitfaktor, die 5-Reiter-Mitgliederverwaltung, Bestände, Strukturkarte und Kosten über 13 Seiten. Der KI-Assistent (MCP, Schnittstelle für KI-Werkzeuge) hilft über 10 neutrale Werkzeuge strikt innerhalb dauerhafter Fachrollen. Arbeitsbereiche (Streams) und Kommandozeile (CLI) sichern Entwicklung und Betrieb ab. Derzeit vereinheitlicht das Team die gemeinsame Navigationsleiste und vervollständigt Live-Cloud-Prüfungen.
 
 ## Leitgedanke für UX: Das Mehr-Oberflächen-Modell
 
@@ -29,7 +29,19 @@ Die Werkbank bildet die primäre Arbeitsfläche für Fachbereiche und Führungsk
 
 Die Werkbank verzichtet bewusst auf Fachchinesisch und rohe Zahlencodes. Alle Masken zeigen vertraute Einheiten wie Euro, Minuten und Stunden, etwa `1.500,00 €` oder `4,5 Std.`. Eine centgenaue Rechnung verhindert Rundungsfehler. Sechs geprüfte Bausteine (Tabelle, Zeitraster, Formular, Dokumentenvergleich, Freigabe-Postfach, Zeitachse) bauen jede Ansicht auf. Nexus verbietet frei erzeugte KI-Masken strikt. Fehlt einer Person eine Befugnis, verbirgt die Werkbank betroffene Bereiche vollständig und zeigt ehrlich eine Teilansicht.
 
-Für verbindliche Freigaben betreibt Nexus die Werkbank unter einer eigenen, abgeschotteten Web-Adresse. Fremde Anwendungen, Chat-Fenster und Terminals erhalten dort keinen Zugang. Bei Vorgängen mit Vier-Augen-Prinzip sperrt der Kern den Auslöser automatisch für die Bestätigung. In Phase 1 bestätigt die Fachperson über eine geschützte `Freigabe-Kennung`. Ein Hardware-Zweitfaktor folgt nach Phase 1.
+Für verbindliche Freigaben betreibt Nexus die Werkbank unter einer eigenen, abgeschotteten Erstpartei-Web-Adresse. Fremde Anwendungen, Chat-Fenster und Terminals erhalten dort keinen Zugang. Bei Vorgängen mit Vier-Augen-Prinzip sperrt der Kern den Auslöser auf Basis echter Personenkonten automatisch für die Bestätigung. Die Fachperson prüft die `Originalanzeige` direkt aus dem Kern ohne vorausgewählte Option und bestätigt per `Hardware-Zweitfaktor` mit Benutzerprüfung. Bei Ablehnung oder Nacharbeit verlangt die Werkbank zwingend eine schriftliche Begründung.
+
+### Live-Mitgliederverwaltung in fünf Reitern
+
+Die Seite `Mitglieder & Gruppen` ersetzt starre Konfigurationsdateien durch eine direkte Live-Anbindung an den Berechtigungsspeicher des Kerns. Fachleitungen, Personalabteilung, Betriebsrat und Prüfer steuern Rechte übersichtlich über fünf Reiter:
+
+1. **Übersicht & Nachweis:** Zeigt den aktuellen, signierten Berechtigungsstand jeder Einheit direkt aus dem Kern.
+2. **Prüfen & Vergleichen:** Vergleicht Berechtigungen zweier Personen oder Einheiten direkt und beweist jede einzelne Befugnis prüffest.
+3. **Zusatzrolle & Vertretung:** Vergibt saubere Leitungs-Rollen (`B2`) sowie befristete Vertretungen mit Betragsverengung und sofortigem Kaskaden-Entzug per Klick.
+4. **Projekt-Einheiten:** Legt befristete Projekt- oder Service-Einheiten an und entzieht bei Schließung sämtliche Projektrechte in einem atomaren Schritt.
+5. **Austritt & Schutzbereich:** Steuert den vollständigen Rechte-Entzug beim Austritt und zeigt die unverletzliche Schutzmauer für Mitbestimmung (`B3A`) klar an.
+
+Zudem öffnet die `Strukturkarte` per direktem Sprung passende Vorgänge und Aktivitäten, während offene Warte-Listen stets eindeutig und lückenlos erscheinen.
 
 ### Praxisbeispiel: Arbeitszeit in „Meine Zeit“
 
@@ -41,13 +53,17 @@ Die `Normen-Linse` zeigt als Lese-Ansicht der Werkbank alle gültigen Regeln pro
 
 Nexus schützt vertrauliche Regeln dabei streng. Prüft eine Person einen Vertrag ohne Leserecht für ein vertrauliches Tarif-Regelwerk, verbirgt Nexus alle geschützten Beträge. Besteht ein Konflikt im geschützten Bereich, zeigt die `Normen-Linse` keinen falschen grünen Haken. Sie meldet stattdessen einen neutralen Eskalationshinweis an die zuständige Fachstelle und verhindert systematisches Erraten geheimer Lohnuntergrenzen.
 
-Die `Normen-Linse` entscheidet niemals im laufenden Betrieb. Der Kern wertet stets alle 40 signierten Regelversionen (10 gesetzliche, 30 betriebliche) vollständig und ungefiltert aus. Derzeit zeigt die Werkbank die `Normen-Linse` als Vorschau, bis das Team die Live-Anbindung an den `Regelspeicher` abschließt.
+Die `Normen-Linse` entscheidet niemals im laufenden Betrieb. Der Kern wertet stets alle 48 signierten Regelversionen (10 gesetzliche, 6 tarifliche, 32 betriebliche) vollständig und ungefiltert aus. Bei aktivem Normendienst bindet die Werkbank die `Normen-Linse` direkt über den geschützten Hintergrund-Dienst an.
 
 ## KI-Assistenten (MCP): Vorbereiten statt freigeben
 
 KI-Assistenten (MCP, Schnittstelle für KI-Werkzeuge) arbeiten in Nexus allein als Analyse- und Vorbereitungs-Oberfläche über genau 10 neutrale Werkzeuge. Sie lesen freigegebene Daten, sichten offene Haltepunkte im Lesemodus und legen Entwürfe in Risikoklasse 0 an. Für umkehrbare Vorgänge in Risikoklasse 1 versiegelt der Dienst eine zeitlich begrenzte Vorbereitungs-Freigabe. Für Risikoklasse 2, Risikoklasse 3 und jeden Haltepunkt erzeugt der KI-Assistent allein einen neutralen `Prüflink` zur Werkbank. Eine autonome Freigabe durch KI schließt Nexus technisch aus.
 
-Fünf Datenschutzklassen begrenzen den Datenzugang streng: öffentlich, normal, vertraulich, streng-vertraulich und besonders nach Artikel 9 DSGVO. Verwaltete Zugänge lesen höchstens vertrauliche Daten, offene Zugänge höchstens normale Daten. Besondere Daten nach Artikel 9 DSGVO, etwa Krankmeldungen, erreichen den KI-Assistenten (MCP) niemals. Angaben aus früheren Chats markiert die Oberfläche deutlich als ungeprüfte Vorschläge.
+Drei harte Sicherheitsgrenzen schützen jeden Aufruf des KI-Assistenten zusätzlich:
+
+- **Dauerrollen-Grenze für KI-Assistenten:** Der Dienst prüft live gegen den Kern, welche Fachrollen einer Person dauerhaft zustehen. Befristete Vertretungen, Mitbestimmungsrollen (`B3A`), Aufsichtsrollen (`B3B`) und Infrastrukturrollen (`B4`) gewähren KI-Assistenten null Rechte.
+- **Schlüsselgebundener Nachweis & Einmal-Speicher:** Jeder Aufruf bindet den Zugangs-Nachweis kryptografisch an den Absender und protokolliert Einmal-Markierungen absturzsicher in der Datenbank. Ein abgefangener Nachweis lässt sich selbst nach einem Neustart niemals wiederholen.
+- **Datenschutzklassen bis Artikel 9 DSGVO:** Verwaltete Zugänge lesen höchstens vertrauliche Daten, offene Zugänge höchstens normale Daten. Besondere Daten nach Artikel 9 DSGVO, etwa Krankmeldungen, erreichen den KI-Assistenten (MCP) niemals. Angaben aus früheren Chats markiert die Oberfläche deutlich als ungeprüfte Vorschläge.
 
 ![Abbildung 5: Mensch und KI im Zusammenspiel — die KI bereitet vor, die Werkbank prüft, der Mensch gibt frei.](../assets/fig-05-mensch-und-ki-zusammenspiel.svg)
 
@@ -62,7 +78,7 @@ Streng-vertrauliche oder besondere Unterlagen nach Artikel 9 DSGVO laden Mitarbe
 
 ### Zusammenspiel mit den Betriebsmodi A, B und C
 
-Im Betriebsmodus A schlägt die KI vor, und ein Mensch bestätigt jeden Schritt am Haltepunkt. Im Zielbild Betriebsmodus B übernimmt ein geprüftes Modell später begrenzte Routine-Entscheidungen unter strenger Kontrolle am Prüftor (Gate). Fällt ein Modell aus, wechselt der Kern automatisch in Betriebsmodus C. Alle 13 Werkbank-Seiten und alle 21 gebundenen Fähigkeiten laufen ohne KI weiter.
+Im Betriebsmodus A schlägt die KI vor, und ein Mensch bestätigt jeden Schritt am Haltepunkt. Im Zielbild Betriebsmodus B übernimmt ein geprüftes Modell später begrenzte Routine-Entscheidungen unter strenger Kontrolle am Prüftor (Gate). Fällt ein Modell aus, wechselt der Kern automatisch in Betriebsmodus C. Alle 13 Werkbank-Seiten und alle 22 gebundenen Fähigkeiten laufen ohne KI weiter.
 
 ## Arbeitsbereiche (Streams): Fachbetrieb getrennt von Entwicklung
 
@@ -87,17 +103,15 @@ Für dieses Kapitel sind folgende Ausbaustufen rund um die Oberflächen wichtig 
 | Ausbaustufe | Aktueller Stand | Nächster Schritt |
 |---|---|---|
 | **Gemeinsame Navigationsleiste** | Läuft heute in der Werkbank | Ausweitung auf Connect-Portal, Browser-Desktop und Terminal |
-| **Live-Anbindung der `Normen-Linse`** | Zeigt heute eine Vorschau | Direkte Lese-Anbindung an den geschützten `Regelspeicher` |
-| **Hardware-Zweitfaktor nach Phase 1** | Phase 1 bestätigt per `Freigabe-Kennung` | Sicherheitsschlüssel oder Biometrie für kritische Haltepunkte |
-| **Fähigkeit `Regelwerk-Pflege`** | 21 von 22 Fähigkeiten liegen gebunden vor | Einbindung der 4 Haltepunkte für Autor, Fachprüfer und Freigeber |
-| **Strukturierte Haltepunkt-Formulare** | Der Kern unterstützt den Weg bereits | Fertigstellung der Web-Anbindung in der Werkbank |
+| **Live-Cloud-Prüfung der Werkbank** | 5-Reiter-Mitgliederverwaltung und Hardware-Zweitfaktor bestehen lokale End-to-End-Tests | Live-Probelauf auf dem Cloud-Cluster mit aktivem Normendienst |
+| **Einzelne typisierte Entwurfs-Pfade** | Haltepunkt-Originalanzeige und Bestätigung laufen live | Abschluss verbleibender typisierter Entwurfs-Pfade im Hintergrund-Dienst |
 
-Heute bestehen alle 21 gebundenen Fähigkeiten aus 22 beschriebenen, 40 signierte Regelversionen (10 gesetzliche, 30 betriebliche) und voller Betriebsmodus C alle automatisierten Prüfungen.
+Heute bestehen alle 22 gebundenen Fähigkeiten, 48 signierte Regelversionen (10 gesetzliche, 6 tarifliche, 32 betriebliche), Hardware-Zweitfaktor, 5-Reiter-Mitgliederverwaltung und voller Betriebsmodus C alle automatisierten Prüfungen.
 
 ## Kernaussagen für die Praxis
 
-- **Oberflächen trennen:** Bereiten Sie Entwürfe im KI-Assistenten (MCP) vor und bestätigen Sie Freigaben allein in der Werkbank.
-- **Ausbaustand einplanen:** Planen Sie Navigationsleiste, Live-`Normen-Linse` und Hardware-Zweitfaktor bewusst als aktive Ausbauschritte ein.
-- **Sensible Daten schützen:** Laden Sie Personalakten und Dokumente nach Artikel 9 DSGVO stets direkt in der Werkbank hoch.
-- **Vier-Augen-Prinzip leben:** Prüfen Sie jeden KI-Vorschlag und jede Tarifänderung anhand von Beträgen und Regelspur vor der Bestätigung.
-- **Betriebsmodus C einüben:** Führen Sie alle 21 gebundenen Fähigkeiten bei KI-Ausfällen sicher und vollständig in der Werkbank weiter.
+- **Oberflächen trennen:** Bereiten Sie Entwürfe im KI-Assistenten (MCP) vor und bestätigen Sie Freigaben per Hardware-Zweitfaktor allein in der Werkbank.
+- **Rechte live prüfen und vergleichen:** Nutzen Sie die 5-Reiter-Mitgliederverwaltung für Vergleiche, befristete Vertretungen, Projekt-Einheiten und saubere Austritte.
+- **Dauerrollen-Grenze beachten:** KI-Assistenten nutzen niemals Vertretungsrechte, Mitbestimmungsrollen oder besondere Daten nach Artikel 9 DSGVO.
+- **Vier-Augen-Prinzip leben:** Prüfen Sie die Originalanzeige aus dem Kern ohne Vorauswahl und begründen Sie jede Ablehnung oder Nacharbeit.
+- **Betriebsmodus C einüben:** Führen Sie alle 22 gebundenen Fähigkeiten bei KI-Ausfällen sicher und vollständig in der Werkbank weiter.

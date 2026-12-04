@@ -35,7 +35,9 @@ Architecture decision `OD-NS-09` disambiguates five overloaded terms across spec
 | Technical Name | Repository | Canonical Gloss | ASD-STE100 Definition |
 |---|---|---|---|
 | `Abweichung` | `nexus-enterprise` | rule deviation | This governed deviation record logs a written reason and four-eyes co-signature. Statutory `gesetz` rules forbid it. |
+| `AuthEpoch` | `nexus_v2`, `nexus-normen` | authority epoch snapshot | This signed Store-2 authority snapshot on `epoche/befugnis/{factory}` replaces process-local overlays and binds live `e_auth` reads. |
 | `Befugnis` | `nexus_v2`, `nexus-enterprise` | authority declaration | This authority declaration defines which principals can start, read, answer, or act on each object type. |
+| `Berechtigungskonzept` | All 5 repos | authorization concept | This auditor-ready reference maps 4-bucket role rules, Modes 1–3b, WebAuthn Holds, and Store-2 replay controls. |
 | `Besitzstand` | `nexus-normen` | grandfather rule | This grandfather rule keeps a pinned entity on its current major branch when a new major rule launches. |
 | `Bestand` | `nexus-enterprise`, `nexus_v2` | enterprise store | This authoritative enterprise store holds domain objects behind bindings. Governed runs and declared views read from it. |
 | `Bindung` | `nexus-enterprise`, `nexus_v2` | effect binding | This declaration maps capability actions and object types to an external system adapter, retry policy, and idempotency rule. |
@@ -62,7 +64,8 @@ Architecture decision `OD-NS-09` disambiguates five overloaded terms across spec
 | `Pflichten` | `nexus_v2`, `nexus-normen` | release verifier | This dual-solver tool (`tools/pflichten`) decides twelve SMT rule obligations plus static `nutzung` before rule release. |
 | `Pure core` | `nexus_v2` | kernel pure crates | This `no_std` Rust layer (`kernel-core`, `kernel-load`) runs deterministic state transitions, rules, authority, and SMT encoding without I/O. |
 | `Regelwerk` | `nexus_v2`, `nexus-enterprise`, `nexus-normen` | normative rule set | This versioned normative file holds ordered `CEL` rule tables, typed schemas, parameters, and effective dates. |
-| `Regelwerk-Pflege` | `nexus-normen`, `nexus-enterprise` | rule governance | This four-Hold governance capability enforces three-way separation of duties (`author != signer != approver`) on normative releases. |
+| `Regelwerk-Pflege` | `nexus-normen`, `nexus-enterprise` | rule governance | This bound four-Hold governance capability enforces three-way separation of duties (`author != signer != approver`) on normative releases. |
+| `RoleBucket` | `nexus_v2`, `nexus-enterprise`, `nexus-workspaces` | role bucket class | This five-class taxonomy (`B1`, `B2`, `B3A`, `B3B`, `B4`) isolates birthright, operational, statutory, oversight, and Tier-0 roles. |
 | `Relax_F` | `nexus_v2`, `nexus-normen` | relaxed envelope | This mathematical relaxation lifts a higher-layer envelope under signed `OpeningFrame` corridors for `ProfileMonotonicity` checks. |
 | `Ring` | `nexus-workspaces` | upgrade ring | This numbered set of pinned chart and image digests controls staged `vCluster` upgrades across Streams. |
 | `Rule-1` | `nexus-enterprise` | UI domain neutrality | This architecture rule forbids domain-specific nouns and layouts inside `Werkbank`, `BFF`, `MCP`, and `CLI` source code. |
@@ -78,6 +81,7 @@ Architecture decision `OD-NS-09` disambiguates five overloaded terms across spec
 | `Triage Band C` | `nexus-normen` | manual-review triage band | This mandatory Hold triage band isolates hidden-text PDFs (`HIGH-16`) and unverified `Template Band C` contracts (`batchEligible = false`). |
 | `Ueberlauf` | `nexus_v2`, `nexus-normen` | overflow check | This solver obligation (`Kind::Overflow`) detects integer expressions in a rule table that leave 64-bit bounds. |
 | `Verification Level 1`–`5` | `nexus_iac`, All 5 repos | delivery check level | This five-level delivery sequence progresses from offline guards (`Level 1`) through containers (`Level 3`) to AWS probes (`Level 5`). |
+| `Vertretung` | `nexus_v2`, `nexus-enterprise` | bounded delegation | This Mode-1 peer or downward substitution narrows financial limits (`O27`), caps duration, and cascades on revoke. |
 | `Vier-Augen` | `nexus_v2`, `nexus-enterprise`, `nexus-normen` | four-eyes rule | This separation-of-duties rule blocks the run starter so a distinct person approves Holds and sensitive release actions. |
 | `Werkbank` | `nexus-enterprise` | enterprise web app | This first-party web application shows runs, Holds, domain objects, and normative traces without shadow state. |
 | `Zeitplan` | `nexus-enterprise` | recurring schedule | This recurring schedule declaration (`nexus-schedule/v1`) triggers kernel inbound events across `Europe/Berlin` calendars and regional holidays. |
@@ -110,7 +114,7 @@ Architecture decision `OD-NS-09` disambiguates five overloaded terms across spec
 | `kernel-drt` | `nexus_v2` | differential test harness | This differential harness compares `Pure core` Rust functions against the compiled `Lean 4` oracle over 50,000 random seeds. |
 | `kernel-keys` | `nexus_v2` | key verification crate | This `I/O shell` crate manages the Cell key list, verifies Ed25519 signatures, and holds fail-closed ML-DSA-44 framing. |
 | `kernel-load` | `nexus_v2` | declaration loader | This pure core crate (`#![cfg_attr(not(test), no_std)]`) validates declarations, parses `CEL`, encodes `SMT`, and emits RLS SQL. |
-| `kernel-node` | `nexus_v2` | kernel HTTP server | This stateless HTTP binary serves the 51-route Client API, writes `S3 WORM` blobs, and drives runs over `kern.journal`. |
+| `kernel-node` | `nexus_v2` | kernel HTTP server | This stateless HTTP binary serves the 64-route Client API, writes `S3 WORM` blobs, and drives runs over `kern.journal`. |
 | `kernel-shell` | `nexus_v2` | kernel I/O shell | This `I/O shell` crate runs nine port traits, PostgreSQL journal drivers, Holds, leases, `EpochSealer`, and `C2SP` checkpoints. |
 | `kernel-sim` | `nexus_v2` | fault simulator | This deterministic fault simulator injects delays, lost acknowledgements, and crashes across 256 seeds to test journal linearizability. |
 | `kernel-worker` | `nexus_v2` | Wasm worker host | This isolated child process runs `wasm-core/1` capability modules under `wasmtime` fuel, memory, and wall-time limits. |
@@ -150,8 +154,8 @@ Architecture decision `OD-NS-09` disambiguates five overloaded terms across spec
 | `Charon` | `nexus_v2` | Rust MIR extractor | This Rust frontend (`0.1.315`) extracts MIR from `kernel-core::authorize` so `Aeneas` emits verifiable `Lean 4` code. |
 | `cvc5` | `nexus_v2`, `nexus-normen` | secondary SMT solver | This pinned `SMT` solver (`1.4.2`) cross-checks `Z3` independently on every rule-table obligation and cohort envelope query. |
 | `DRT` | `nexus_v2` | differential replay testing | This differential test method compares `Pure core` Rust evaluators against the compiled `Lean 4` oracle across 50,000 seeds. |
-| `Kani` | `nexus_v2`, `nexus-workspaces` | bounded Rust checker | This bounded Rust model checker (`0.68.0`) checks panic freedom, bounds, and safety across 56 total harnesses (`44 + 12`). |
-| `Lean 4` | `nexus_v2` | theorem prover | This theorem prover (`v4.35.0`) machine-checks 812 kernel model theorems and 64 extracted `authorize` theorems with zero `sorry`. |
+| `Kani` | `nexus_v2`, `nexus-workspaces` | bounded Rust checker | This bounded Rust model checker (`0.68.0`) checks panic freedom, bounds, and safety across 62 total harnesses (`47 + 15`). |
+| `Lean 4` | `nexus_v2` | theorem prover | This theorem prover (`v4.35.0`) checks 829 kernel model theorems (`458` required) and 64 extracted theorems with zero `sorry`. |
 | `Playwright` | `nexus-enterprise`, `nexus-workspaces` | browser E2E runner | This headless Chromium test runner verifies rendered `Werkbank` flows, accessibility rules, and `Connect Portal` redirects end-to-end. |
 | `QF_LIA` | `nexus_v2`, `nexus-normen` | linear integer logic | This quantifier-free linear integer arithmetic logic keeps rule-table and cohort envelope `SMT` queries decidable and exact. |
 | `Quint` | `nexus_v2` | protocol spec language | This formal specification language (`0.33.1`) models kernel effect (`X4`), commit (`O1`), and budget protocols for finite checking. |
@@ -167,7 +171,8 @@ Architecture decision `OD-NS-09` disambiguates five overloaded terms across spec
 | `BINDING_V2` | `nexus_v2`, `nexus-normen` | transaction binding seal | This five-field transaction string (`pid`, postmaster start, tx start, read-only, user) binds an HMAC-sealed context (`30 s` expiry, proposal). |
 | `C2SP` | `nexus_v2`, `nexus_iac` | checkpoint format | This specification defines strictly three-line signed transparency-log checkpoints and witness cosignatures with zero extension lines. |
 | `CEL` | `nexus_v2`, `nexus-workspaces` | rule expression language | This Common Expression Language subset drives `Pure core` rule evaluation and 17 host Kubernetes `ValidatingAdmissionPolicy` objects. |
-| `DEK` | `nexus-normen` | data encryption key | This per-subject symmetric key encrypts personal provenance fields so crypto-shredding erases one subject alone. |
+| `DEK` | `nexus_v2`, `nexus-normen` | data encryption key | This per-subject KMS-wrapped key encrypts identity links so crypto-shredding erases one subject alone. |
+| `DPoP` | `nexus-enterprise` | sender-constrained token proof | This `RFC 9449` proof binds `MCP` bearer tokens to a client key and blocks replay with PG18 `LOGGED` nonces. |
 | `DSSE` | `nexus_v2`, `nexus-enterprise`, `nexus-normen` | signing envelope | This Dead Simple Signing Envelope wraps canonical payloads with Pre-Authentication Encoding and offline Ed25519 signatures. |
 | `FORCE RLS` | `nexus_v2`, `nexus-normen`, `nexus-enterprise`, `nexus_iac` | forced row security | This PostgreSQL row-level security mode enforces row policies even on table owners so managed roles never bypass isolation. |
 | `JCS` | `nexus_v2`, `nexus-enterprise`, `nexus-normen` | canonical JSON | This `RFC 8785` JSON Canonicalization Scheme formats integer-only JSON deterministically for identical cross-language SHA-256 digests. |
@@ -186,8 +191,9 @@ Architecture decision `OD-NS-09` disambiguates five overloaded terms across spec
 | `SoD` | `nexus_v2`, `nexus-enterprise`, `nexus-normen` | separation of duties | This control splits authoring, signing, and approval roles across distinct humans (`author != signer != approver`). |
 | `SPIFFE` | `nexus-workspaces`, `nexus_iac`, `nexus-enterprise` | workload identity spec | This standard assigns cryptographic URI workload identities (`spiffe://...`) inside rotating X.509-SVID certificates. |
 | `SPIRE` | `nexus-workspaces`, `nexus_iac` | workload identity server | This trust-root server (`1.16.0`) attests Kubernetes workloads and rotates short-lived `SPIFFE` X.509-SVID certificates. |
-| `WebAuthn` | `nexus_v2`, `nexus-normen` | hardware browser auth | This W3C standard defines hardware-backed user-presence and user-verification assertions; `kernel-keys` implements Hold v3 checks without HTTP routes. |
+| `WebAuthn` | `nexus_v2`, `nexus-enterprise` | hardware browser auth | This W3C standard enforces `UV=true` dynamic linking on live Hold v3 HTTP routes and `Werkbank` confirmations. |
 | `WORM` | `nexus_v2`, `nexus_iac`, `nexus-normen` | immutable storage | This Write-Once-Read-Many storage rule enforces blob immutability with S3 Object Lock and create-only `If-None-Match: *` writes. |
+| `WYSIWYS` | `nexus_v2`, `nexus-enterprise` | exact-view signing | This control fetches canonical Hold v3 delta blobs directly from `kernel-node` before hardware `WebAuthn` signing. |
 
 ## A.7 Cloud Infrastructure and Runtime Technologies
 
@@ -215,30 +221,34 @@ Specifications across the five repositories tag decisions, requirements, finding
 |---|---|---|---|
 | `AK-SIM-24` | `nexus-enterprise` | `tools/sim/test_sim.py` | Pure-Python AST purity check banning network, socket, DB, and sleep imports inside `tools/sim/simulation/`. |
 | `A-OB2`, `A-OB4` | `nexus-normen`, `nexus-enterprise` | `compiler/actor_envelope.py`, `SPEC.md` | Actor-envelope checks: `A-OB2` risk/limit/effect supremum acyclicity and `A-OB4` temporal `SoD` and non-vacuity. |
-| `Auth-A1`–`Auth-A10` (`A1`–`A10`) | `nexus_v2` | `REPORT.md` §4.2, Appendix B.3 | Kernel authority properties (`Compute`, delegation, row-rule soundness, `authorize`). |
+| `Auth-A1`–`Auth-A10` (`A1-Admin`, `A5-v2`) | `nexus_v2` | `REPORT.md` §4.2, `Befugnis/Relation.lean`, Appendix B.3 | Kernel authority properties (`Compute`, `A1-Admin` acyclic admin DAG, `A5` + `A5-v2` 4-bucket monotonicity, row-rule soundness, `authorize`). |
 | `Adm-A1`–`Adm-A9` (`A1`–`A9`) | `nexus-workspaces` | `charts/installation/templates/admission-policies.yaml` | Kubernetes `ValidatingAdmissionPolicy` rules for Streams (`A1`–`A8`) and adapters (`4` `A9` policies). |
+| `B1`, `B2`, `B3A`, `B3B`, `B4` | `nexus_v2`, `nexus-enterprise`, `nexus-workspaces` | `kernel-core/src/authority/org.rs:175`, `org/s2-authority-policy.json` | 4-Bucket role taxonomy: `B1` birthright, `B2` operational, `B3A` statutory-BetrVG, `B3B` oversight, `B4` Tier-0 infrastructure. |
 | `C0`–`C3` | `nexus_v2` | Figure 04, `kernel-core/src/gate.rs` | Compact badge shorthand for `RiskClass 0` through `RiskClass 3`. |
 | `Plan-C1`–`Plan-C4` (`C1`–`C4`) | `nexus_v2` | `REPORT.md` §4.2, `modell/Plan.lean` | Kernel ownership disjointness and batch commutativity properties; distinct from signed `C4` request assertions. |
-| `C1`, `C8`, `C9`, `C11` | `nexus-enterprise` | `SPEC.md` §6, `SPEC.md:396, 868`, `tools/sim/` | Enterprise controls: `C1` pre-model document gate, `C8` `emit-schema` index guard, `C9` off-Stream push-broker intake authorization, `C11` non-prod `SimClock` wall. |
+| `C1`, `C8`, `C9`, `C11` | `nexus-enterprise` | `nexus-enterprise/SPEC.md:245, 369, 396, 898`, `tools/sim/` | Enterprise controls: `C1` pre-model document gate, `C8` `emit-schema` index guard, `C9` off-Stream push-broker intake authorization, `C11` non-prod `SimClock` wall. |
 | `CRIT-*`, `HIGH-*` | `nexus-normen`, `nexus_v2` | Red-team reviews, `SPEC.md` | Tracked critical and high security findings (`CRIT-07` cross-compartment redaction; `HIGH-16`–`HIGH-19` extraction guards). |
+| `D-04`, `D-05`, `D-10`, `D-11` | `nexus_v2` | `edge.rs`, `install.rs`, `seal.rs` | Perimeter hardening tracks: `D-04` first-party/WebAuthn wall, `D-05` journaled `e_krl`, `D-10` offline Tier-0 quorum, `D-11` PG18 `LOGGED` nonces and causal watermarks. |
 | `D17`, `D25`, `D27` | `nexus_iac`, `nexus-workspaces` | `nexus_iac/docs/SPEC.md`, `nexus-workspaces/SPEC.md:81, 83` | Architecture decisions: `D17` disjoint-account witness (`nexus_iac`), `D25` shared idle overhead and `D27` non-Git budget suspension (`nexus-workspaces`). |
 | `E1`, `E2`, `ENV` | `nexus_v2` | `REPORT.md` §4.2 | Kernel evidence-chain properties (`E1` proved, `E2` open) and unbuilt composed envelope (`ENV`). |
 | `F1`–`F4` | `nexus_v2` | `REPORT.md` §4.2 | Kernel `Gate` monotonicity and fail-closed combinator properties. |
-| `GO-5` | `nexus_v2` | `kernel-core/src/hold.rs:12, 372`, `REPORT.md:405` | Kernel Hold v3 opt-in default preserving byte-identical Hold v1/v2 behavior. |
-| `H0` | `nexus_v2`, `nexus-normen` | `nexus_v2/REPORT.md:77, 1605`, `nexus-normen/SPEC.md` | Kernel model-free healing rule (`nexus_v2`, Mode C baseline) and `Template Band A` exact file hash (`nexus-normen`). |
+| `GO-5` | `nexus_v2` | `kernel-core/src/hold.rs:12, 391`, `REPORT.md:405` | Kernel Hold v3 opt-in default preserving byte-identical Hold v1/v2 behavior. |
+| `H0` | `nexus_v2`, `nexus-normen` | `nexus_v2/REPORT.md:77, 1606`, `nexus-normen/SPEC.md` | Kernel model-free healing rule (`nexus_v2`, Mode C baseline) and `Template Band A` exact file hash (`nexus-normen`). |
 | `H15`, `H17`, `H-7` | `nexus-enterprise`, `nexus-normen` | `nexus-enterprise/SPEC.md`, `capability_pack/regelwerk_pflege.py` | Hardening controls: `H15` `AGENT-MODE-C-PROGRESS` and `H17` split negotiation (`nexus-enterprise`), plus `H-7` holdout verification (`nexus-normen`). |
 | `I1`, `O1`, `P1`, `R1`–`R6`, `X1`–`X4` | `nexus_v2` | `REPORT.md` §4.2, Appendix B.3 | Kernel formal properties: noninterference (`I1`), commit (`O1`), calibration (`P1`), rules (`R`), runs (`X`). |
 | `INV-2`, `Invariant 1`–`8` | `nexus_v2`, `nexus-enterprise` | `nexus_v2/REPORT.md`, `nexus-enterprise/SPEC.md` | Kernel constitutional invariants (`Invariant 5` no AI in Gate, `Invariant 8` structural `Mode C`) and `INV-2` (`BetrVG` ranking/salary key ban). |
 | `K2`–`K6` (`K3`, `K4`, `K5`) | `nexus-workspaces`, `nexus_v2` | `nexus-workspaces/SPEC.md:250, 258` | Controller-to-kernel API contracts: `K3` `usage-append` metering, `K4` `stream-open` quiesce query, `K5` `stream-quiesce`. |
 | `Ledger-L1`–`L5` (`L1`–`L5`) | `nexus_v2` | `modell/Ledger.lean` | Kernel ledger properties; distinct from Figure 03 Layers (`L1`–`L7`), `DSSE` proof-cache levels (`L1`–`L4`), `Lattice` (`L4`–`L0`), and row-rule `L`. |
-| `N*` (`N11c`, `N11d`, `N60`–`N65f`) | `nexus_v2` | `REPORT.md` §10 | Numbered kernel feature tracks (`N11d` staging, `N61` dual clocks, `N62c` `DtNode`, `N63a` bitemporal `OrgUnit`, `N65a`/`N65b` Hold v3). |
+| `MF-3`, `MF-5`, `MF-7`, `MF-10` | `nexus_v2`, `nexus-workspaces` | `kernel-core/src/authority/org.rs:13–18` | Org-derived authority controls: `MF-3`/`MF-5` commit-time `B1` birthright & root ban, `MF-7` `B3A` partition lock, `MF-10` quorum satisfiability. |
+| `N*` (`N11c`, `N11d`, `N21a`, `N60`–`N65f`) | `nexus_v2` | `REPORT.md` §10 | Numbered kernel feature tracks (`N11d` staging, `N21a` live authority API, `N61` dual clocks, `N62c` `DtNode`, `N63a` bitemporal `OrgUnit`, `N65a`/`N65b` Hold v3). |
 | `NC-0a`, `NC-3`, `NC-4`, `NC-5` | `nexus_v2`, `nexus-normen`, `nexus-workspaces`, `nexus_iac` | `nordstern_alignment_architecture.md`, `normative_compiler_playbook.md` | Normative-Compiler milestones: `NC-0a` key-custody hygiene (`nexus_iac`), `NC-3` `EpochSealer`/`governsFamily`, `NC-4` Ob. 10–11 & cache, `NC-5` `normativ-leser`, `regelwerk-pflege`, and `WS-NC-5` `Kata` Streams. |
-| `NS-1b`, `NS-5` | `nexus-enterprise`, `nexus-normen` | `nexus-normen/SPEC.md:134`, `nexus-enterprise/TESTING.md`, `SPEC.md` | Nordstern governance tracks: `NS-1b` org applicability (`org/applicability.json`), `NS-5` `horizon_scan` and `actor_envelope`. |
-| `O2`, `O5`, `O9`, `O21`–`O34` | `nexus_v2`, `nexus_iac` | `nexus_v2/REPORT.md`, `nexus_iac/docs/SPEC.md` | Architecture decisions (`O2` no external workflow engine, `O5` consent Hold, `O9` zero SMT waivers, `O21`–`O34` kernel contracts). |
+| `NS-1b`, `NS-5` | `nexus-enterprise`, `nexus-normen` | `nexus-normen/SPEC.md:141, 299`, `nexus-enterprise/TESTING.md`, `SPEC.md` | Nordstern governance tracks: `NS-1b` org applicability (`org/applicability.json`), `NS-5` `horizon_scan` and `actor_envelope`. |
+| `O2`, `O5`, `O9`, `O21`–`O34` | `nexus_v2`, `nexus_iac` | `nexus_v2/REPORT.md`, `nexus_iac/docs/SPEC.md` | Architecture decisions (`O2` no external workflow engine, `O5` consent Hold, `O9` zero SMT waivers, `O27` limit meet & term cap). |
 | `OD-*` (`OD-NG-*`, `OD-NS-*`, `OD-UX-*`) | `nexus-normen`, `nexus-enterprise` | `SPEC.md` §2 | Ratified open-design decisions for normative graph (`NG`), Nordstern (`NS`), and user experience (`UX`). |
 | `PF-01`–`PF-12`, `PF-S9` | `nexus_v2`, `nexus-normen` | Chapter 04 §04.3, `pflichten.rs` | Canonical book identifiers for the twelve `SMT` release obligations plus static Obligation 9 (`nutzung`). |
 | `Rule-1`–`Rule-14` | `nexus-enterprise` | `apps/werkbank/` | `Werkbank` UI design invariants (`Rule-1` zero domain nouns; `Rule-3`/`Rule-9` layout and trace rules; `Rule-12` `proposalUnverified`). |
+| `SF-1`–`SF-9` | `nexus_v2`, `nexus-normen` | `kernel-core/src/authority/org.rs:9–18`, `capability_pack/sod.py:51` | Security findings enforced in org-derived authority: `SF-1`–`SF-5` substitute caps/cascade/transfers, `SF-6` non-delegable Normen roles, `SF-7` constant-shape SoD, `SF-8` recall protection, `SF-9` Tier-0 separation. |
 | `U3`, `U15`, `U18`, `U21`, `U22`, `U26` | `nexus-workspaces` | `docs/host-prerequisites.md`, `SPEC.md` | Host cluster prerequisites (`U3` pod labels, `U15` `Kata` runtime, `U18` upgrade guard, `U21`–`U26` gateway/adapter walls). |
-| `UX-1a`–`UX-6`, `EN5` | `nexus-enterprise`, `nexus-workspaces` | `nexus-enterprise/SPEC.md` §8, `nexus-workspaces/SPEC.md:166, 430` | Surface slices: `UX-1a` isolated origin (`nexus-workspaces`), `UX-2a`/`2b` discovery & intake, `UX-3` `MCP`, `UX-5` CLI, `UX-6` `Meine Zeit`, `EN5` 13 pages. |
+| `UX-1a`–`UX-6`, `EN5` | `nexus-enterprise`, `nexus-workspaces` | `nexus-enterprise/SPEC.md` §8, `nexus-workspaces/SPEC.md:166, 432` | Surface slices: `UX-1a` isolated origin (`nexus-workspaces`), `UX-2a`/`2b` discovery & intake, `UX-3` `MCP`, `UX-5` CLI, `UX-6` `Meine Zeit`, `EN5` 13 pages. |
 | `W1`–`W48` | `nexus-workspaces`, `nexus-normen` | `nexus-workspaces/SPEC.md` | Workspace requirements: `W1` one `Stream` equals one `vCluster`, `W5` host walls / `isolatedConfirmationOrigin`, `W10` hosted-model boundary, `W43`–`W48` board checks. |
 | `Wave 1`–`Wave 4` | `nexus_iac`, `nexus-normen` | `rule-store-rds-db.yaml`, `docs/SPEC.md` | `Argo CD` Sync hook waves (`Wave 1`–`3` `rule_store` DDL/audit) and `Wave 4` live off-host witness cutover. |

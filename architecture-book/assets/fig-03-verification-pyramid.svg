@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 880" width="1140" height="880" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="diagram-title diagram-desc">
   <title id="diagram-title">Figure 03: Seven-Layer Nexus Verification Pyramid</title>
-  <desc id="diagram-desc">Seven-layer Nexus verification pyramid rising from Pure core no_std construction limits, static link guards, dual-solver Z3 and cvc5 SMT obligations, machine-checked Lean 4 and Aeneas proofs, Kani bounded harnesses (44 kernel plus 12 workspace) with 56 killed kernel mutants and 50,000-seed kernel-drt, across the formal proof boundary into Quint/TLC protocol models, fault simulation, and live PostgreSQL 18, Kata, and Playwright Visual E2E mapped strictly to the five book claim levels.</desc>
+  <desc id="diagram-desc">Seven-layer Nexus verification pyramid rising from Pure core no_std construction limits, static link guards, dual-solver Z3 and cvc5 SMT obligations, machine-checked Lean 4 and Aeneas proofs, Kani bounded harnesses (47 kernel plus 15 workspace) with 59 killed kernel mutants and 50,000-seed kernel-drt, across the formal proof boundary into Quint/TLC protocol models, fault simulation, and live PostgreSQL 18, Kata, and Playwright Visual E2E mapped strictly to the five book claim levels.</desc>
 
   <defs>
     <filter id="cardShadow" x="-4%" y="-8%" width="108%" height="124%">
@@ -102,8 +102,8 @@
       <path d="M 232 326 A 8 8 0 0 0 224 334 V 392 A 8 8 0 0 0 232 400 Z" fill="#d97706"/>
       <rect x="224" y="326" width="592" height="74" rx="8" fill="none" stroke="#d97706" stroke-width="1.75"/>
     </g>
-    <text x="524" y="355" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">L5 · Kani (44 + 12 Proofs, 56 Mutants) &amp; 50k DRT</text>
-    <text x="524" y="378" text-anchor="middle" font-size="11.5" fill="#334155">Kani 0.68.0 (44 kernel + 12 workspace; 56 kernel mutants fail) · 50k kernel-drt</text>
+    <text x="524" y="355" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">L5 · Kani (47 + 15 Proofs, 59 Mutants) &amp; 50k DRT</text>
+    <text x="524" y="378" text-anchor="middle" font-size="11.5" fill="#334155">Kani 0.68.0 (47 kernel + 15 workspace; 59 kernel mutants fail) · 50k kernel-drt</text>
 
     <!-- Layer 4: Machine-Checked Lean 4 & Aeneas Proofs -->
     <g filter="url(#cardShadow)">
@@ -112,7 +112,7 @@
       <rect x="211" y="424" width="618" height="74" rx="8" fill="none" stroke="#7c3aed" stroke-width="1.75"/>
     </g>
     <text x="524" y="453" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">L4 · Machine-Checked Lean 4 &amp; Aeneas Proofs</text>
-    <text x="524" y="476" text-anchor="middle" font-size="11.5" fill="#334155">Lean 4 v4.35.0: 812 modell/ + 64 Charon/Aeneas beweis/ theorems · 0 sorry</text>
+    <text x="524" y="476" text-anchor="middle" font-size="11.5" fill="#334155">Lean 4 v4.35.0: 829 modell/ (458 req.) + 64 beweis/ theorems · 0 sorry</text>
 
     <!-- Layer 3: Dual-Solver Z3 + cvc5 SMT Gate -->
     <g filter="url(#cardShadow)">

@@ -216,7 +216,7 @@
       <rect x="852" y="123" width="102" height="22" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/>
       <text x="903" y="138" text-anchor="middle" class="badge-blue">DAG Root · k:</text>
       <text x="682" y="166" class="sub-blue">Universal Kernel · no_std core</text>
-      <text x="682" y="191" class="sub-muted">51 routes · 876 Lean · 44 Kani</text>
+      <text x="682" y="191" class="sub-muted">64 routes · 893 Lean · 47 Kani</text>
     </g>
 
     <!-- Node 2 (Level 2 Left): nexus-workspaces -->
@@ -259,7 +259,7 @@
       <text x="856" y="492" class="box-title">nexus-enterprise</text>
       <rect x="1032" y="475" width="38" height="22" rx="11" fill="#ffffff" stroke="#86efac" stroke-width="1"/>
       <text x="1051" y="490" text-anchor="middle" class="badge-green">ex:</text>
-      <text x="856" y="518" class="sub-green">22 Authored (21 Bound) · 40 Rules</text>
+      <text x="856" y="518" class="sub-green">22/22 Bound · 48 Rule Sets</text>
       <text x="856" y="543" class="sub-muted">Werkbank · BFF · MCP · build</text>
     </g>
 

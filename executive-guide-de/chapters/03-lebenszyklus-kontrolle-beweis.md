@@ -4,7 +4,7 @@
 
 ## Ein Vorgang in fünf Stationen: Vom Auslöser zum Nachweis
 
-Ein Vorgang führt genau eine feste Version einer Fähigkeit aus. Das gilt für alle 21 gebundenen Fähigkeiten aus 22 beschriebenen. Dazu zählen Vertragsfrist, Leistungsanfrage, Arbeitszeit, Arbeitsvertrag und Rechnungsfreigabe. Der zentrale Kern steuert jeden Schritt deterministisch. Gleiche Eingaben, gleiche Regelversion und gleicher Stichtag liefern stets dasselbe Ergebnis.
+Ein Vorgang führt genau eine feste Version einer Fähigkeit aus. Das gilt für alle 22 fest gebundenen Fähigkeiten. Dazu zählen Vertragsfrist, Leistungsanfrage, Arbeitszeit, Arbeitsvertrag, Rechnungsfreigabe und `Regelwerk-Pflege`. Der zentrale Kern steuert jeden Schritt deterministisch. Gleiche Eingaben, gleiche Regelversion und gleicher Stichtag liefern stets dasselbe Ergebnis.
 
 Verfolgen Sie ein konkretes Praxisbeispiel: Eine Kundenvereinbarung erreicht ihre Kündigungsfrist. Der Vorgang `Vertragsfrist` startet auf genau einem von drei gesicherten Wegen. Eine Fachperson startet ihn in der Werkbank (optional auf Basis eines KI-Entwurfs). Alternativ löst der tägliche Zeitplan die Fristenprüfung aus, oder der geschützte Dokumenteneingang übergibt ein Kündigungsschreiben.
 
@@ -41,29 +41,35 @@ Genau diese Steuerung übernimmt das Prüftor (Gate). Es arbeitet deterministisc
 
 Warum fordern Lohn-, Berechtigungs- und Vertragsregeln mehrere unabhängige Prüfungen? Ein einzelner Regelfehler trifft schnell Hunderte Verträge oder Rechnungen zugleich. Deshalb prüft Nexus jede Regelversion vorab mathematisch.
 
-Nexus verwaltet derzeit 40 signierte Regelversionen, davon 10 gesetzliche und 30 betriebliche. Jede Regel gehorcht vier strengen Schichten: Gesetz schlägt Tarif, Tarif schlägt Betrieb und Betrieb schlägt Vertrag.
+Nexus verwaltet derzeit 48 signierte Regelversionen: 10 gesetzliche, 6 tarifliche und 32 betriebliche. Jede Regel gehorcht vier strengen Schichten: Gesetz schlägt Tarif, Tarif schlägt Betrieb und Betrieb schlägt Vertrag.
 
 Vor jeder Freigabe prüfen zwei unabhängige mathematische Regelbeweiser zwölf verbindliche Regelpflichten. Diese Pflichtenprüfung umfasst auch Lückenprüfung und Widerspruchsprüfung. Bleibt ein gültiger Fall ohne Ergebnis, schließt das Prüftor sofort. Ebenso blockiert das Prüftor jede Vertragsregel unterhalb des gesetzlichen Mindestlohns.
 
-Auch Regeländerungen folgen einer strengen Trennung. Im Zielbild steuert die 22. beschriebene Fähigkeit `Regelwerk-Pflege` Änderungen über vier Haltepunkte und trennt Autor, Fachprüfer und Freigeber strikt. Sie besteht heute Offline-Prüfungen und wartet auf ihre Einbindung.
+Auch Regeländerungen folgen einer strengen Trennung. Die fest gebundene Fähigkeit `Regelwerk-Pflege` steuert Änderungen über vier Haltepunkte und trennt Autor, Fachprüfer und Freigeber strikt.
 
-## Haltepunkt, Vier-Augen-Prinzip und menschliche Hoheit
+## Haltepunkt, Vier-Augen-Prinzip und Hardware-Zweitfaktor
 
 Software rechnet exakt, trägt aber keine persönliche Verantwortung. An kritischen Punkten übergibt der Kern die Entscheidung daher an berechtigte Menschen.
 
-Ein Haltepunkt pausiert den Vorgang sauber. Die Werkbank zeigt der zuständigen Person alle Fakten, die gültige Regel und die klare Entscheidungsfrage. Ein KI-Assistent (MCP) und die Kommandozeile (CLI) lesen freigegebene Daten und erstellen Entwürfe. Kritische Freigaben leiten beide Kanäle per Prüflink zwingend an die geschützte, eigenständige Werkbank weiter.
+Ein Haltepunkt pausiert den Vorgang sauber. Die Werkbank lädt den genauen Änderungsumfang direkt aus dem Kern als Originalanzeige. Ein KI-Assistent (MCP) und die Kommandozeile (CLI) lesen freigegebene Daten und erstellen Entwürfe. Kritische Freigaben leiten beide Kanäle per Prüflink zwingend an die geschützte, eigenständige Werkbank weiter. Der Kern prüft eine strenge Kanal-Mauer und lehnt Freigaben außerhalb dieser Erstpartei-Web-Adresse sofort ab.
 
-Bei kritischen Haltepunkten erzwingt der Kern das Vier-Augen-Prinzip. Die auslösende Person bestätigt ihren eigenen Vorgang niemals selbst. Ebenso sperrt der Kern betroffene Personen bei Entscheidungen über eigene Personal- oder Entgeltdaten.
+Bei kritischen Haltepunkten erzwingt der Kern das Vier-Augen-Prinzip auf echten Personenkonten. Die auslösende Person bestätigt ihren eigenen Vorgang niemals selbst. Ebenso sperrt der Kern betroffene Personen bei Entscheidungen über eigene Personal- oder Entgeltdaten.
 
-Ein Beispiel aus dem Finanzbereich zeigt diese Wirkung: Eine Sachbearbeiterin startet eine Rechnungsfreigabe der Risikoklasse 2. Der Kern öffnet den Haltepunkt und blendet ihn für sie direkt aus. Erst eine zweite, unabhängige Führungskraft bestätigt die Zahlung in der Werkbank.
+Fünf Schutzregeln sichern jede Haltepunkt-Bestätigung gegen Fehler und Täuschung:
+
+- **Originalanzeige direkt aus dem Kern:** Die Werkbank zeigt exakt die signierte Inhalts-Prüfsumme des Kerns, niemals umformulierte Zwischentexte.
+- **Hardware-Zweitfaktor mit Benutzerprüfung:** Kritische Bestätigungen fordern eine kryptografische Sicherheits-Signatur mit echter Benutzerprüfung am Sicherheitsschlüssel oder per Biometrie.
+- **Neutrale Voreinstellung:** Kein Formular markiert eine Zustimmung vorab. Menschen treffen jede Wahl bewusst selbst.
+- **Pflichtbegründung bei Ablehnung oder Nacharbeit:** Lehnt eine Prüfperson ab oder fordert Nacharbeit an, verlangt das System eine schriftliche Begründung.
+- **Gesicherte Schlüssel-Registrierung:** Ein neuer Sicherheitsschlüssel verlangt Besitz-Nachweis und eine Zwei-Personen-Freigabe aus derselben Einheit.
+
+Ein Beispiel aus dem Finanzbereich zeigt diese Wirkung: Eine Sachbearbeiterin startet eine Rechnungsfreigabe der Risikoklasse 2. Der Kern öffnet den Haltepunkt und blendet ihn für sie direkt aus. Eine zweite, unabhängige Führungskraft prüft die Kern-Originalanzeige und bestätigt die Zahlung per Hardware-Zweitfaktor.
 
 Die drei Betriebsmodi sichern diese menschliche Hoheit zusätzlich ab:
 
 - **Betriebsmodus A:** Ein KI-Modell schlägt vor. Eine berechtigte Person bestätigt zwingend am Haltepunkt.
 - **Betriebsmodus B (Zielbild, noch nicht freigegeben):** Ein geprüftes KI-Modell übernimmt später enge Routine-Entscheidungen innerhalb kalibrierter Vertrauensgrenzen.
-- **Betriebsmodus C:** Der Kern führt alle 21 gebundenen Fähigkeiten ohne KI aus. Bei Störungen wechselt er automatisch hierher.
-
-Phase 1 der Werkbank bestätigt Haltepunkte über eine geschützte `Freigabe-Kennung` ohne zweiten Bestätigungsfaktor. Der stärkere Hardware-Zweitfaktor besteht alle Kerntests und folgt nach Phase 1.
+- **Betriebsmodus C:** Der Kern führt alle 22 gebundenen Fähigkeiten ohne KI aus. Bei Störungen wechselt er automatisch hierher.
 
 ## Zwei Zeitachsen: Fachliche Gültigkeit und sichere Prüfzeit
 
@@ -98,15 +104,14 @@ Der Kern verkettet jeden Protokolleintrag kryptografisch mit seinem Vorgänger. 
 
 Für dieses Kapitel sind folgende offene Ausbaustufen besonders wichtig (Gesamtübersicht in der [Einführung](../README.md)):
 
-- **Externer Zeuge:** Die Prüfsoftware besteht Offline-Prüfungen und wartet auf ihren Live-Betrieb im getrennten Prüfkonto.
-- **Zweiter Bestätigungsfaktor:** Phase 1 nutzt die `Freigabe-Kennung`. Der Hardware-Zweitfaktor besteht Kerntests und folgt nach Phase 1.
-- **Strukturierte Haltepunkt-Formulare:** Der Kern unterstützt typisierte Antwort-Entwürfe ohne Protokoll-Klartext. Die Werkbank-Anbindung folgt im nächsten Ausbauschritt.
-- **Normen-Linse und `Regelwerk-Pflege`:** Beide Bausteine bestehen Offline-Prüfungen und warten auf den modularen Ausbau.
+- **Externer Zeuge:** Die Prüfsoftware rechnet Prüfpunkte und pseudonyme Rechte-Ketten offline nach und wartet auf den Live-Betrieb im getrennten Prüfkonto.
+- **Live-Cloud-Prüfungen:** Hardware-Zweitfaktor, Originalanzeige und Live-Berechtigungsspeicher bestehen lokale Tests und warten auf den nächsten Cloud-Probelauf.
+- **Einzelne Formular-Anbindungen:** Offene typisierte Entwurfs-Pfade zwischen Kern und Werkbank folgen im laufenden Ausbau.
 
 ## Kernaussagen für die Praxis
 
 - **Führen Sie kritische Abläufe durch das Prüftor:** Der Kern prüft Befugnisse, Regeln und Risikoklassen vollständig ohne KI.
-- **Erzwingen Sie das Vier-Augen-Prinzip konsequent:** Verhindern Sie Selbstfreigaben bei Rechnungen, Arbeitsverträgen, Mindestlohn und Zugriffsrechten.
+- **Erzwingen Sie Vier-Augen-Prinzip und Hardware-Zweitfaktor:** Verhindern Sie Selbstfreigaben durch echte Personenbindung, Kern-Originalanzeige, neutrale Vorgaben und Pflichtbegründung.
 - **Trennen Sie Stichtag und Sicherheits-Zeitachse strikt:** Rechnen Sie fachlich am Stichtag und verhindern Sie jedes Rückdatieren von Freigaben.
 - **Trennen Sie Beweis und Klartext-Daten:** Schützen Sie Artikel-9-Personaldaten im Bestand und beweisen Sie Entscheidungen per Prüfsumme.
-- **Planen Sie offene Ausbaustufen ehrlich ein:** Der Hardware-Zweitfaktor folgt nach Phase 1, während Zeuge, `Normen-Linse` und `Regelwerk-Pflege` im Ausbau folgen.
+- **Planen Sie offene Ausbaustufen ehrlich ein:** Der externe Zeuge und Live-Cloud-Prüfungen stehen vor dem Produktivstart noch aus.

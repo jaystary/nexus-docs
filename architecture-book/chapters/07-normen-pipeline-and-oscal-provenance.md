@@ -28,7 +28,7 @@ Five weak patterns break under this hierarchy:
 
 *Figure 08: Five-Stage `nexus-normen` Pipeline, Zero-Egress Boundary, and Fleet Impact.*
 
-Figure 08 traces all five stages from intake to release. Stage 1 parses files under `seccomp-bpf` (Linux syscall filter) confinement with `HIGH-16`–`HIGH-19` and template gates. Stage 2 binds dual-axis `OSCAL` (control catalog schema) 1.2.3, Ed25519 `DSSE` (signing envelope), `SCITT` (transparency receipt spec) receipts, and Art. 17 keys. Stage 3 checks closures, temporal grids, `Pflichten` (release verifier), cohorts, and fleet impact. Stage 4 writes `PG18` over TLS 1.3, and Stage 5 declares governance (`capability_pack`, unbound worker crate).
+Figure 08 traces all five stages from intake to release. Stage 1 parses files under `seccomp-bpf` (Linux syscall filter) confinement with `HIGH-16`–`HIGH-19` and template gates. Stage 2 binds dual-axis `OSCAL` (control catalog schema) 1.2.3, Ed25519 `DSSE` (signing envelope), `SCITT` (transparency receipt spec) receipts, and Art. 17 keys. Stage 3 checks closures, temporal grids, `Pflichten` (release verifier), cohorts, and fleet impact. Stage 4 writes `PG18` over TLS 1.3, and Stage 5 runs bound `Regelwerk-Pflege` governance (`normen-api`, `normen-intake`, `normen-seed`).
 
 Stages 1 through 3 run offline for three reasons. Tariffs, drafts, and contracts hold `vertraulich` or Art. 9 `besonders` data forbidding external APIs. Zero egress blocks remote XML entities, schema fetches, and PDF exfiltration. Offline compilation guarantees byte-identical replay in `Mode C` (AI-free deterministic mode).
 
@@ -44,7 +44,7 @@ Stages 1 through 3 run offline for three reasons. Tariffs, drafts, and contracts
 | `Store 2` (compiled runtime) | Signed `Regelwerk` bundles (`kernel-node`) | Full signed closures in `kernel-core`; zero RLS views. |
 | `Store 3` (customer contracts) | 10 `vertrag.*` tables hosted in the `rule_store` DB (plus `enterprise` DB) | Bitemporal stamps under `BINDING_V2` (transaction binding seal) `FORCE RLS`. |
 
-Ten closed Draft 2020-12 JSON Schemas in `schemas/` lock stage handoffs (`additionalProperties: false`, zero external `$ref`). Stage 1–2 schemas lock `normative-ast/v1`, `nexus-template-delta/v1` (21 hold codes), `nexus-oscal-leaf-bundle/v1`, `oscal-rebase-pins/v1`, and `decision-lineage-proof/v1`. Stage 3 schemas lock `rule-set`, `scope-spec`, `capability-closure`, `proof-cache-entry`, and `nexus-envelope-proof/v1`. Compiled values use exact integers within `±2^53` in canonical `RFC 8785` (`JCS`, canonical JSON) with zero floats.
+Eleven closed Draft 2020-12 JSON Schemas in `schemas/` lock stage handoffs (`additionalProperties: false`, zero external `$ref`). Stage 1–2 schemas lock `normative-ast/v1`, `nexus-template-delta/v1` (21 hold codes), `nexus-oscal-leaf-bundle/v1`, `oscal-rebase-pins/v1`, `decision-lineage-proof/v1`, and `normen-api.openapi.yaml` (`30` paths). Stage 3 schemas lock `rule-set`, `scope-spec`, `capability-closure`, `proof-cache-entry`, and `nexus-envelope-proof/v1`. Compiled values use exact integers within `±2^53` in canonical `RFC 8785` (`JCS`, canonical JSON) with zero floats.
 
 ### `Hybrid Binding` for Day-0 Pinning and Zero-Churn Updates
 
@@ -148,7 +148,7 @@ Stage 3 checks closures, temporal continuity, cross-layer soundness, and fleet i
 
 ### Dual-Solver `Pflichten`, `CEGAR`, Proof Cache, and Ambiguity Defense
 
-`compiler/smt_runner.py` invokes pinned `linux/x86_64` `nexus_v2@79cb9253` `decl` and `pflichten` binaries with `Z3` (`5.4.1`, `rlimit = 100,000,000`) and `cvc5` (`1.4.2`, `--rlimit-per = 2,000,000`, `120 s`). This snapshot creates open skew against pinned `nexus_v2@4b87c62` ([Appendix B.5](appendix-b-reference-matrix.md#b5-pinned-toolchain-solver-container-and-commit-pin-ledger), [Appendix B.6](appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries)). Releases require `evidenz.pflichten.offen == 0` with zero waivers (`O9`) across twelve `SMT` (constraint solver) obligations (`PF-01`–`PF-12`) plus static `PF-S9` (`nutzung`, Chapter 04 §04.3):
+`compiler/smt_runner.py` invokes pinned `linux/x86_64` `nexus_v2@79cb9253` `decl` and `pflichten` binaries with `Z3` (`5.4.1`, `rlimit = 100,000,000`) and `cvc5` (`1.4.2`, `--rlimit-per = 2,000,000`, `120 s`). This snapshot creates open skew against `nexus_v2@0e625a6` ([Appendix B.5](appendix-b-reference-matrix.md#b5-pinned-toolchain-solver-container-and-commit-pin-ledger), [Appendix B.6](appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries)). Releases require `evidenz.pflichten.offen == 0` with zero waivers (`O9`) across twelve `SMT` (constraint solver) obligations (`PF-01`–`PF-12`) plus static `PF-S9` (`nutzung`, Chapter 04 §04.3):
 
 | Polarity | `erfuellt` | `verletzt` | `offen` (Fail-Closed Block) |
 |---|---|---|---|
@@ -157,7 +157,7 @@ Stage 3 checks closures, temporal continuity, cross-layer soundness, and fleet i
 
 Dual-solver `both_sat` non-vacuity checks precede every `unsat` acceptance. Coupled pipelines escalate through three-step `CEGAR` (counterexample loop: box/enum to `RelPost_P` to coupled diamond `k <= 4`, `<= 150` rules). `compiler/proof_cache.py` (`OD-NG-06`) caches proof-cache Levels 1–3 by `RFC 8785` SHA-256 digests bound to `solverEnvSha256` and `revocationEpoch`, while `envelope_prover.py` adds Level 4 (`nexus-envelope-proof/v1`). Authoritative hits require 2-of-2 Ed25519 `DSSE` signatures from distinct CI runners, teams, and accounts. Misses spawn fresh solvers.
 
-`compiler/disagreement_probe.py` blocks LLM hallucination across two decompositions (`MAX_CLASSES = 5`; `OVERFLOW_REDRAFT` at `>= 6`) with clean-stack `greedy_prime_implicant_drop` scenario cards. Before `CEL` (rule expression language) diffs unlock, `compiler/vignettes.py` splits blind vignettes into 2/3 calibration and 1/3 nonce-sealed 1-shot holdout in an HMAC `HoldoutStateStore`. Any holdout mismatch terminates auto-synthesis permanently for that scope, adds a second Hold 3 signer, and routes drafting to `menschlicher-entwurf-hold` (`regelwerk_pflege.py:1358–1366`).
+`compiler/disagreement_probe.py` blocks LLM hallucination across two decompositions (`MAX_CLASSES = 5`; `OVERFLOW_REDRAFT` at `>= 6`) with clean-stack `greedy_prime_implicant_drop` scenario cards. Before `CEL` (rule expression language) diffs unlock, `compiler/vignettes.py` splits blind vignettes into 2/3 calibration and 1/3 nonce-sealed 1-shot holdout in an HMAC `HoldoutStateStore` (`regelwerk_pflege.py:1359–1368`). Any holdout mismatch terminates auto-synthesis permanently for that scope, adds a second Hold 3 signer, and routes drafting to `menschlicher-entwurf-hold` (`regelwerk_pflege.py:1342`).
 
 ### Parametric Cohort Envelopes, 7-Class Rebase, and Reverse Fleet Impact
 
@@ -190,13 +190,13 @@ Every `nexus-normen` gate fails closed with explicit codes.
 | `O9`/`OD-NG-14` | `smt_runner.py`, `envelope_prover.py` | Blocks release on `offen > 0`, nonlinear math, or `< 2` `DSSE`s. |
 | Fleet soundness | `fleet_impact.py`, `template_queries.py` | Differential oracle tests `sql_impact_set >= kernel_violator_set` (`0` false negatives). |
 
-Four CI jobs run `283` Python tests (`225` unit, `1` E2E, `34` `PG18`, `19` `SMT`, `4` parity) and `12` Rust tests across `52/52` corpus files. Parked designs stay outside production: zkVM (`OD-NG-07`), `zkSoDProof`, BBS+, `SMT-256`, and Store-1 DBSP (`OD-NS-06`). `ML-DSA-44` checks FIPS 204 framing pending an admitted wheel, and `gate_batch_prover` awaits `OD-NS-08` throttling.
+CI jobs run `417` Python tests (`339` unit, `1` 6-category E2E, `PG18`, `SMT`, and parity suites) and `14` Rust tests across `52/52` corpus files. Parked designs stay outside production: zkVM (`OD-NG-07`), `zkSoDProof`, BBS+, `SMT-256`, and Store-1 DBSP (`OD-NS-06`). `ML-DSA-44` carries framing only (fails closed pending an admitted wheel), and `gate_batch_prover` awaits `OD-NS-08` throttling.
 
 ### Connections to Neighboring Tiers and Repositories
 
-- **Stages 4–5 (Chapter 08):** `normen-ingest` writes `BINDING_V2` rows over TLS 1.3 into the 28-table `PG18` `rule_store` database (8 Store-1 tables enforce `evaluation_source = false`). Stage 5 (`Regelwerk-Pflege`) stays declared in `capability_pack` with an unbound worker crate. Its Python pack enforces four Holds, three-way `Vier-Augen` (`author != signer != approver`), `isolatedConfirmationOrigin: true`, `Tarifvorrang` (collective precedence), and add-only meta-governance.
-- **`nexus_v2`:** `nexus-normen` calls pinned `decl`/`pflichten` (`79cb9253`) and matches `rule-set.schema.json`, `BINDING_V2`, `RFC 6962` hashing, and `SCITT` without forking `kernel-core` or `Lean 4`.
-- **`nexus-enterprise`:** `nexus-normen` shares `rule-set.schema.json`, `OSCAL` 1.2.3, and `DSSE` across 40 rule sets, `generator/herkunft`, `Werkbank` (enterprise web app) `Normen-Linse` (effective norm lens), `intake-broker`/`dokument-leser`, and `NS-5`.
+- **Stages 4–5 (Chapter 08):** `normen-ingest` writes `BINDING_V2` rows over TLS 1.3 into the 28-table `PG18` `rule_store` database (8 Store-1 tables enforce `evaluation_source = false`). `normen-api` (`30` OpenAPI paths), `normen-intake`, `normen-seed`, and `charts/normen` (`0.1.0`) run live governance. They enforce `e_auth` HTTP/2 `SPIFFE` `mTLS` binding, `SF-6` non-delegable roles, Hold 2b blindness, and `Tarifvorrang` redaction.
+- **`nexus_v2`:** `nexus-normen` calls pinned `decl`/`pflichten` (`79cb9253`), binds `normen-api` live to `/v1/authority/directory` (`X-Nexus-Min-Epoch`/`X-Nexus-Auth-Epoch`), and matches `rule-set.schema.json`, `BINDING_V2`, `RFC 6962`, and `SCITT` without forking `kernel-core`.
+- **`nexus-enterprise`:** `nexus-normen` shares `rule-set.schema.json`, `OSCAL` 1.2.3, and `DSSE` across 48 rule sets and `generator/herkunft`. It also integrates with bound `regelwerk-pflege`, `Werkbank` (enterprise web app) `Normen-Linse` (effective norm lens), `intake-broker`, `dokument-leser`, and `NS-5`.
 - **`nexus-workspaces` and `nexus_iac`:** Drafting runs in `sandboxed` `Kata` (micro-VM runtime) Streams (`synth-normal` uses hosted models under `W10`; `synth-vertraulich` runs zero hosted models under `W10`). `nexus_iac` provisions `rule_store`, `PgBouncer` (PG18 connection pooler), `S3 WORM`, and hardware keys.
 
 ---

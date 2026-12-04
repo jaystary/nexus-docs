@@ -1,10 +1,10 @@
 # Kapitel 05: Gesetze, Tarife und Betriebsvereinbarungen sicher steuern (Normen)
 
-> **Das Wichtigste in 30 Sekunden:** Nexus überführt neue Gesetze, Tarifverträge und Betriebsvereinbarungen im Zielbild über vier menschliche Haltepunkte in geprüfte, signierte Regelwerke. Die Normen-Linse und der Fristen-Horizont zeigen betroffene Standorte und Verträge ohne Datenverrat. Verbindliche Entscheidungen im Tagesgeschäft trifft stets allein der Kern aus vollständig signierten Regelpaketen.
+> **Das Wichtigste in 30 Sekunden:** Nexus überführt neue Gesetze, Tarifverträge und Betriebsvereinbarungen über die gebundene `Regelwerk-Pflege` und vier menschliche Haltepunkte in signierte Regelwerke. Der Normendienst prüft Befugnisse live gegen den Kern und sperrt vertretene Rollen für Regel-Freigaben. Verbindliche Entscheidungen im Tagesgeschäft trifft stets allein der Kern aus vollständig signierten Regelpaketen.
 
-## Ausbaustand vorab: Zielbild der Normen-Steuerung (heute offline geprüft)
+## Ausbaustand vorab: Gebundene Normen-Steuerung und Live-Abgleich
 
-Dieses Kapitel trennt geprüften Bestand klar vom laufenden Ausbau (Stand `2026-11-29`). Alle 40 signierten Regelversionen (10 gesetzliche, 30 betriebliche) und die doppelte mathematische Pflichtenprüfung bestehen heute alle Prüfungen. Die 22. Fähigkeit `Regelwerk-Pflege`, die Einlese-Dienste, die Live-Anbindung der `Normen-Linse` und die Drosselung verdeckter Fristensignale bilden das Zielbild. Diese Bausteine laufen heute ausschließlich in Offline-Tests.
+Dieses Kapitel trennt geprüften Bestand klar vom offenen Cloud-Betrieb (Stand `2026-12-04`). Alle 48 signierten Regelversionen (10 gesetzliche, 6 tarifliche, 32 betriebliche), die gebundene Fähigkeit `Regelwerk-Pflege` und der Live-Normendienst bestehen alle lokalen und Datenbank-Prüfungen. Die Drosselung verdeckter Fristensignale und der Live-Cloud-Probelauf stehen vor dem Produktivstart noch aus.
 
 ## Warum laufende Regeländerungen Unternehmen ausbremsen
 
@@ -12,22 +12,22 @@ Gesetze, Tarifverträge und Betriebsvereinbarungen ändern sich laufend nach eig
 
 Herkömmliche Dokumentenordner, Tabellen und ungeprüfte KI-Suchsysteme scheitern an dieser Dynamik. Manuelle Listen übersehen widersprüchliche Stichtage. Eine Textsuche ohne Regellogik ignoriert den Vorrang zwischen Gesetz, Tarif und Vertrag und gefährdet vertrauliche Klauseln.
 
-Nexus ordnet jede Vorgabe eindeutig in vier strenge Schichten ein. Das Gesetz steht oben und verbietet jede Abweichung nach unten. Darunter gelten der Reihe nach Tarif, Betrieb und Vertrag. Heute verwaltet Nexus 40 signierte Regelversionen (Stand `2026-11-29`). Davon sind 10 gesetzliche Regelversionen, etwa zu Mindestlohn und Arbeitszeit. Weitere 30 sind betriebliche Regelversionen, darunter Regeln für Rechnungsfreigabe und Vertragsfristen. Alle verbindlichen Begriffe erklärt das [Fach-Glossar](anhang-glossar.md).
+Nexus ordnet jede Vorgabe eindeutig in vier strenge Schichten ein. Das Gesetz steht oben und verbietet jede Abweichung nach unten. Darunter gelten der Reihe nach Tarif, Betrieb und Vertrag. Heute verwaltet Nexus 48 signierte Regelversionen (Stand `2026-12-04`). Davon sind 10 gesetzliche, 6 tarifliche und 32 betriebliche Regelversionen. Alle verbindlichen Begriffe erklärt das [Fach-Glossar](anhang-glossar.md).
 
 ## Vier menschliche Kontrollstufen: Vom PDF-Dokument zur aktiven Regel
 
-Im Zielbild der `Regelwerk-Pflege` aktiviert weder ein KI-Assistent (MCP) noch eine einzelne Person eine neue Regel allein. Die 22. Fähigkeit `Regelwerk-Pflege` steuert jede Änderung über vier Haltepunkte (Hold). Nexus erzwingt eine strenge Drei-Rollen-Trennung über die Freigabekette: **Autor** (Stufe 1), **Fachprüfer** (Stufe 3) und **Freigeber** (Stufe 4) sind stets drei verschiedene Personen. In Stufe 2 erstellt eine unabhängige Entwurfs-Fachperson den Regelentwurf und durchläuft Doppelbeweis sowie blinde Stichprobe. Bei mitbestimmungspflichtigen Betriebsvereinbarungen verlangt Nexus in Stufe 3 zusätzlich die verbindliche Gegenzeichnung des Betriebsrats.
+In der fest gebundenen `Regelwerk-Pflege` aktiviert weder ein KI-Assistent (MCP) noch eine einzelne Person eine neue Regel allein. Vier Haltepunkte (Hold) trennen **Autor** (Stufe 1), **Fachprüfer** (Stufe 3) und **Freigeber** (Stufe 4) strikt auf drei verschiedene Personen. In Stufe 2 erstellt eine unabhängige Entwurfs-Fachperson den Regelentwurf und durchläuft Doppelbeweis sowie blinde Stichprobe. Der Normendienst prüft jede Rolle live gegen den Kern und sperrt vorübergehende Vertretungen für Regel-Freigaben. Bei mitbestimmungspflichtigen Betriebsvereinbarungen verlangt Nexus in Stufe 3 zusätzlich die verbindliche Gegenzeichnung des Betriebsrats.
 
 ![Abbildung 4: Vom neuen Gesetz zur aktiven Regel — vier menschliche Kontrollstufen mit strenger Rollentrennung.](../assets/fig-04-normen-vier-haltepunkte.svg)
 
-Abbildung 4 zeigt das Zielbild vom neuen PDF-Dokument bis zur aktiven Regel im Kern. Vier menschliche Kontrollstufen trennen Umfangsprüfung, Entwurf, fachliche Prüfung und finale Freigabe strikt nach Rollen. Jeder Haltepunkt sichert sein Ergebnis kryptografisch und blockiert Abkürzungen über den sicheren Stopp (Fail-Closed).
+Abbildung 4 zeigt den Weg vom neuen PDF-Dokument bis zur aktiven Regel im Kern. Vier menschliche Kontrollstufen trennen Umfangsprüfung, Entwurf, fachliche Prüfung und finale Freigabe strikt nach Rollen. Jeder Haltepunkt sichert sein Ergebnis kryptografisch und blockiert Abkürzungen über den sicheren Stopp (Fail-Closed).
 
 | Kontrollstufe | Verantwortliche Rolle | Verbindliche Prüfung |
 |---|---|---|
-| **Stufe 1 (Haltepunkt 1)** | Autor (Regelautor, Tarifabteilung oder Regelwerksverantwortung) | Prüft Offline-Einlesen, fängt versteckten Text ab und signiert den Geltungsbereich. |
-| **Stufe 2 (Haltepunkt 2)** | Unabhängige Entwurfs-Fachperson | Entwirft Regeln, besteht den Doppelbeweis und die blinde Stichprobe innerhalb von Haltepunkt 2. |
+| **Stufe 1 (Haltepunkt 1)** | Autor (Regelautor, Tarifabteilung, Regelwerk-Steuerung oder Verantwortung) | Prüft Offline-Einlesen, fängt versteckten Text ab und signiert den Geltungsbereich. |
+| **Stufe 2 (Haltepunkt 2)** | Unabhängige Entwurfs-Fachperson | Entwirft Regeln, besteht Doppelbeweis sowie blinde Stichprobe mit eingefrorenem Entwurf (Haltepunkt-2b-Blindheit). |
 | **Stufe 3 (Haltepunkt 3)** | Fachprüfer (plus Betriebsrat bei Betriebsvereinbarungen) | Prüft Originalstelle, Nachweis und Regeländerung in der Drei-Spalten-Ansicht und unterzeichnet die Freigabe. |
-| **Stufe 4 (Haltepunkt 4)** | Freigeber (Geschäftsführung oder Betriebsleitung) | Bestätigt die Aktivierung nach dem Vier-Augen-Prinzip ausschließlich in der Werkbank. |
+| **Stufe 4 (Haltepunkt 4)** | Freigeber (Geschäftsführung oder Betriebsleitung) | Bestätigt die Aktivierung nach dem Vier-Augen-Prinzip per Hardware-Zweitfaktor in der Werkbank. |
 
 ### Stufe 1: Dokument ohne Internet-Abfluss einlesen (Haltepunkt 1)
 
@@ -59,7 +59,9 @@ Die Bestätigung gelingt ausschließlich in der geschützten Werkbank auf eigene
 
 ## Normen-Linse und Fristen-Horizont: Klarheit ohne Datenverrat
 
-Nach der Freigabe brauchen Fachbereiche sofortige Orientierung für Standorte und Verträge. Die `Normen-Linse` bietet diese geschützte Lese-Ansicht in der Werkbank. Product Owner, Personal- oder Rechtsabteilung wählen Standort, Vertrag und Stichtag aus. Die Ansicht zeigt alle wirksamen Regeln aus den 40 signierten Regelversionen.
+Nach der Freigabe brauchen Fachbereiche sofortige Orientierung für Standorte und Verträge. Die `Normen-Linse` bietet diese geschützte Lese-Ansicht in der Werkbank. Product Owner, Personal- oder Rechtsabteilung wählen Standort, Vertrag und Stichtag aus. Die Ansicht zeigt alle wirksamen Regeln aus den 48 signierten Regelversionen über den Live-Normendienst.
+
+Der Normendienst fragt aktuelle Berechtigungen direkt vom Kern ab und prüft den fortlaufenden Berechtigungsstand bei jeder Anfrage. Fällt der Kern aus oder meldet ein System einen älteren Stand, stoppt der Normendienst sofort (Fail-Closed). Zudem verbietet Nexus für zentrale Regel-Rollen jede Ausübung über befristete Vertretungen und prüft Rollentrennung über feste und vorübergehende Rollen gemeinsam.
 
 Große Vertragsbestände bündelt Nexus in 12 bis 200 Vertragsgruppen statt in zehntausenden Einzelprüfungen. Bei Standortwechsel oder Tarifänderung ordnet Nexus die betroffene Gruppe neu zu. Verträge mit Besitzstand behalten ihre Regelversion ganz ohne massenhaftes Umschreiben.
 
@@ -91,18 +93,16 @@ Deshalb lädt der Kern für das Tagesgeschäft stets vollständige, ungefilterte
 
 ## Ehrlicher Ausbaustand und Praxisschritte für den Start
 
-Nexus trennt geprüfte Fähigkeiten transparent von offenen Ausbaustufen (Stand `2026-11-29`). Im geprüften Kern laufen 21 gebundene Fähigkeiten aus 22 beschriebenen über alle 40 signierten Regelversionen (10 gesetzliche, 30 betriebliche). Die Betriebsmodi A und C sowie das Prüftor für Risikoklassen 0 bis 3 bestehen alle Tests. Betriebsmodus B bleibt ein Zielbild.
+Nexus trennt geprüfte Fähigkeiten transparent von offenen Ausbaustufen (Stand `2026-12-04`). Im geprüften Kern laufen alle 22 gebundenen Fähigkeiten inklusive `Regelwerk-Pflege` über alle 48 signierten Regelversionen (10 gesetzliche, 6 tarifliche, 32 betriebliche). Die Betriebsmodi A und C, der Live-Normendienst, der Hardware-Zweitfaktor sowie das Prüftor für Risikoklassen 0 bis 3 bestehen alle Tests. Betriebsmodus B bleibt ein Zielbild.
 
 Für dieses Kapitel sind folgende offene Ausbaustufen wesentlich (Gesamtübersicht in der [Einführung](../README.md)):
 
-- **Einbindung der `Regelwerk-Pflege`:** Die 22. Fähigkeit besteht alle Offline-Prüfungen für die vier Haltepunkte und wartet auf ihre Einbindung im modularen Ausbau.
-- **Live-Anbindung der `Normen-Linse`:** Die Werkbank zeigt heute eine Vorschau, bis der optionale `Regelspeicher` live anbindet.
-- **Hardware-Zweitfaktor nach Phase 1:** Heute bestätigt die Werkbank Haltepunkte über persönliche Sitzung und `Freigabe-Kennung`.
-- **Produktive Warnzustellung:** Die Live-Drosselung verdeckter Signale und das automatische Warnpostfach folgen im modularen Ausbau.
+- **Cloud-Live-Betrieb des Normendienstes:** `Regelwerk-Pflege`, `Normen-Linse` und der Live-Berechtigungsabgleich bestehen alle lokalen und Datenbank-Tests und warten auf den Live-Cloud-Probelauf.
+- **Produktive Warnzustellung:** Die Live-Drosselung verdeckter Signale beim Fristen-Horizont folgt vor dem Produktivstart.
 
 Bereiten Sie den sicheren Normen-Betrieb mit vier klaren Schritten vor:
 
-1. Legen Sie pro Regelwerk drei getrennte Rollen fest: Autor, Fachprüfer und Freigeber.
+1. Legen Sie pro Regelwerk drei getrennte, nicht vertretbare Rollen fest: Autor, Fachprüfer und Freigeber.
 2. Markieren Sie mitbestimmungspflichtige Betriebsvereinbarungen verbindlich für die Gegenzeichnung des Betriebsrats in Stufe 3.
 3. Prüfen Sie Frühwarnungen des Fristen-Horizonts ab `T-30` gemeinsam mit Fachbereich, Recht und Personalabteilung.
 4. Trennen Sie vertrauliche Tarif- und Vertragsdokumente konsequent von externen KI-Chat-Werkzeugen.
@@ -110,7 +110,7 @@ Bereiten Sie den sicheren Normen-Betrieb mit vier klaren Schritten vor:
 ## Kernaussagen für die Praxis
 
 - **Vier Schichten schaffen Klarheit:** Das Gesetz schlägt Tarif, Tarif schlägt Betrieb und Betrieb schlägt den Vertrag ohne Ausnahmen.
-- **Vier Haltepunkte erzwingen Kontrolle:** Autor, Fachprüfer, Freigeber und der Betriebsrat bei Betriebsvereinbarungen prüfen im Zielbild jedes Regelwerk vorab.
-- **Offline-Einlesen und Doppelbeweis schützen:** Versteckter Text, Personendaten, Regellücken und Widersprüche stoppen fehlerhafte Entwürfe automatisch.
-- **Normen-Linse und Fristen-Horizont wahren Vertraulichkeit:** Teams erkennen betroffene Standorte und Stichtage (`T-30`, `T-7`, `T-0`) ohne Datenverrat.
+- **Vier Haltepunkte erzwingen Kontrolle:** Autor, Fachprüfer, Freigeber und der Betriebsrat bei Betriebsvereinbarungen prüfen jedes Regelwerk ohne Vertretungs-Abkürzungen.
+- **Offline-Einlesen und Doppelbeweis schützen:** Versteckter Text, Personendaten, Regellücken, Haltepunkt-2b-Blindheit und Widersprüche stoppen fehlerhafte Entwürfe automatisch.
+- **Normen-Linse und Fristen-Horizont wahren Vertraulichkeit:** Der Live-Normendienst prüft Rechte direkt gegen den Kern und schützt Tarifgrenzen ohne Datenverrat.
 - **Sicherheitsmauer schützt das Tagesgeschäft:** `Normen-Linse` und `Regelspeicher` dienen der Orientierung, während allein der Kern aus signierten Regelpaketen verbindlich entscheidet.

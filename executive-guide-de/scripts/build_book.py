@@ -116,16 +116,16 @@ def get_book_specs() -> List[DocSpec]:
             filename="07-datenschutz-trennung-reifegrad.md",
             path=CHAPTERS_DIR / "07-datenschutz-trennung-reifegrad.md",
             kind="chapter",
-            part_label="Teil III · Datenschutz, Reifegrad & Praxisleitfaden",
-            short_label="07 · Datenschutz, Trennung & Reifegrad",
-            running_title="Kapitel 07 · Datenschutz, Bereichstrennung und Reifegrad",
+            part_label="Teil III · Datenschutz, Berechtigungskonzept & Praxisleitfaden",
+            short_label="07 · Datenschutz, Rechte & Reifegrad",
+            running_title="Kapitel 07 · Datenschutz, Berechtigungskonzept und Reifegrad",
         ),
         DocSpec(
             doc_id="ch-08",
             filename="08-praxisleitfaden-po-und-fuehrung.md",
             path=CHAPTERS_DIR / "08-praxisleitfaden-po-und-fuehrung.md",
             kind="chapter",
-            part_label="Teil III · Datenschutz, Reifegrad & Praxisleitfaden",
+            part_label="Teil III · Datenschutz, Berechtigungskonzept & Praxisleitfaden",
             short_label="08 · Praxisleitfaden PO & Führung",
             running_title="Kapitel 08 · Praxisleitfaden für Product Owner und Geschäftsführung",
         ),
@@ -566,7 +566,7 @@ def build_named_page_css(specs: List[DocSpec]) -> str:
       margin-bottom: 5pt;
     }}
     @bottom-left {{
-      content: "Geprüfter Stand 2026-11-29  ·  Kontrolliertes Fachdeutsch";
+      content: "Geprüfter Stand 2026-12-04  ·  Kontrolliertes Fachdeutsch";
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-size: 7pt;
       color: #64748b;
@@ -597,7 +597,7 @@ def build_cover_html(total_words: int, figure_count: int) -> str:
   <div class="cover-top-section">
     <div class="cover-top-bar">
       <span class="cover-eyebrow">PRAXISLEITFADEN · PRODUCT OWNER, FACHBEREICHE &amp; GESCHÄFTSFÜHRUNG</span>
-      <span class="cover-badge">GEPRÜFTER STAND 2026-11-29</span>
+      <span class="cover-badge">GEPRÜFTER STAND 2026-12-04</span>
     </div>
     <div class="cover-accent-rule"></div>
     <h1 class="cover-title">Nexus verstehen</h1>
@@ -615,33 +615,32 @@ def build_cover_html(total_words: int, figure_count: int) -> str:
     <div class="pillar-card">
       <div class="pillar-num">Teil I · Kapitel 01–03</div>
       <div class="pillar-name">Algorithmisch denken &amp; Lebenszyklus</div>
-      <div class="pillar-desc">Vom losen Handbuch zum ausführbaren Geschäftsmodell. Zwei unabhängige Regelbeweiser prüfen den Fallraum vor dem Start. Fünf feste Stationen sichern Prüftor, Vier-Augen-Prinzip und zwei Zeitachsen.</div>
+      <div class="pillar-desc">Vom losen Handbuch zum ausführbaren Geschäftsmodell. Zwei unabhängige Regelbeweiser prüfen den Fallraum vor dem Start. Fünf feste Stationen sichern Prüftor, Hardware-Zweitfaktor, Vier-Augen-Prinzip und zwei Zeitachsen.</div>
     </div>
     <div class="pillar-card">
       <div class="pillar-num">Teil II · Kapitel 04–05</div>
       <div class="pillar-name">Fähigkeiten, Normen &amp; Kosten</div>
-      <div class="pillar-desc">21 gebundene aus 22 Fähigkeiten, Betriebsmodi A, B und C sowie Kostenbuch mit harten Monatsbudgets. 40 signierte Regelversionen über vier Vorrangschichten (Gesetz, Tarif, Betrieb, Vertrag).</div>
+      <div class="pillar-desc">Alle 22 gebundenen Fähigkeiten, Betriebsmodi A, B und C sowie Kostenbuch mit harten Monatsbudgets. 48 signierte Regelversionen über vier Vorrangschichten (Gesetz, Tarif, Betrieb, Vertrag).</div>
     </div>
     <div class="pillar-card">
       <div class="pillar-num">Teil II · Kapitel 06</div>
       <div class="pillar-name">Menschliche Hoheit &amp; KI-Grenzen</div>
-      <div class="pillar-desc">Klare Trennung zwischen KI-Assistent (Entwurf per Prüflink) und geschützter Werkbank (alleinige menschliche Freigabe). Die Benutzeroberfläche (UX) befindet sich transparent im aktiven Ausbau.</div>
+      <div class="pillar-desc">Klare Trennung zwischen KI-Assistent (Dauerrollen-Grenze, Entwurf per Prüflink) und geschützter Werkbank (alleinige Hardware-Freigabe, 5-Reiter-Mitgliederverwaltung und Beweis-Vergleich).</div>
     </div>
     <div class="pillar-card">
       <div class="pillar-num">Teil III · Kapitel 07–08 &amp; Anhang</div>
-      <div class="pillar-name">Datenschutz, Reifegrad &amp; Praxis</div>
-      <div class="pillar-desc">Abgeschottete Arbeitsbereiche (Streams), fünf Datenschutzklassen bis Artikel 9 DSGVO, unveränderliches Nachweisprotokoll, Führungs-Checklisten und 46 verbindliche Glossar-Definitionen.</div>
+      <div class="pillar-name">Datenschutz, Berechtigungskonzept &amp; Praxis</div>
+      <div class="pillar-desc">Abgeschottete Arbeitsbereiche (Streams), 4-Klassen-Berechtigungskonzept mit Krypto-Löschung, unveränderliches Nachweisprotokoll, Führungs-Checklisten und 52 verbindliche Glossar-Definitionen.</div>
     </div>
   </div>
 
   <div class="cover-status-box">
-    <div class="cover-status-hdr">Verbindliche Reifegrad-Einordnung vorab (Stand 2026-11-29)</div>
+    <div class="cover-status-hdr">Verbindliche Reifegrad-Einordnung vorab (Stand 2026-12-04)</div>
     <p class="cover-status-text">
-      Nexus läuft heute noch nicht im Produktivbetrieb. Belegt sind Offline-Beweise, automatisierte Tests
-      gegen echte Datenbanken und ein Cloud-Probelauf auf einem früheren Stand. Offene Ausbaustufen —
-      darunter Live-Cloud-Prüfungen, die Einbindung der 22. Fähigkeit <code>Regelwerk-Pflege</code>,
-      der externe Zeuge im Prüfkonto und der Ausbau der Werkbank-Oberfläche — sind in diesem Leitfaden
-      transparent ausgewiesen.
+      Nexus läuft heute noch nicht im Produktivbetrieb. Belegt sind Offline-Beweise (458 Pflicht-Theoreme),
+      automatisierte Tests gegen echte Datenbanken und ein Cloud-Probelauf auf einem früheren Stand. Offene
+      Ausbaustufen — darunter Live-Cloud-Prüfungen für den neuen Stand, der externe Zeuge im Prüfkonto und
+      die durchgängige Oberflächen-Navigation — sind in diesem Leitfaden transparent ausgewiesen.
     </p>
   </div>
 
@@ -666,8 +665,8 @@ def build_cover_html(total_words: int, figure_count: int) -> str:
     </div>
 
     <div class="cover-footer-note">
-      Alle Kennzahlen, Ausbaustufen und Grenzen entsprechen dem geprüften Stand vom 2026-11-29 und stimmen
-      mit dem englischsprachigen Architekturhandbuch (<code>architecture-book</code>) überein (Abbildung 7 ergänzt diesen Stand).
+      Alle Kennzahlen, Ausbaustufen und Grenzen entsprechen dem geprüften Stand vom 2026-12-04 und stimmen
+      mit dem englischsprachigen Architekturhandbuch (<code>architecture-book</code>) überein.
       Die Fachsprache folgt den Regeln des verbindlichen Glossars (Aktiv, Präsens, feste Begriffsbedeutung).
     </div>
   </div>
@@ -1681,7 +1680,7 @@ h4:hover .heading-anchor {{
       margin-bottom: 5pt;
     }}
     @top-right {{
-      content: "Geprüfter Stand 2026-11-29";
+      content: "Geprüfter Stand 2026-12-04";
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-size: 7pt;
       color: #475569;
@@ -1690,7 +1689,7 @@ h4:hover .heading-anchor {{
       margin-bottom: 5pt;
     }}
     @bottom-left {{
-      content: "Geprüfter Stand 2026-11-29  ·  Kontrolliertes Fachdeutsch";
+      content: "Geprüfter Stand 2026-12-04  ·  Kontrolliertes Fachdeutsch";
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-size: 7pt;
       color: #64748b;
@@ -2424,7 +2423,7 @@ def build_html() -> Dict[str, object]:
       <div class="sidebar-brand">
         <div>
           <a class="sidebar-title" href="#cover">Nexus verstehen</a>
-          <div class="sidebar-sub">Stand 2026-11-29 · 8 Kapitel · {len(embedded_figures)} Abbildungen</div>
+          <div class="sidebar-sub">Stand 2026-12-04 · 8 Kapitel · {len(embedded_figures)} Abbildungen</div>
         </div>
       </div>
       <div class="sidebar-controls">

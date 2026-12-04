@@ -1,8 +1,8 @@
-# Kapitel 07: Datenschutz, Bereichstrennung und ehrliche Reifegrad-Einordnung
+# Kapitel 07: Datenschutz, Bereichstrennung, Berechtigungskonzept und Reifegrad
 
-> **Das Wichtigste in 30 Sekunden:** Jeder Fachbereich und jeder Testraum läuft in einem strikt abgeschotteten Arbeitsbereich (Stream). Die Datenbank schützt jede einzelne Datenzeile nach fünf Datenschutzklassen bis Artikel 9 DSGVO und verrät gesperrte Einträge nicht. Nexus läuft heute noch nicht im Produktivbetrieb. Dieses Kapitel trennt geprüfte Fähigkeiten klar von offenen Ausbaustufen.
+> **Das Wichtigste in 30 Sekunden:** Jeder Fachbereich und jeder Testraum läuft in einem abgeschotteten Arbeitsbereich (Stream). Das 4-Klassen-Rollenmodell, der dauerhafte Berechtigungsspeicher mit Artikel-17-Schlüssellöschung und der Datenbank-Zeilenschutz bilden ein prüffähiges Berechtigungskonzept. Nexus läuft heute noch nicht im Produktivbetrieb, trennt aber geprüfte Fähigkeiten klar von offenen Cloud-Schritten.
 
-Regulierte Unternehmen vertrauen keinem System allein auf Basis von Versprechen. Geschäftsführung, Fachbereiche, Datenschutz und Betriebsrat fordern harte, überprüfbare Grenzen im täglichen Betrieb. Dieses Kapitel erklärt die Bereichstrennung, den Datenschutz direkt in der Datenbank und die unabhängige Prüfbarkeit. Abschließend ordnet es den ehrlichen Reifegrad vom Stand `2026-11-29` offen ein.
+Regulierte Unternehmen vertrauen keinem System allein auf Basis von Versprechen. Geschäftsführung, Fachbereiche, Datenschutz und Betriebsrat fordern harte, überprüfbare Grenzen im täglichen Betrieb. Dieses Kapitel erklärt Bereichstrennung, Datenbank-Datenschutz, das prüffähige Berechtigungskonzept und die unabhängige Prüfbarkeit. Abschließend ordnet es den ehrlichen Reifegrad vom Stand `2026-12-04` offen ein.
 
 ## Bereichstrennung durch abgeschottete Arbeitsbereiche (Streams)
 
@@ -56,7 +56,22 @@ Dasselbe Prinzip schützt sensible Regeln in der `Normen-Linse`. Trifft ein Fall
 
 - **Arbeitszeit und Projektstunden:** Mitarbeitende erfassen Arbeitszeit und Projektstunden gemeinsam. Vorgesetzte sehen Projektstunden für die Abrechnung, aber nicht die geschützten Arbeitszeit-Prüfdaten einer einzelnen Person.
 - **Krankmeldung (Artikel 9 DSGVO):** Eine Krankmeldung trägt verbindlich die Datenschutzklasse `besonders`. KI-Assistent (MCP), Cloud-KI und automatische Zeitpläne erhalten null Zugriff. Nur berechtigte Fachpersonen der Personalverwaltung öffnen den Vorgang in der Werkbank.
-- **Löschung nach Artikel 17 DSGVO:** Persönliche Klartextdaten gehören nicht in das dauerhafte Nachweisprotokoll. Wo langfristige Belege personenbezogene Inhalte sichern, verschlüsselt Nexus sie pro Person mit einem eigenen Schlüssel. Löscht das Unternehmen diesen Schlüssel, verlieren genau diese Daten dauerhaft ihre Lesbarkeit. Alle übrigen Nachweise bleiben vollständig intakt. Ältere technische Datenbanksicherungen laufen planmäßig nach 30 bis 90 Tagen aus.
+- **Löschung nach Artikel 17 DSGVO im Berechtigungsspeicher:** Der dauerhafte Berechtigungsspeicher trennt pseudonyme Nachweisketten strikt von verschlüsselten Identitäts-Verknüpfungen. Jede Person erhält einen eigenen, kontextgebundenen Datenschlüssel. Löscht das Unternehmen diesen Schlüssel, verlieren personenbezogene Daten dauerhaft ihre Lesbarkeit. Alle übrigen Nachweise und die pseudonyme Rechte-Nachrechnung bleiben vor und nach der Löschung vollständig intakt. Im Produktivbetrieb sperrt eine Null-Klartext-Mauer rohe Personendaten in Konfigurationsdateien, außer die Datenschutzbeauftragten signieren eine befristete Ausnahme kryptografisch. Ältere Datenbanksicherungen laufen planmäßig nach 30 bis 90 Tagen aus.
+
+## Berechtigungskonzept und Verfahrensdokumentation
+
+Wirtschaftsprüfung, Revision, Datenschutz und Betriebsrat prüfen das Berechtigungskonzept nach GoBD, IDW PS 330, DSGVO und Betriebsverfassungsgesetz. Nexus setzt sechs verbindliche Kontrollbereiche direkt im deterministischen Kern und in der Identitätsverwaltung durch:
+
+| Kontrollbereich | Verbindliche Regel & Verfahren | Prüfnachweis im Alltag |
+|---|---|---|
+| **1. 4-Klassen-Rollenmodell (`B1`–`B4`)** | Nexus ordnet jede Rolle eindeutig zu: `B1` Grundausstattung, `B2` Fachrolle, `B3A` Mitbestimmung (`Betriebsrat`, `SBV`, `JAV`), `B3B` Aufsicht (`Datenschutz`, `Revision`) und `B4` Infrastruktur. | Mathematische Kernbeweise (458 Pflicht-Theoreme, 0 Lücken) und zentrale Richtlinien-Prüfung sperren Klassen-Verletzungen. |
+| **2. Vergabe, Vertretung & Projekt-Einheiten** | Modus 1 begrenzt jede `Vertretung` auf dieselbe oder untergeordnete Ebene, verengt Betragsgrenzen und entzieht Kaskaden sofort. Modus 2 trennt Leitungs-Vergaben sauber von eigener Fachausführung und sperrt Vergabe-Kreise. Befristete Projekt-Einheiten entziehen beim Schließen alle Projektrechte in einem Schritt. | Kern-Protokoll im Berechtigungsspeicher und automatische Schließungs-Prüfung ohne Rest-Rechte. |
+| **3. Mitbestimmungs-Schutzmauer (`B3A`/`B3B`)** | Modus 3a nimmt gewählte Mandate (`B3A`, 4-Jahres-Amtszeit nach BetrVG) nur über signierte Wahlnachweise auf. Arbeitgeber-Eingriffe, Austrittssperren und Projekt-Einheiten unter `B3A` oder `B4` schlagen fehl. Abberufungen von Aufsichtsrollen (`B3B`) fordern eine getrennte Gegenzeichnung. | Doppel-Signatur-Sperre bei jeder Klassen-Änderung und geschützte Gruppen-Bereinigung. |
+| **4. Erstpartei-Kanal & Hardware-Zweitfaktor** | Kritische Freigaben, Entwürfe, Schlüssel-Sperren und Rechte-Änderungen laufen streng über die eigene Werkbank-Web-Adresse. Jeder Haltepunkt zeigt die `Originalanzeige` direkt aus dem Kern ohne Vorauswahl, fordert Benutzerprüfung am Hardware-Zweitfaktor und eine Pflichtbegründung bei Ablehnung oder Nacharbeit. | Signierter Kern-Haltepunkt mit echter Personenbindung im Vier-Augen-Prinzip und Zwei-Personen-Schlüssel-Registrierung. |
+| **5. Schneller Entzug & Dauerrollen-Grenze** | Die abgesicherte Zugangsverwaltung sperrt Eingriffe in Mitbestimmung, Aufsicht, Infrastruktur und Code-Archiv. Ein aktiver Wächter entzieht Code-Archiv-Schlüssel und Gruppen binnen höchstens 10 Sekunden, während Sitzungen alle zwei Minuten neu prüfen. KI-Assistenten nutzen strikt dauerhafte Fachrollen ohne Vertretungsrechte und sichern jeden Aufruf gegen Wiederholung. | Live-Abgleich zwischen Kern, Identitätsserver, Code-Archiv und absturzsicherem Einmal-Speicher. |
+| **6. Live-Prüfung, Vergleich & Normen-Trennung** | Die Werkbank bietet fünf Live-Reiter unter `Mitglieder & Gruppen` inklusive `Prüfen & Vergleichen`. Der Normendienst prüft Befugnisse live gegen den Kern, stoppt bei Ausfall oder Rückfall und verbietet befristete Vertretungen in Regel-Freigaben. Nur lesende Prüf-Beobachter melden Abweichungen zur Personaldatenbank ohne Eigen-Eingriff. | Signierte Berechtigungsepochen, Vergleichs-Exporte und tägliche Abweichungsberichte für Prüfer. |
+
+Für die vollständige Verfahrensdokumentation legt das Unternehmen vier Belege vor. Dazu zählen signierte Organisations-Richtlinien im Code-Archiv sowie die Kette des Berechtigungsspeichers samt pseudonymer Zeugen-Nachrechnung. Ergänzend liefert Nexus lesende Personal-Abweichungsberichte und Vergleichs-Exporte aus `Mitglieder & Gruppen`. Die technische Quellcode-Zuordnung steht im [Anhang B.7 des Architekturhandbuchs](../../architecture-book/chapters/appendix-b-reference-matrix.md#b7-auditor-ready-berechtigungskonzept-and-verfahrensdokumentation-summary).
 
 ## Revisionssicherheit und unabhängige Prüfbarkeit
 
@@ -70,48 +85,47 @@ Abbildung 6 zeigt die festen Vertrauens- und Trennungsgrenzen über drei Ebenen.
 
 Jeder Vorgang schreibt jeden Schritt, jede Regelversion am Stichtag und jede Freigabe lückenlos in das unveränderliche Nachweisprotokoll. Eine kryptografische Kette verbindet jeden neuen Eintrag fest mit seinem Vorgänger. Im Zielbetrieb schützt ein unveränderlicher Langzeitspeicher zugehörige Belege 365 Tage lang gegen Überschreiben und Löschen.
 
-Regelmäßige kryptografische Prüfpunkte verdichten den gesamten Protokollstand zu einem kompakten Fingerabdruck. Im Zielbild liest ein unabhängiger externer Zeuge außerhalb der Betriebsumgebung diese Prüfpunkte ohne Schreibrechte ab. Er rechnet die Historie mit demselben deterministischen Kern eigenständig nach und bestätigt sie mit eigener kryptografischer Signatur.
+Regelmäßige kryptografische Prüfpunkte verdichten den gesamten Protokollstand zu einem kompakten Fingerabdruck. Im Zielbild liest ein unabhängiger externer Zeuge außerhalb der Betriebsumgebung diese Prüfpunkte und die pseudonymen Berechtigungsepochen ohne Schreibrechte ab. Er rechnet Historie und Rechte-Kette mit demselben deterministischen Kern eigenständig nach und bestätigt sie mit eigener kryptografischer Signatur. Selbst nach einer Artikel-17-Schlüssellöschung prüft der Zeuge die Kette vollständig weiter ohne Klartext-Zugriff.
 
 Sobald der externe Zeuge im getrennten Konto live läuft, kann selbst ein Administrator der Betriebsumgebung vergangene Entscheidungen nicht unbemerkt verändern. Jeder nachträgliche Eingriff bricht die kryptografische Kette und weicht sofort vom bestätigten Prüfpunkt ab. Heute besteht die Prüfsoftware des Zeugen alle Offline-Tests, während der Live-Betrieb noch aussteht.
 
 ### Konkreter Nutzen für drei Prüfstellen
 
-- **Wirtschaftsprüfung:** Prüfer rechnen jede Rechnungsfreigabe, jede Mindestlohn-Prüfung und jede Vertragsfrist-Entscheidung per Replay direkt nach. Sie erkennen sofort die verantwortliche Person, die gültige Regelversion am Stichtag und alle maßgeblichen Fakten.
-- **Datenschutz:** Datenschutzbeauftragte prüfen direkt, dass Artikel-9-Daten die Werkbank nicht verlassen und keine persönlichen Klartexte im Nachweisprotokoll stehen. Ebenso kontrollieren sie die strikte Durchsetzung aller fünf Datenschutzklassen pro Datenzeile.
-- **Betriebsrat:** Der Betriebsrat prüft das Vier-Augen-Prinzip sowie im Zielbild die vier Haltepunkte der `Regelwerk-Pflege` bei betrieblichen Regeln. Betriebliche Auswertungen und Nachweis-Exporte speichern ausschließlich Tagesdaten statt minutengenauer Verfolgung und sperren Ranglisten oder verdeckte Gehaltsvergleiche technisch.
+- **Wirtschaftsprüfung:** Prüfer rechnen jede Rechnungsfreigabe, Mindestlohn-Prüfung, Vertragsfrist und Berechtigungsänderung per Replay direkt nach. Sie erkennen sofort verantwortliche Person, gültige Regelversion am Stichtag und maßgebliche Fakten.
+- **Datenschutz:** Datenschutzbeauftragte prüfen direkt die Null-Klartext-Sperre, die Artikel-17-Schlüssellöschung je Person und den Ausschluss von Artikel-9-Daten außerhalb der Werkbank. Ebenso kontrollieren sie alle fünf Datenschutzklassen pro Datenzeile.
+- **Betriebsrat:** Der Betriebsrat prüft das Vier-Augen-Prinzip, die `B3A`-Mitbestimmungs-Schutzmauer und die vier Haltepunkte der `Regelwerk-Pflege`. Betriebliche Auswertungen und Nachweis-Exporte speichern ausschließlich Tagesdaten statt minutengenauer Verfolgung und sperren Ranglisten oder verdeckte Gehaltsvergleiche technisch.
 
 Eine klare Grenze benennt Nexus ausdrücklich. Datenbank-Zeilenregeln schützen alle regulären Betriebszugänge, aber keinen System-Administrator mit direktem Vollzugriff auf das Betriebssystem. Sobald der externe Zeuge im getrennten Prüfkonto live läuft, schließt er genau diese Lücke. Bis dahin bleibt diese Administrator-Lücke offen.
 
-## Ehrliche Reifegrad-Einordnung (Stand 2026-11-29)
+## Ehrliche Reifegrad-Einordnung (Stand 2026-12-04)
 
 In regulierten Unternehmen zerstören geschönte Versprechen jedes Vertrauen. Product Owner und Geschäftsführung brauchen eine klare Trennung zwischen geprüfter Gegenwart und geplanter Ausbaustufe.
 
 **Kernaussage zum Reifegrad:** Nexus läuft heute noch nicht im Produktivbetrieb. Belegt sind Offline-Beweise, automatisierte Tests gegen echte Datenbanken und ein Cloud-Probelauf auf einem früheren Kernstand.
 
-Die folgende Tabelle zeigt den geprüften Stand vom `2026-11-29` ohne Beschönigung (Details im [Anhang B.6 des Architekturhandbuchs](../../architecture-book/chapters/appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries)):
+Die folgende Tabelle zeigt den geprüften Stand vom `2026-12-04` ohne Beschönigung (Details im [Anhang B.6 des Architekturhandbuchs](../../architecture-book/chapters/appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries)):
 
 | Heute geprüft und bewiesen | Bewusst in Arbeit oder für später vorgesehen |
 |---|---|
-| **Deterministischer Kern:** Der Kern führt Vorgänge ohne Zufall aus und sichert exaktes Replay. Das Prüftor bewertet Risikoklassen 0 bis 3 ohne KI. | **Einheitliche Benutzerführung (UX — Work in Progress):** Die gemeinsame Navigation über Werkbank, Connect-Portal, Browser-Desktop und Terminal wächst derzeit zusammen. |
-| **Mathematische Regelbeweise:** Zwei unabhängige Regelbeweiser prüfen alle zwölf Regelpflichten ohne Ausnahmen. Alle 40 signierten Regelversionen (10 gesetzliche, 30 betriebliche) durchlaufen diesen Nachweis. | **Live-Anbindung der `Normen-Linse` und 22. Fähigkeit:** Die `Normen-Linse` wartet auf ihre Live-Anbindung an den `Regelspeicher`. Die 22. Fähigkeit `Regelwerk-Pflege` (vier Haltepunkte mit Autor, Fachprüfer, Freigeber) läuft heute nur in Offline-Tests. |
-| **21 gebundene Fähigkeiten in Tests:** 21 von 22 beschriebenen Fachabläufen bestehen Tests gegen echte Datenbanken. Neun aktive Zeitpläne und der Fristen-Horizont (`T-30`, `T-7`, `T-0`) ergänzen diese Abläufe. | **Vollautomatische KI-Regelsynthese und Betriebsmodus B:** Automatische Regelentwürfe in isolierten Arbeitsräumen bleiben für später vorgesehen. Auch Betriebsmodus B wartet noch auf seine Freigabe. |
-| **Geschützte Datenbank-Trennung:** Fünf Datenschutzklassen bis Artikel 9 DSGVO, Zeilenschutz mit `Sitzungssiegel`, abgeschottete Arbeitsbereiche (Streams) und harte Monatsbudgets bestehen die Tests. | **Hardware-Zweitfaktor und strukturierte Formulare:** Der Kern besteht Tests für Hardware-Signaturen und typisierte Antworten. Die Web-Anbindung in der Werkbank folgt nach Phase 1. |
-| **Werkbank, Kommandozeile (CLI) und KI-Assistent (MCP):** KI erstellt Entwürfe im Betriebsmodus A. Berechtigte Menschen bestätigen kritische Haltepunkte (Hold) im Vier-Augen-Prinzip. Bei Störungen übernimmt Betriebsmodus C ohne KI. | **Live-Cloud-Prüfungen und Lasttests:** Live-Cloud-Läufe für den aktuellen Kernstand, Dauerlast-Prüfungen unter Unternehmenslast und Warnzustellung stehen noch aus. |
-| **Offline-Prüfungen für Einlesen und Zeuge:** Dokumentenprüfung ohne Internetzugang, kryptografische Prüfpunkte und der externe Zeuge bestehen Offline-Tests. | **Live-Zeuge und technische Restpunkte (Anhang B.6):** Live-Betrieb des externen Zeugen, einzelne formale Kernbeweise, einheitliche Versionsstände und automatische Freigabesperren im Code-Archiv bleiben offen. |
+| **Deterministischer Kern & Berechtigungsspeicher:** 4-Klassen-Rollenmodell (`B1`–`B4`), dauerhafter Berechtigungsspeicher mit Artikel-17-Schlüsseltrennung, 458 Pflicht-Theoreme (0 Lücken) und das KI-freie Prüftor bestehen alle Tests. | **Live-Cloud-Prüfungen und Lasttests:** Live-Cloud-Läufe für den aktuellen Kernstand, den getrennten Schlüsselspeicher, den Normendienst und Dauerlast-Prüfungen stehen noch aus. |
+| **Hardware-Zweitfaktor & 5-Reiter-Mitgliederverwaltung:** Kern-Originalanzeige, Benutzerprüfung, neutrale Voreinstellung, Pflichtbegründung sowie `Prüfen & Vergleichen` bestehen lokale und Browser-Tests. | **Einheitliche Benutzerführung (UX — Work in Progress):** Die gemeinsame Navigationsleiste über Werkbank, Connect-Portal, Browser-Desktop und Terminal wächst derzeit zusammen. |
+| **Alle 22 Fähigkeiten & 48 Regelversionen:** Alle 22 Fähigkeiten inklusive `Regelwerk-Pflege` und 48 signierte Regelversionen (10 gesetzliche, 6 tarifliche, 32 betriebliche) bestehen Datenbank- und Regelbeweiser-Tests. | **Vollautomatische KI-Regelsynthese und Betriebsmodus B:** Automatische Regelentwürfe und Betriebsmodus B warten bewusst auf spätere Freigabe. |
+| **Live-Normendienst & Dauerrollen-Grenze:** Der Normendienst prüft Rechte live gegen den Kern ohne Vertretungs-Abkürzungen. KI-Assistenten nutzen strikt dauerhafte Fachrollen und absturzsichere Einmal-Nachweise. | **Live-Drosselung verdeckter Fristensignale:** Die Drosselung verdeckter Fristen-Signale und offene typisierte Entwurfs-Pfade folgen vor dem Produktivbetrieb. |
+| **Schneller Entzug & Datenschutz:** Fünf Datenschutzklassen bis Artikel 9 DSGVO, abgesicherte Zugänge, Code-Archiv-Entzug unter 10 Sekunden und automatische Gruppen-Bereinigung bestehen die Tests. | **Live-Zeuge und technische Restpunkte (Anhang B.6):** Live-Betrieb des externen Zeugen im getrennten Konto, einzelne formale Kernbeweise, einheitliche Versionsstände und automatische Freigabesperren im Code-Archiv bleiben offen. |
 
 ### So steuern Sie den sicheren Einstieg heute
 
 Nutzen Sie diese offene Einordnung direkt für Ihre Pilot- und Einführungsplanung:
 
-1. Starten Sie Pilotvorhaben mit den 21 gebundenen Fähigkeiten im Betriebsmodus C oder A.
-2. Begrenzen Sie den KI-Assistenten (MCP) streng auf Entwürfe ohne Daten der Klasse `besonders`.
-3. Planen Sie den Live-Betrieb des externen Zeugen und den Hardware-Zweitfaktor fest vor dem Vollbetrieb ein.
-4. Prüfen Sie vor jeder Erweiterung den Reifegrad gemeinsam mit Datenschutz, Revision und Betriebsrat.
+1. Starten Sie Pilotvorhaben mit den 22 gebundenen Fähigkeiten im Betriebsmodus C oder A.
+2. Begrenzen Sie den KI-Assistenten (MCP) strikt auf dauerhafte Fachrollen ohne Daten der Klasse `besonders`.
+3. Prüfen Sie das Berechtigungskonzept mit Datenschutz, Revision und Betriebsrat direkt in `Mitglieder & Gruppen`.
+4. Planen Sie Live-Cloud-Prüfungen und den externen Zeugen im getrennten Prüfkonto fest vor dem Vollbetrieb ein.
 
 ## Kernaussagen für die Praxis
 
 - **Abgeschottete Arbeitsbereiche begrenzen Risiken:** Jeder Fachbereich und jeder Testraum arbeitet isoliert mit eigenem Monatsbudget. Ein Experiment gefährdet den Fachbetrieb niemals.
-- **Datenschutz wirkt in Datenbank und Arbeitsbereich:** Fünf Datenschutzklassen bis Artikel 9 DSGVO sperren unberechtigte Zugriffe in der Datenbank und halten Cloud-KI von vertraulichen Arbeitsbereichen fern. Ablehnungen verraten nicht einmal die Existenz geschützter Einträge.
-- **Nachweisprotokolle halten jeder Prüfung stand:** Wirtschaftsprüfung, Datenschutz und Betriebsrat rechnen Entscheidungen per Replay exakt nach. Sobald der externe Zeuge live läuft, schließt er auch die Administrator-Lücke.
-- **Geprüfter Stand statt Werbeversprechen:** Nexus läuft noch nicht produktiv. Kern, 21 gebundene Fähigkeiten, 40 Regelversionen, Zeilenschutz sowie Betriebsmodus A und C bestehen heute die Prüfungen.
-- **Klare Grenzen vor dem Vollbetrieb:** Einheitliche UX, `Regelwerk-Pflege`, Live-`Normen-Linse`, Hardware-Zweitfaktor, Live-Cloud-Tests und der produktive externe Zeuge stehen noch aus.
+- **Prüffähiges Berechtigungskonzept im Kern:** 4-Klassen-Rollenmodell, dauerhafter Berechtigungsspeicher, Artikel-17-Schlüssellöschung, Hardware-Zweitfaktor und `B3A`-Schutzmauer sichern jeden Zugriff technisch ab.
+- **Nachweisprotokolle halten jeder Prüfung stand:** Wirtschaftsprüfung, Datenschutz und Betriebsrat rechnen Entscheidungen und pseudonyme Rechte-Ketten exakt nach. Sobald der externe Zeuge live läuft, schließt er auch die Administrator-Lücke.
+- **Geprüfter Stand statt Werbeversprechen:** Nexus läuft noch nicht produktiv. Alle 22 Fähigkeiten, 48 Regelversionen, Hardware-Zweitfaktor, Live-Normendienst sowie Betriebsmodus A und C bestehen lokale und Datenbank-Tests.
+- **Klare Grenzen vor dem Vollbetrieb:** Live-Cloud-Prüfungen für den aktuellen Stand, der produktive externe Zeuge, einheitliche Navigation und die Signal-Drosselung stehen noch aus.

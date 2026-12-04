@@ -62,7 +62,7 @@
     <rect x="42" y="106" width="300" height="82" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
     <text x="192" y="127" text-anchor="middle" class="box-title">PIN-Contract Repos (2)</text>
     <line x1="58" y1="136" x2="326" y2="136" stroke="#bfdbfe" stroke-width="1"/>
-    <text x="192" y="156" text-anchor="middle" class="box-body">nexus_v2@4b87c62 · workspaces@891ff69</text>
+    <text x="192" y="156" text-anchor="middle" class="box-body">nexus_v2@0e625a6 · workspaces@b7dbe6f</text>
     <text x="192" y="176" text-anchor="middle" class="box-body">Double-build OCI &amp; SHA-256 contracts</text>
   </g>
 
@@ -71,7 +71,7 @@
     <rect x="42" y="198" width="300" height="62" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
     <text x="192" y="218" text-anchor="middle" class="box-title">Sibling Repos (No PIN.json)</text>
     <line x1="58" y1="226" x2="326" y2="226" stroke="#ddd6fe" stroke-width="1"/>
-    <text x="192" y="247" text-anchor="middle" class="box-body">enterprise@4cfae07 · normen@baea7a6</text>
+    <text x="192" y="247" text-anchor="middle" class="box-body">enterprise@7f4f8f5 · normen@e9993bb</text>
   </g>
 
   <!-- Arrow 1A-pin -> 1B -->
@@ -86,7 +86,7 @@
     <line x1="466" y1="139" x2="734" y2="139" stroke="#bfdbfe" stroke-width="1"/>
     <text x="600" y="161" text-anchor="middle" class="box-body">schema/PIN.json (installation.schema)</text>
     <text x="600" y="185" text-anchor="middle" class="box-body">layer-contract/PIN.json (boundary)</text>
-    <text x="600" y="209" text-anchor="middle" class="box-body">kernel-contract/PIN.json (0.2.14)</text>
+    <text x="600" y="209" text-anchor="middle" class="box-body">kernel-contract/PIN.json (0.2.16)</text>
   </g>
 
   <!-- Arrow 1B -> 1C -->
@@ -97,7 +97,7 @@
   <!-- Node 1C: nexus_iac Pin & Age Guards -->
   <g id="node-1c">
     <rect x="858" y="106" width="300" height="122" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-    <text x="1008" y="128" text-anchor="middle" class="box-title">nexus_iac@45a2c4f Guards</text>
+    <text x="1008" y="128" text-anchor="middle" class="box-title">nexus_iac@d1f0178 Guards</text>
     <line x1="874" y1="139" x2="1142" y2="139" stroke="#bfdbfe" stroke-width="1"/>
     <text x="1008" y="161" text-anchor="middle" class="box-body">check.py hashes pins before plan</text>
     <text x="1008" y="185" text-anchor="middle" class="box-body">age.py (14d/7d) · consumers · drift</text>
@@ -134,8 +134,8 @@
     <text x="168" y="371" text-anchor="middle" class="box-title">Level 1 · Static Guards</text>
     <text x="168" y="391" text-anchor="middle" class="box-tag" fill="#1d4ed8">make pre-ci · Zero AWS Mocks</text>
     <line x1="58" y1="403" x2="278" y2="403" stroke="#bfdbfe" stroke-width="1"/>
-    <text x="168" y="426" text-anchor="middle" class="box-body">guard.py · 16 roots · 41 runs</text>
-    <text x="168" y="450" text-anchor="middle" class="box-body">403 IaC · 238 ws · 666 ent</text>
+    <text x="168" y="426" text-anchor="middle" class="box-body">guard.py · 16 roots · 79 runs</text>
+    <text x="168" y="450" text-anchor="middle" class="box-body">476 IaC · 634 ws · 728 ent</text>
     <text x="168" y="474" text-anchor="middle" class="box-body">build-rules · SHACL · decl</text>
   </g>
 
@@ -148,8 +148,8 @@
     <text x="456" y="371" text-anchor="middle" class="box-title">Level 2 · Formal &amp; SMT</text>
     <text x="456" y="391" text-anchor="middle" class="box-tag" fill="#6d28d9">Machine-Checked &amp; Dual Solver</text>
     <line x1="346" y1="403" x2="566" y2="403" stroke="#ddd6fe" stroke-width="1"/>
-    <text x="456" y="426" text-anchor="middle" class="box-body">Lean 4: 812+64 thms (0 sorry)</text>
-    <text x="456" y="450" text-anchor="middle" class="box-body">Kani: 44+12 proofs · Quint/TLC</text>
+    <text x="456" y="426" text-anchor="middle" class="box-body">Lean 4: 829+64 thms (0 sorry)</text>
+    <text x="456" y="450" text-anchor="middle" class="box-body">Kani: 47+15 proofs · Quint/TLC</text>
     <text x="456" y="474" text-anchor="middle" class="box-body">Z3+cvc5 Pflichten · 50k DRT</text>
   </g>
 
@@ -226,7 +226,7 @@
     <text x="160" y="745" text-anchor="middle" class="box-tag" fill="#b45309">VPC CodeBuild · crane ×4</text>
     <line x1="58" y1="757" x2="262" y2="757" stroke="#fde68a" stroke-width="1"/>
     <text x="160" y="779" text-anchor="middle" class="box-body">Checks ERWARTET SHA-256</text>
-    <text x="160" y="803" text-anchor="middle" class="box-body">40 catalog (39 in 164 s probe)</text>
+    <text x="160" y="803" text-anchor="middle" class="box-body">41 catalog (39 in 164 s probe)</text>
     <text x="160" y="827" text-anchor="middle" class="box-body">images-aus-ecr digest policy</text>
     <text x="160" y="851" text-anchor="middle" class="box-body">No ECR pull-through cache</text>
   </g>
