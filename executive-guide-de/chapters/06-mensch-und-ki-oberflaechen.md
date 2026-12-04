@@ -96,6 +96,32 @@ Betriebsteams und Skripte nutzen die Kommandozeile (CLI, Text-Steuerung für Bet
 
 Die Kommandozeile (CLI) prüft Fähigkeiten sowie Haltepunkte und reicht Dokumente bis 10 Megabyte (10 MiB) ein. Geprüfte Vorgänge der Risikoklasse 1 startet sie direkt mit Schutz gegen versehentliche Doppelausführung. Bei Risikoklasse 2, Risikoklasse 3 und jedem Haltepunkt öffnet sie zwingend die Werkbank. In automatischen Läufen ohne Bildschirm stoppt sie sofort nach Fail-Closed (Sicherer Stopp). Der Kern speichert jeden Schritt im unveränderlichen Nachweisprotokoll.
 
+## Externe Systeme anbinden: Offenes Nexus-Protokoll
+
+Klassische Unternehmens-IT baut für jedes Fremdsystem eigene Zwischenprogramme und sammelt dort Passwörter an einer zentralen Stelle. Nexus kehrt dieses Muster über das offene `Föderationsprotokoll` um. Eigene Fachdienste, Partnerplattformen, ERP-Erweiterungen und Begleitsysteme verbinden sich direkt über vier offene Verträge mit dem Kern.
+
+| Vertrag | Geschäftliche Wirkung | Reifegrad |
+|---|---|---|
+| **1. Identität & Live-Rechte-Stand** | Fremdsysteme vertrauen zentralen Zertifikaten und lesen den aktuellen Rechte-Stand direkt vom Kern. Bei veraltetem Stand stoppt der Abruf sicher. | Heute im Kern und im Normendienst aktiv. |
+| **2. Signierter Einmal-Freigabebeleg** | Bei Schreibaktionen der Risikoklassen 1 bis 3 prüft das Zielsystem die Kern-Signatur lokal in unter einer Millisekunde. Kein zentraler Passwort-Vermittler nötig. | Kern-Prüfpfad heute aktiv; wiederverwendbares Prüf-Paket als Ausbaustufe. |
+| **3. Aktionsvertrag, Quittung, Dokumentvorlage & Ablage** | Systeme erklären Risikoklasse, Umkehrbarkeit sowie Personenbezug vorab und liefern signierte Quittungen. Versionierte Dokumentvorlagen und systemgeführte Ablage sichern Belege über Jahre. | Aktionsverträge heute aktiv; Vorlagen und systemgeführte Ablage als Ausbaustufe. |
+| **4. Delegierte Freigabe, Werkbank-Modul & Entscheidungs-Intelligenz** | Kritische Vier-Augen-Freigaben laufen über Hardware-Zweitfaktor in der Werkbank. Optionale Fachansichten docken an, und wiederkehrende Prüfungen bleiben streng auf Klasse 0 bis 1 begrenzt. | Freigabe und Modul-Anbindung heute aktiv; Begleitdienst als Ausbaustufe. |
+
+### Versionierte Dokumentvorlagen und systemgeführte Ablage (Ausbaustufe)
+
+Verträge und Bescheide brauchen zwei Sichten zugleich: strukturierte Datenbankfelder für Regeln sowie Fristen und rechtssichere PDF-Dokumente für Unterschriften und Archive. Jede Fähigkeit verwaltet deshalb unveränderliche, rechtlich per Haltepunkt freigegebene Dokumentvorlagen mit fester Versionsnummer, etwa für Standard-Werkverträge, DORA-Zusätze oder Nachträge. Das System prüft alle Platzhalter automatisch gegen das Fachmodell und versiegelt pro Beleg drei Fingerabdrücke: Datenstand, Vorlage und erzeugtes PDF plus Gegenzeichnung. Die strukturierte Datenbank bleibt einzige Betriebswahrheit, während Prüfer jedes Rechtsdokument über sechs bis zehn Jahre nach Handelsgesetzbuch und GoBD bitgenau nachrechnen.
+
+Gleichzeitig beendet die `Systemgeführte Ablage` den Wildwuchs handbenannter Projektordner. Fähigkeit und Fachmodell berechnen jeden Speicherpfad eindeutig aus Fachschlüssel, Revision, Vorlage und Kurz-Fingerabdruck ohne Personennamen im Pfad. Menschen arbeiten direkt am abgelegten Dokument und legen fremde Kundenentwürfe allein in einem festen Eingangsordner `/_eingang/` ab. Das System klassifiziert, versiegelt und sortiert diese Eingänge automatisch ein. Teams finden jeden Vertragsstand sofort ohne fehleranfällige Volltextsuche, erkennen unbefugte Verschiebungen sofort und erweitern die Ablage sauber mit jeder neuen Fähigkeit.
+
+### Schmale Ausnahme für Microsoft 365 (Zielbild / Ausbaustufe)
+
+Eigene Systeme und Partner folgen stets dem Prinzip Protokoll-zuerst. Nur für unveränderbare Cloud-Standarddienste wie Microsoft 365 nutzt Nexus eine einzelne, dünne Identitätsbrücke ohne zentrale Passwort-Sammlung und ganz ohne eigene Azure-Cloud-Infrastruktur.
+
+- **Strikte Trennung von Lesen und Schreiben:** Zwei getrennte Dienst-Identitäten sichern Lese- und Schreibzugriffe. Ein gestörter Lesedienst erhält technisch niemals Schreibrechte.
+- **Begrenztes SharePoint mit systemgeführter Ablage:** Die Brücke verbietet globale Leserechte und öffnet nur einzelne freigegebene Projektbereiche. Nexus legt Verträge dort unter festen Pfaden ab und prüft jeden Dateistand über kryptografische Prüfsummen.
+- **Begrenzte Gruppenpostfächer ohne globale Postfachrechte:** Die Brücke nutzt ausschließlich freigegebene Gruppenpostfächer mit eindeutigen Nachrichten-Kennungen und schützt Versandvorgänge gegen doppelte E-Mails.
+- **Schutzmauer für Mitbestimmung (`B3A`):** Nachrichten und Unterlagen von Betriebsrat, Schwerbehindertenvertretung oder Jugendvertretung filtert die Brücke noch vor dem Kern heraus. Keine `B3A`-Inhalte gelangen jemals in das Nachweisprotokoll.
+
 ## Offene Ausbaustufen für die Oberflächen
 
 Für dieses Kapitel sind folgende Ausbaustufen rund um die Oberflächen wichtig (Gesamtübersicht in der [Einführung](../README.md)):
@@ -105,6 +131,7 @@ Für dieses Kapitel sind folgende Ausbaustufen rund um die Oberflächen wichtig 
 | **Gemeinsame Navigationsleiste** | Läuft heute in der Werkbank | Ausweitung auf Connect-Portal, Browser-Desktop und Terminal |
 | **Live-Cloud-Prüfung der Werkbank** | 5-Reiter-Mitgliederverwaltung und Hardware-Zweitfaktor bestehen lokale End-to-End-Tests | Live-Probelauf auf dem Cloud-Cluster mit aktivem Normendienst |
 | **Einzelne typisierte Entwurfs-Pfade** | Haltepunkt-Originalanzeige und Bestätigung laufen live | Abschluss verbleibender typisierter Entwurfs-Pfade im Hintergrund-Dienst |
+| **Föderations-Ausbaustufen** | Live-Rechteabfrage, Freigabebelege, Hardware-Zweitfaktor und Modul-Einbindung laufen im Kern | Ausbau von Prüf-Paket, Dokumentvorlagen, systemgeführter Ablage, Begleitdienst und M365-Brücke |
 
 Heute bestehen alle 22 gebundenen Fähigkeiten, 48 signierte Regelversionen (10 gesetzliche, 6 tarifliche, 32 betriebliche), Hardware-Zweitfaktor, 5-Reiter-Mitgliederverwaltung und voller Betriebsmodus C alle automatisierten Prüfungen.
 
@@ -114,4 +141,5 @@ Heute bestehen alle 22 gebundenen Fähigkeiten, 48 signierte Regelversionen (10 
 - **Rechte live prüfen und vergleichen:** Nutzen Sie die 5-Reiter-Mitgliederverwaltung für Vergleiche, befristete Vertretungen, Projekt-Einheiten und saubere Austritte.
 - **Dauerrollen-Grenze beachten:** KI-Assistenten nutzen niemals Vertretungsrechte, Mitbestimmungsrollen oder besondere Daten nach Artikel 9 DSGVO.
 - **Vier-Augen-Prinzip leben:** Prüfen Sie die Originalanzeige aus dem Kern ohne Vorauswahl und begründen Sie jede Ablehnung oder Nacharbeit.
+- **Fremdsysteme offen anbinden:** Nutzen Sie die vier Föderationsverträge samt systemgeführter Ablage und begrenzen Sie Sonderbrücken streng auf Microsoft 365.
 - **Betriebsmodus C einüben:** Führen Sie alle 22 gebundenen Fähigkeiten bei KI-Ausfällen sicher und vollständig in der Werkbank weiter.

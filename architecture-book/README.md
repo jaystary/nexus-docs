@@ -53,7 +53,7 @@ Every chapter and appendix in this book follows ASD-STE100 controlled technical 
 - **Chapter 05:** [Enterprise Domain Model, Ontology, and Capabilities](chapters/05-enterprise-ontology-and-capabilities.md).  
   Tier-3 `RDF`/`SHACL` ontology, deterministic compilation, 22 bound capabilities (`4` `dispatch/1`, `18` `wasm-core/1`), 48 rule sets, `org/s2-authority-policy.json`, hardened `zugang-keycloak`, and `SimCity`.
 - **Chapter 06:** [Human and Agent Surfaces: Werkbank, BFF, MCP, Intake, and CLI](chapters/06-human-and-agent-surfaces.md).  
-  `Rule-1` neutrality, six archetypes, Hold v3 `WYSIWYS`, 5-tab `/mitglieder` live N21 UX, 45-route `BFF`, `MCP` (`DPoP`, `LOGGED` nonces, standing-only OBO), `intake-broker`, and `PKCE` CLI.
+  `Rule-1` neutrality, six archetypes, Hold v3 `WYSIWYS`, 5-tab `/mitglieder`, 45-route `BFF`, `MCP` (`DPoP`, `LOGGED` nonces, standing OBO), `intake-broker`, `PKCE` CLI, and Nexus Federation Protocol.
 
 ### Part IV: Normative Compiler and Rule Governance (`nexus-normen`)
 

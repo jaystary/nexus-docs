@@ -81,19 +81,19 @@ Jedes Kapitel und der Anhang folgen kontrolliertem Fachdeutsch, angelehnt an die
 - **Kapitel 05:** [Gesetze, Tarife und Betriebsvereinbarungen sicher steuern (Normen)](chapters/05-normen-gesetze-tarife.md).  
   Vier Schichten und 48 signierte Regelversionen (10 gesetzliche, 6 tarifliche, 32 betriebliche). Gebundene `Regelwerk-Pflege` über vier Haltepunkte mit Live-Berechtigungsabgleich, Normen-Linse, Fristen-Horizont (`T-30`, `T-7`, `T-0`) und Sicherheitsmauer.
 - **Kapitel 06:** [Wie Menschen und KI zusammenarbeiten (UX — Work in Progress)](chapters/06-mensch-und-ki-oberflaechen.md).  
-  Das Mehr-Oberflächen-Modell trennt Werkbank (inkl. Hardware-Zweitfaktor und 5-Reiter-Mitgliederverwaltung), KI-Assistent (MCP mit Dauerrollen-Grenze), Arbeitsbereiche und Kommandozeile (CLI). KI bereitet Entwürfe vor, während berechtigte Menschen allein in der Werkbank freigeben.
+  Das Mehr-Oberflächen-Modell trennt Werkbank (inkl. Hardware-Zweitfaktor und 5-Reiter-Mitgliederverwaltung), KI-Assistent (MCP mit Dauerrollen-Grenze), Arbeitsbereiche und Kommandozeile (CLI). Es erklärt zudem das offene Föderationsprotokoll samt Dokumentvorlagen, systemgeführter Ablage und M365-Brücke.
 
 ### Teil III: Datenschutz, Reifegrad und Praxisleitfaden
 
 - **Kapitel 07:** [Datenschutz, Bereichstrennung, Berechtigungskonzept und Reifegrad](chapters/07-datenschutz-trennung-reifegrad.md).  
   Abgeschottete Arbeitsbereiche (Streams), fünf Datenschutzklassen bis Artikel 9 DSGVO, Artikel-17-Schlüssellöschung und prüffähiges Berechtigungskonzept & Verfahrensdokumentation. Unveränderliches Nachweisprotokoll, externer Zeuge (in Arbeit) und ehrlicher Reifegrad.
 - **Kapitel 08:** [Praxisleitfaden für Product Owner und Geschäftsführung](chapters/08-praxisleitfaden-po-und-fuehrung.md).  
-  Neue Rollenverteilung, Fünf-Punkte-Raster und sechs Pflichtfragen vor jeder neuen Fähigkeit. Fünf Stolpersteine mit technischen Schutzmechanismen sowie sicherer Start im Betriebsmodus C.
+  Neue Rollenverteilung, Fünf-Punkte-Raster und sechs Pflichtfragen vor jeder neuen Fähigkeit. Fünf Stolpersteine, Protokoll-zuerst bei Fremdsystemen sowie sicherer Start im Betriebsmodus C.
 
 ### Anhang
 
 - **Anhang:** [Verbindliches Fach-Glossar (Deutsch & Nexus-Begriffe)](chapters/anhang-glossar.md).  
-  52 verbindliche Definitionen in kontrolliertem Fachdeutsch mit höchstens 20 Wörtern pro Eintrag. Enthält die Übersetzungstabelle zum Architekturhandbuch.
+  55 verbindliche Definitionen in kontrolliertem Fachdeutsch mit höchstens 20 Wörtern pro Eintrag. Enthält die Übersetzungstabelle zum Architekturhandbuch.
 
 ## Abbildungsverzeichnis
 

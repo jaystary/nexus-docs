@@ -240,7 +240,7 @@ That probe omitted current commits (`nexus_v2@0e625a6` chart `0.2.17`, `nexus-wo
 
 ## 10.6 Cross-Repository Connections
 
-`nexus_iac` anchors the five-repo DAG. It pulls digest pins from `nexus_v2` and `nexus-workspaces` and sends `installation.yaml` to `Forgejo` through PRs. `OpenTofu` never writes to Git.
+`nexus_iac` anchors the five-repo DAG. It pulls digest pins from `nexus_v2` and `nexus-workspaces` and sends `installation.yaml` to `Forgejo` through PRs. `OpenTofu` never writes to Git. External services and companion platforms federate directly through the four open contracts in [Chapter 06.8](06-human-and-agent-surfaces.md#068-nexus-federation-protocol-for-external-systems) rather than adding central credential proxies. Only immovable SaaS such as Microsoft 365 uses the target RFC 7523 OIDC WIF edge-shim, which needs zero Azure cloud infrastructure (`docs/nexus-federation-protocol.md`).
 
 | Repo | Contract with `nexus_iac` | Runtime Boundary |
 |---|---|---|

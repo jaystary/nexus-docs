@@ -7,6 +7,7 @@
 > - **Neutrality and closed UI:** Section 06.2 details `Rule-1`, six closed UI archetypes (`OD-UX-6`), and human-unit rules (`OD-UX-1..6`).
 > - **EN5 pages and `BFF`:** Sections 06.3 and 06.4 cover all 13 EN5 pages, unified `Meine Zeit` (`UX-6`), and stdlib-only Go `apps/bff`.
 > - **Agent and CLI boundaries:** Sections 06.5 through 06.7 trace `apps/mcp`, zero-egress `dokument-leser`, non-Stream `intake-broker` (`UX-2b`), and the `PKCE` CLI (`UX-5`).
+> - **Nexus Federation Protocol:** Section 06.8 defines four open contracts, `Ricardian Template`s, `Canonical Filing`, and the narrow M365 WIF edge-shim exception.
 
 ---
 
@@ -233,6 +234,56 @@ Three open boundaries stay explicit ([Appendix B.6](appendix-b-reference-matrix.
 
 ---
 
+## 06.8 Nexus Federation Protocol for External Systems
+
+Owned services, companion platforms, custom ERP extensions, and partner systems connect directly into Nexus instead of routing through central credential proxies. The standalone developer specification `docs/nexus-federation-protocol.md` details the full wire contracts and status matrix. This section summarizes all four open contracts, separates existing kernel endpoints (`[EXISTS TODAY]`) from target extensions (`[TARGET PATTERN / EXTENSION]`), and bounds the narrow M365 exception.
+
+### Contract 1: Identity and `AuthEpoch` Federation
+
+Federated systems trust Nexus `Keycloak` `OIDC` JWKS and the `SPIRE` trust bundle (`nexus.internal`). Live consumers query `POST /v1/authority/directory` (`kernel-authority-directory/v1`, `authority_api.rs:4, 768`, `lib.rs:179, 2670`) rather than holding stale local role tables (`[EXISTS TODAY]`).
+
+- **Monotonic epoch barrier (`[EXISTS TODAY]`):** Clients send `X-Nexus-Min-Epoch` (`lib.rs:4473`) and compare the JSON `auth_epoch` against the `X-Nexus-Auth-Epoch` header (`lib.rs:4601`). Stale kernel replicas fail closed with `409 epoch-stale` (`authority_api.rs:346–364`), matching the live consumer pattern in `nexus-normen/normen_api/unit_bindings.py:50–52, 1509–1547, 2350`.
+- **Dual-ALPN `["h2", "http/1.1"]` transport:** `kernel-node` listens on HTTP/1.1 (`lib.rs:4438–4442`), whereas outbound kernel `Effects` calls pin HTTP/2 `h2` (`adapter.rs:151`). Federated clients calling `kernel-node` advertise `["h2", "http/1.1"]` so one TLS 1.3 client reaches both `kernel-node` directly and HTTP/2 ingress proxies.
+- **Epoch push and assertions:** `kernel-node` pushes Store-2 updates to `POST /auth-epoch` (`adapter.rs:1050`) and attaches 30-second HMAC `RequestAssertion` headers (`kernel-keys/src/assertion.rs:20–74`). Go `apps/adapters/internal/protocol/server.go:161–198` marks both checks as a `[TARGET PATTERN / EXTENSION]` gap.
+
+### Contract 2: Signed Single-Use `GateReceipt` on Mutations (`R1`–`R3`)
+
+Target systems refuse `RiskClass 1` through `RiskClass 3` mutations unless a valid `GateReceipt` (signed gate receipt) accompanies the canonical payload. Offline Ed25519 verification finishes in under `1 ms` locally and removes central credential-holding proxies:
+
+- **Existing `/act` wire (`[EXISTS TODAY]`):** `kernel-node` sends `idempotency-key`, `nexus-action`, `nexus-receipt`, `nexus-receipt-key`, and `nexus-receipt-signature` headers (`adapter.rs:782–805`, `ports.rs:150–158`). The Go verifier (`protocol/server.go:206–294`, `ed25519_strict.go:171`) verifies strict RFC 8032 Ed25519 signatures, checks `outcome == "offen"`, matches `data.input == sha256(canonical_input)`, and locks `idempotency-key` single-use. Unkeyed writes without `reconcile: true` escalate to `RiskClass 3` (`kernel-core/src/binding.rs:178–184`).
+- **Reusable `Nexus Gate Verifier` (`[TARGET PATTERN / EXTENSION]`):** A lightweight SDK and sidecar accepts either raw `/act` headers or portable Ed25519 `DSSE` v1 envelopes (`kernel-core/src/dsse.rs:16–74`). It tracks live Gate keys, `KRL` cutoffs, `AuthEpoch` watermarks, and transactional single-use consumption inside the target system.
+
+### Contract 3: Action Contracts, Signed Receipts, `Ricardian Template`s, and `Canonical Filing`
+
+Federated systems declare machine-readable boundaries and return signed proofs for independent replay:
+
+- **OpenAPI, `SHACL`, and `SystemBinding` (`[EXISTS TODAY]`):** Systems pin frozen OpenAPI 3.1 SHA-256 digests (`bindungen/zugang-keycloak.yaml`) and closed `SHACL` shapes declaring `riskClass`, `reversibel`, and `fleet:personenbezogen` (`ontologie/aktionen/*.yaml`, `referenz.ttl:49–94`). `kernel-load/src/binding.rs:197–260` rejects unknown keys and bounds `batchMax` to `1..=200`.
+- **Signed execution receipts (`[EXISTS TODAY]` core / `[TARGET PATTERN / EXTENSION]` federation):** External systems return Ed25519 `DSSE` receipts (`dsse.rs:16–74`, `_jcs_dsse.py:461, 501`). Those receipts feed `D17` off-host replay (`replay-verifier/src/lib.rs:487`, `auth_epoch.rs:591`) and `OSCAL` 1.2.3 Assessment Results (`provenance/oscal.py:30`, `template_provenance.py:1345`). Ed25519 runs today, whereas ML-DSA-44 remains fail-closed framing only.
+- **`Ricardian Template` (versioned legal template, `[TARGET PATTERN / EXTENSION]`):** Capabilities own immutable SemVer templates such as `werkvertrag-de-standard@1.0.0`, `werkvertrag-de-dora@1.0.0`, and `werkvertrag-nachtrag@1.0.0`. Build checks type every placeholder against closed `SHACL` shapes, and Legal ratifies versions through Hold v3 like rule sets. Each signed receipt pins `(canonical_data_digest, template_digest, rendered_pdf_digest)` plus optional `countersigned_pdf_digest` (or `external_pdf_sha256` with attested spans for customer paper). Structured database state stays the single operational truth while legal PDFs reconstruct bit-exactly across 6-to-10-year HGB and GoBD retention.
+- **`Canonical Filing` (deterministic path filing, `[TARGET PATTERN / EXTENSION]`):** Capabilities and ontologies compute every storage path deterministically without human folder naming or PII, such as `/{factory}/{stream}/vertraege/{kunde_id}/{vertrag_id}/rev-{nnnn}/{artifact_kind}_{template_id}_{short_digest}.pdf`. Paired metadata (`entity_iri`, `revision`, `canonical_data_digest`, `template_digest`, `sha256`, `retention_until`) and one typed `/_eingang/` dropzone give `O(1)` structural lookup without fuzzy search or RAG. That layout detects manual moves immediately and grows cleanly as teams add capabilities.
+
+### Contract 4: Delegated Approvals, `nexus-modules/v1`, and Decision Intelligence
+
+External systems never duplicate approval walls or run unconstrained models on high-risk writes:
+
+- **Werkbank Hold v3 delegation (`[EXISTS TODAY]`):** Four-eyes approvals route to `POST /v1/hold-v3-{open,inspect,challenge,answer}` (`hold.rs:277–556`, `apps/bff/hold_v3.go:43–58, 387–595`). The kernel enforces `nexus_channel == "first-party"`, `WYSIWYS` `delta_digest`, `UV=true`, mandatory rejection reasons, and `crossOrigin != true` (`kernel-core/src/hold.rs:786, 854`, `webauthn.rs:107–118, 296`).
+- **Optional views (`nexus-modules/v1`, `[EXISTS TODAY]`):** `apps/bff/modules.go:27, 619–688` mounts external apps in two disjoint modes. Mode `kind: "external"` forbids an `upstream` proxy (`apps/bff/modules.go:628–630`) and suits read-only inspection plus deep-links into `Werkbank` without cross-origin `WebAuthn`. Mode `kind: "route"` proxies `/v1/werkbank/modules/<id>` over `SPIFFE` `mTLS` on the first-party origin for native Hold v3 signing.
+- **Decision Intelligence (`typesafe/v1`, `[EXISTS TODAY]` port / `[TARGET PATTERN / EXTENSION]` companion):** Recurring decisions connect to standalone `nexus-decision-intelligence` over `Estimate` (`case.rs:27–55`, `ports.rs:466–499`) in integer basis points (`0..=10_000`). `kernel-load/src/decision.rs:319–321, 342` rejects `person == true` and caps model outcomes strictly at `max_risk_class <= 1`.
+
+### Narrow M365 Graph WIF Edge-Shim Exception (`[TARGET PATTERN / EXTENSION]`)
+
+Owned, co-designed, and partner systems federate directly through Contracts 1–4. Only immovable hyperscaler SaaS such as Microsoft 365 uses one thin RFC 7523 `RS256` `OIDC` WIF edge-shim translating Nexus Protocol to Microsoft Graph:
+
+| Boundary | Enforced Control in the M365 Edge-Shim |
+|---|---|
+| **Zero Azure cloud infra** | Uses base M365 Entra ID App Registrations + RFC 7523 `jwt-bearer` FICs (`aud: api://AzureADTokenExchange`, proven in `keycloak/client.go:32, 189–249`) with zero Azure VMs, subscriptions, or stored secrets. |
+| **Split Reader / Writer zones** | Separates `cgw-m365-reader` and `cgw-m365-writer` `SPIFFE` subjects; `cgw-m365-writer` checks live Gate keys, `AuthEpoch`, payload SHA-256, and single-use WAL before every Graph write. |
+| **SharePoint (`Sites.Selected`)** | Bans `Sites.*.All` and `Files.*.All`; reconciles `quickXorHash` + `size` + `itemId` and writes Ricardian PDFs to `Canonical Filing` paths while humans drop external drafts into `/_eingang/`. |
+| **Exchange (RBAC ONLY)** | Bans all Entra `Mail.*` grants; scopes dedicated shared mailboxes with Exchange RBAC, `Prefer: IdType="ImmutableId"`, and WAL-backed send reconciliation. |
+| **`B3A` statutory exclusion** | Drops `betriebsrat`, `sbv`, and `jav` content before `POST /v1/inbound` (`keycloak/authority.go:23–63`) so zero `B3A` content enters `kern.journal`. |
+
+---
+
 ## Key Takeaways
 
 - **Isolated confirmation origins and Hold v3 `WebAuthn`:** `isolatedConfirmationOrigin: true`, `nexus_channel == "first-party"`, direct-from-kernel `WYSIWYS`, `UV=true`, neutral defaults, and mandatory reject reasons seal approvals.
@@ -240,3 +291,4 @@ Three open boundaries stay explicit ([Appendix B.6](appendix-b-reference-matrix.
 - **Live 5-tab `/mitglieder` and 13 EN5 pages:** Loopback `Werkbank` (`127.0.0.1:8082`) and 45-route `apps/bff` (`16 MiB` proxy) drive Prove & Compare, grants, `Vertretung`, and project units. They also project `Normen-Linse`, `Lattice`, and `Meine Zeit`.
 - **Constrained agents and CLIs:** `apps/mcp` (`2025-11-25`/`2026-07-28`) and `apps/cli` enforce 10 meta-tools, RFC 8705/`DPoP` binding, PG18 `LOGGED` nonces, `StandingOperational ∩ JWT` OBO ceilings, and `RiskClass 1` commits.
 - **Off-Stream upload isolation:** `intake-broker` and zero-egress `dokument-leser` (`C9`, `UX-2b`) enforce `<= 10 MiB` tickets, refuse `/stream/*`, and persist files before `POST /v1/begin`. See [Appendix B.7](appendix-b-reference-matrix.md#b7-auditor-ready-berechtigungskonzept-and-verfahrensdokumentation-summary) for the auditor-ready `Berechtigungskonzept`.
+- **Protocol-first external federation:** External systems connect through four open contracts: `AuthEpoch`, offline `< 1 ms` `GateReceipt`, OpenAPI/`SHACL`/`Ricardian Template`s/`Canonical Filing`, and Hold v3/`nexus-modules/v1`/`typesafe/v1`. Only immovable SaaS uses the zero-Azure M365 WIF edge-shim.
