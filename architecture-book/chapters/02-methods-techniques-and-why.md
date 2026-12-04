@@ -34,13 +34,13 @@ Nexus rejects two shortcuts. First, Nexus never uses an unchecked LLM to judge c
 
 ## 02.2 Machine-Checked Proofs and Extracted Code: Lean 4 and Aeneas
 
-`Lean 4` (`v4.35.0`) machine-checks the `Pure core` model in `nexus_v2`. The `modell/` package holds 34 files, 812 verified theorems, and zero `sorry`. `Modell.lean` checks 360 named `requiredTheorems` and rejects trivial `True` goals. All model theorems outside `Bitvektor.*` use only Lean's standard axioms: `propext`, `Classical.choice`, and `Quot.sound`.
+`Lean 4` (`v4.35.0`) machine-checks the `Pure core` model in `nexus_v2`. The `modell/` package holds 34 files, 829 verified theorems, and zero `sorry`. `Modell.lean` checks 458 named `requiredTheorems` and rejects trivial `True` goals. All model theorems outside `Bitvektor.*` use only Lean's standard axioms: `propext`, `Classical.choice`, and `Quot.sound`.
 
-The 812 `modell/` theorems split across four exact buckets in `kernel-core` (pure kernel core) and `kernel-load` (declaration loader):
+The 829 `modell/` theorems split across four exact buckets in `kernel-core` (pure kernel core) and `kernel-load` (declaration loader):
 
-- **Authority (`Befugnis/`, `Auth-A1`–`Auth-A10`, 122 theorems):** `Compute` terminates and catches cycles. Limits narrow along chains, chains never amplify rights silently, and expired memberships grant nothing.
+- **Authority (`Befugnis/`, `Auth-A1`–`Auth-A10`, `A1-Admin`, `A5-v2`, 134 theorems):** `Compute` terminates and catches capability, unit, and admin DAG cycles. `A5` stays untouched alongside `A5-v2`, `B3A`/`B4` isolation, dynamic-unit monotonicity, and non-unit `row_rule` coverage (`Relation.lean:1415–1735`).
 - **Rules and trees (`Regeln/`, `R1`–`R4`, 345 theorems):** Admitted `CEL` (rule expression language) trees evaluate totally. `Schicht` (normative layer) enforces `fest`, `mindestens`, and `hoechstens` bindings. Validated `DtNode` (decision-tree node) arenas match layered evaluation.
-- **Runs, holds, gate, flow, and evidence (`Lauf/`, `Gate/`, and root modules, 256 theorems):** `Lauf` (capability run) replay reproduces identical state (`X1`–`X3`, `Plan-C2`–`C4`, `I1`, `E1`, `F1`–`F4`). Root modules add `Merkle` (66), `Heilung` (8), and `Ledger` (5), and `Vier-Augen` (four-eyes rule) blocks starters from answering a `Hold` (approval pause).
+- **Runs, holds, gate, flow, and evidence (`Lauf/`, `Gate/`, and root modules, 261 theorems):** `Lauf` (capability run) replay reproduces identical state (`X1`–`X3`, `Plan-C2`–`C4`, `I1`, `E1`, `F1`–`F4`). Root modules add `Merkle` (66), `Heilung` (8), and `Ledger` (5), and `Lauf/Antwort.lean` (65 theorems) plus `Vier-Augen` guard Hold v3 answers.
 - **Fixed-width bit vectors (`Bitvektor/`, 89 theorems):** Four files (`Kern` 54, `Kalender` 18, `Cel` 12, `Pflichten` 5) check bit-exact Rust integer models. Under the strict `Modell.lean` allowlist, 73 of those 89 theorems carry elaborated `bv_decide` reflection axioms (71 distinct axioms), while 16 discharge by simplification.
 
 Hand-written Rust can still drift from a model. Nexus closes that gap on `kernel-core::authorize` with `Charon` (Rust MIR extractor, `0.1.315`) and `Aeneas` (MIR-to-Lean translator, `nightly-2026.11.09-5a392f4`). `Charon` extracts Rust MIR, and `Aeneas` writes `beweis/KernelCore.lean`. CI runs `make extract` and fails on any byte mismatch.
@@ -55,15 +55,15 @@ Machine-checked proofs catch specification bugs that manual reviews miss. During
 
 `Kani` (`0.68.0`, with CBMC `6.11.0`) checks compiled Rust directly without a second model. Each harness marks inputs with `kani::any()` and checks every bit pattern up to `#[kani::unwind(n)]` bounds. Any panic, integer wrap, zero division, bad index, or failed assertion triggers a concrete counterexample.
 
-Nexus runs 56 `Kani` harnesses across two repositories:
+Nexus runs 62 `Kani` harnesses across two repositories:
 
-- **`nexus_v2` (44 harnesses):** `nexus_v2` harnesses check 19 `kernel-core` modules and `kernel-load/src/row/sql/proofs.rs`. Those harnesses check canonical integers, `DtNode` arena bounds, `RFC 9162` Merkle math, `authorize` loops, `CEL` operators, budget sums, and `verify_chain`.
-- **`nexus-workspaces` (12 harnesses):** `nexus-workspaces` harnesses check `workspace-controller` (10) and `workspace-model` (2). Those harnesses check totality across all 72 `Stream` (team workspace) lifecycle cells, `K4` quiesce gating, backfill queues, RBAC scopes, and UTC buckets within bounds.
+- **`nexus_v2` (47 harnesses):** `nexus_v2` harnesses check 20 `kernel-core` modules (adding `a1_admin_dag_rejects_cycles_and_self_loops`, `o27_limit_meet_never_widens`, and `a5_v2_grant_gate_enforces_invariants` in `authority/proofs.rs:13, 77, 107`) and `kernel-load/src/row/sql/proofs.rs`. Those harnesses check canonical integers, `DtNode` arena bounds, `RFC 9162` Merkle math, `authorize`, `A1-Admin`, `O27`, `A5-v2`, `CEL`, budgets, and `verify_chain`.
+- **`nexus-workspaces` (15 harnesses):** `nexus-workspaces` harnesses check `workspace-controller` (11) and `workspace-model` (4). They check 72 `Stream` (team workspace) lifecycle cells, `K4` quiesce gating, backfill queues, RBAC scopes, and UTC buckets. They also verify `B3A` rebucketing locks and dynamic-unit `B3A`/`B4` bans (`kani_proofs.rs:450`).
 
 Impossible preconditions can make a harness pass vacuously. Nexus blocks vacuous proofs with two CI rules:
 
 1. Add a `kani::cover!` check to each harness.
-2. Fail `make kani-mutants` if any of 56 diffs passes.
+2. Fail `make kani-mutants` if any of 59 diffs passes.
 
 Mutant killing catches bugs that mock-only tests and blind fuzzers miss. Unit tests miss corners like `i64::MIN / -1` or `2^53 + 1`. `Kani` checks every 64-bit value inside its bounds, and `kani/check.sh` requires every `Pure core` file to list a harness or `clippy` exemption.
 
@@ -123,7 +123,7 @@ Five controls protect evidence:
 - **`RFC 9943` `SCITT` lineage:** `Pure core` `kernel-core/src/scitt.rs` encodes deterministic CBOR (`RFC 8949`) and `COSE_Sign1` receipts (`RFC 9052`, `RFC 9942`, `RFC 9943`). `lineage_verifier.py` verifies `DecisionLineageProof/v1` offline.
 - **`S3 WORM` locks:** `kernel-node` writes blobs with S3 Object Lock (`COMPLIANCE` 365 days on `prod`), `If-None-Match: *`, and `x-amz-checksum-sha256`. Every read verifies SHA-256 and raises `blobs-tamper-detected` on corruption.
 
-This chain replaces mutable logs and unsigned rows. Even a rogue admin cannot rewrite history without breaking Merkle consistency and witness signatures. Probe step `4c` (`2026-11-27`) verified live AWS KMS Ed25519 signing on `nexus_v2@125cc96f`. Current `4b87c62` and cross-account `infra/witness` Wave-4 replay await live verification ([Appendix B.6](appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries)).
+This chain replaces mutable logs and unsigned rows. Even a rogue admin cannot rewrite history without breaking Merkle consistency and witness signatures. Probe step `4c` (`2026-11-27`) verified live AWS KMS Ed25519 signing on `nexus_v2@125cc96f`. Current `0e625a6` and cross-account `infra/witness` Wave-4 replay await live verification ([Appendix B.6](appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries)).
 
 ---
 
@@ -167,7 +167,7 @@ Two interface rules keep universal platform code clean and safe:
   5. `nexus-approval-inbox@v1`: Read-only decision queue with zero inline approve or reject controls.
   6. `nexus-timeline-detail@v1`: Bitemporal attributes and chronological run history.
 
-Unknown archetype IDs fail closed through an ErrorBoundary. `Normen-Linse` (effective norm lens) composes strictly `timeline-detail`, `data-table`, and `document-dropzone-diff` with `evaluationSource === false`. `I/O shell` Hold v3 implements `WebAuthn` dynamic linking (`require_uv = risk_class >= 2 || four_eyes`) for future `isolatedConfirmationOrigin: true` confirmations. Today, `kernel-node` exposes zero Hold v3 HTTP routes, and Phase-1 `Werkbank` confirms Holds through `reviewId` without MFA step-up (Chapter 03, [Appendix B.6](appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries)).
+Unknown archetype IDs fail closed through an ErrorBoundary. `Normen-Linse` (effective norm lens) composes strictly `timeline-detail`, `data-table`, and `document-dropzone-diff` with `evaluationSource === false`. `kernel-node` exposes six live Hold v3 `WebAuthn` routes (`UV=true`, direct-from-kernel `WYSIWYS` delta) behind `nexus_channel == "first-party"`. `Werkbank` enforces neutral defaults with mandatory reject or rework reasons (Chapters 03 and 06).
 
 ---
 
@@ -177,16 +177,16 @@ Each method eliminates one threat class across the five repositories:
 
 | Method or Technique | Threat or Failure Mode Eliminated | Rejected Alternative | Enforcing Repositories |
 |---|---|---|---|
-| `Lean 4` (812) + `Aeneas` (64) | Spec drift, privilege escalation, precedence bugs | Manual review, sampled tests | `nexus_v2` |
-| `Kani` (56 proofs: `44 + 12`) + 56 mutants | Panics, integer wrap, `DtNode` OOB, vacuous proofs | Mock-only tests, blind fuzzers | `nexus_v2`, `nexus-workspaces` |
+| `Lean 4` (829; `458` required) + `Aeneas` (64) | Spec drift, privilege escalation, `A1-Admin` cycles, precedence bugs | Manual review, sampled tests | `nexus_v2` |
+| `Kani` (62 proofs: `47 + 15`) + 59 mutants | Panics, integer wrap, `DtNode` OOB, `O27`/`B3A` drift, vacuous proofs | Mock-only tests, blind fuzzers | `nexus_v2`, `nexus-workspaces` |
 | Dual-solver `SMT` (12 obligations + `PF-S9`) | Rule gaps, dead rows, overflows, solver flake | Naive prose RAG, single solver | `nexus_v2`, `nexus-normen` |
 | 50,000-seed `DRT` + `Quint` / `kernel-sim` | Rust drift, duplicate effects, torn commits | Hand-made mocks, raw retries | `nexus_v2` |
 | `DSSE` + `C2SP` + `RFC 6962` + `SCITT` + `S3 WORM` | Silent log edits, split views, forged provenance | Mutable logs, unsigned JSON | `nexus_v2`, `nexus-normen`, `nexus_iac` |
-| `FORCE RLS` + `BINDING_V2` + `CRIT-07` wall | Pool bleed, owner bypass, void rule approval | Unsealed views, `BYPASSRLS` | `nexus-normen`, `nexus-enterprise`, `nexus_v2` |
+| `FORCE RLS` + `BINDING_V2` + `LOGGED` nonces + `CRIT-07` | Pool bleed, nonce loss, owner bypass, void rule approval | Unsealed views, `UNLOGGED`, `BYPASSRLS` | `nexus-normen`, `nexus-enterprise`, `nexus_v2` |
 | `SPIFFE` + `seccomp-bpf` + `wasm-core/1` + `Kata` + `COOP`/`COEP` | Exfiltration, lateral hops, kernel escape, origin leaks | Shared origins, bare `runc` | All 5 repos |
-| `Rule-1` + 6 closed UI archetypes | Agent UI injection, approval forgery, domain coupling | Free-form UI, chat approvals | `nexus-enterprise`, `nexus_v2` |
+| `Rule-1` + 6 archetypes + Hold v3 `WebAuthn` + `DPoP` | Agent UI injection, approval forgery, token replay, domain coupling | Free-form UI, chat approvals | `nexus-enterprise`, `nexus_v2` |
 
-These eight groups form one contract chain across all five repositories. `nexus_v2` proves `kernel-core`, runs `Pflichten`, isolates `wasm-core/1`, and emits `SCITT`/`C2SP` evidence. `nexus-normen` runs pinned `decl` and `pflichten`, seals `rule_store`, and enforces `CRIT-07` redaction. `nexus-enterprise` wires 22 authored capabilities (`21` bound: `4` `dispatch/1`, `17` `wasm-core/1`; `regelwerk-pflege` unbound), `schema-pg-adapter`, `intake-broker`, `dokument-leser`, `BFF`, `MCP`, and `Werkbank` inside `Rule-1` and six archetypes. `nexus-workspaces` isolates Streams with `vCluster`, `Kani` proofs, `Kata` microVMs, and `COOP`/`COEP` `Unkernel`. `nexus_iac` declares `OpenTofu`, `SPIRE`, `Cilium`, `PgBouncer`, `S3 WORM`, and off-host `infra/witness` verifiers.
+These eight groups form one contract chain across all five repositories. `nexus_v2` proves `kernel-core`, runs `Pflichten`, isolates `wasm-core/1`, persists Store-2 `AuthEpoch`, and emits `SCITT`/`C2SP` evidence. `nexus-normen` runs pinned `decl` and `pflichten`, seals `rule_store`, enforces `CRIT-07` redaction, and binds `normen-api` live to `e_auth`. `nexus-enterprise` wires all 22 bound capabilities (`4` `dispatch/1`, `18` `wasm-core/1`), `schema-pg-adapter`, `intake-broker`, `dokument-leser`, `BFF`, `MCP` (`DPoP`, standing-only OBO), and `Werkbank` (`HoldV3WysiwysModal`, 5-tab `/mitglieder`). `nexus-workspaces` isolates Streams with `vCluster`, 15 `Kani` proofs, `B3A` partition locks, `Kata` microVMs, and `COOP`/`COEP` `Unkernel`. `nexus_iac` declares `OpenTofu`, `SPIRE`, `Cilium`, `PgBouncer`, 9-field Store-2 `authorityStore`, `S3 WORM`, and off-host `infra/witness` verifiers.
 
 ---
 

@@ -56,7 +56,7 @@ Under `spec.core`, `core-gateway` runs `model-gateway` (TCP `8443`, `Stream` `mT
 
 `infra/datenbank` runs KMS-encrypted RDS PostgreSQL `18.6` in private subnets (`rds.force_ssl = 1`, `log_parameter_max_length = 0`, `track_functions = all`). Job `datenbank-rollen` in `zentrale` uses the 7-day rotated RDS master secret to create `keycloak`, `forgejo`, `kern`, `enterprise`, and `rule_store`. `enterprise` installs `btree_gist` plus four `schema-pg-adapter` roles. `rule_store` holds `28` `FORCE RLS` tables across `33` roles (`18` `NOLOGIN`, `13` runtime logins, `2` maintenance logins).
 
-Namespace-local `PgBouncer` (PG18 connection pooler, `1.26.0`, OpenSSL `3.5.7` TLS `1.3` both hops) pools clients over `scram-sha-256`. `pgbouncer-rule-store` runs `pool_mode = transaction` (`DISCARD ALL`, `max_prepared_statements = 0`) to clear `BINDING_V2` (`30`-second HMAC seals, proposal) per transaction. `pgbouncer-enterprise` deploys only when `adapters[].rds.usePgBouncer: true` and stays gated fail-closed on `derived.layerSupportsAdapterPgBouncer` until workspace `Adm-A9` admits a pooler SA (`SPEC.md:485`). Optional `pgbouncer-journal` runs `session` mode for `kernel-node` `LISTEN` channels.
+Namespace-local `PgBouncer` (PG18 connection pooler, `1.26.0`, OpenSSL `3.5.7` TLS `1.3` both hops) pools clients over `scram-sha-256`. `pgbouncer-rule-store` runs `pool_mode = transaction` (`DISCARD ALL`, `max_prepared_statements = 0`) to clear `BINDING_V2` (`30`-second HMAC seals, proposal) per transaction. `pgbouncer-enterprise` deploys only when `adapters[].rds.usePgBouncer: true` and stays gated fail-closed on `derived.layerSupportsAdapterPgBouncer` until workspace `Adm-A9` admits a pooler SA (`docs/SPEC.md:504`). Optional `pgbouncer-journal` runs `session` mode for `kernel-node` `LISTEN` channels.
 
 ---
 
@@ -81,19 +81,20 @@ Under `spec.core`, `infra/datenbank` creates versioned, KMS-encrypted bucket `ke
 
 Hardware KMS key `kern_signer` (`ECC_NIST_EDWARDS25519`, `SIGN_VERIFY`, `ED25519_SHA_512`) signs `Gate` (change gate) receipts and `C2SP` (checkpoint format) checkpoints. Its policy denies `kms:CreateGrant` and permits `kms:Sign` strictly for `core/nexus-kernel-node` through Pod Identity. Pure-HCL `infra/datenbank/ed25519` decodes the 44-byte SPKI DER public key into raw 64-hex bytes for kernel and controller ConfigMaps. Neither Secrets nor `OpenTofu` state hold private signing keys.
 
-### `NC-0a` Key Separation and `KRL` Revocation
+### `NC-0a` Key Separation, Store-2 KMS Prefix Split, and Host Chart `0.1.55`–`0.1.57`
 
-Policy `NC-0a` separates staging fixtures from production hardware custody:
+Policy `NC-0a` and host charts `0.1.55` through `0.1.57` (`#190`, `#191`, `#193`) harden custody, revocation, and Store-2 separation:
 
 - **Synthetic-key ban:** `allowStagingSyntheticKeys` defaults to `false` and fails on `spec.typ: prod` across schemas, `check.py`, and `_kern_keys.tpl`. On `bau`/`exp`, it exempts only static `rule-release` fixtures and rejects `example-*` and RFC 8032 keys.
-- **Disjoint teams:** Two or more `rule-release` keys require distinct `ownerTeam` labels across overlapping windows. `_kern_keys.tpl` strips `ownerTeam` before it hashes wire JSON.
-- **Key Revocation List (`KRL`):** Keys accept a UTC RFC 3339 `revokedAfter` cutoff (`>= from`). `kernel-keys` verifies historical signatures before `revokedAfter` and refuses signatures at or after that instant.
-- **Decoupled trust plane:** `Application/host` writes `ConfigMap/core/nexus-kernel-trust-keys` (wave `-2`) under `ValidatingAdmissionPolicy/nexus-kernel-trust-keys-owner` (wave `-1`). `Application/kernel` mounts it with `trustKeys.digest: ""` so revocations ship even when `enterprise.generated.yaml` breaks.
+- **Disjoint teams and `Kind::KeyAuthority` (`0.1.55`, `#190`):** Two or more `rule-release` or hardware-backed `key-authority` keys require distinct `ownerTeam` labels across overlapping windows (`_kern_keys.tpl:7–10`). `_kern_keys.tpl` strips `ownerTeam` before it hashes wire JSON.
+- **Host chart `0.1.56` (`#191`):** Host chart `0.1.56` adds `Keycloak` Back-Channel Logout (`values.schema.json:269`) and opt-in RFC 7523 `forge.oidc` (`application.yaml:328`). It also adds offline Tier-0 `ownerRole` (`values.schema.json:650`) and atomic `previous` `subjectHmacKeys` rotation.
+- **Host chart `0.1.57` KMS prefix split (`#193`):** Host chart `0.1.57` wires the `#571` 9-field `authorityStore` contract (`values.schema.json:1149`, `application.yaml:378`). It splits witness-readable `ledgerPrefix` from witness-denied `identityLinkPrefix` and KMS-wrapped per-subject `dekPrefix` blobs.
+- **Key Revocation List (`KRL`) and journaled `befugnis/krl`:** Keys accept a UTC RFC 3339 `revokedAfter` cutoff (`>= from`). `Application/host` writes `ConfigMap/core/nexus-kernel-trust-keys` (wave `-2`) under `ValidatingAdmissionPolicy/nexus-kernel-trust-keys-owner` (wave `-1`). Meanwhile, `kernel-node` replays hardware-quorum `POST /v1/krl-update` entries on `befugnis/krl` and watches key files monotonically without restarts (`D-05`).
 
-Run two steps after `Application/host` syncs a revocation:
+Run two steps after `Application/host` syncs a `ConfigMap` trust-key update:
 
 1. Check that `Application/host` reports `Synced` and `Healthy`.
-2. Restart `Deployment/core/nexus-kernel-node` to reload `/var/run/nexus/trust-keys`.
+2. Verify `kernel-node` picks up the monotone key ratchet or restart `Deployment/core/nexus-kernel-node` on boot-root rotation.
 
 ### Off-Host `D17` Witness Verifier (`infra/witness/`)
 
@@ -120,9 +121,9 @@ Zero floating tags enter an `Installation`. Three SHA-256 `PIN.json` contracts b
 
 | Pin File (`nexus_iac/`) | Pinned Upstream Commit | Verified Artifacts |
 |---|---|---|
-| `infra/installation/schema/PIN.json` | `nexus-workspaces@891ff69` | `installation.schema.json` SHA-256 |
-| `infra/host/chart/ci/layer-contract/PIN.json` | `nexus-workspaces@891ff69` | `charts/boundary`, `stream.schema.json` |
-| `infra/host/chart/ci/kernel-contract/PIN.json` | `nexus_v2@4b87c62` | `kernel/deploy` `0.2.14`, `imageDigest` |
+| `infra/installation/schema/PIN.json` | `nexus-workspaces@c6e4c36` | `installation.schema.json` SHA-256 |
+| `infra/host/chart/ci/layer-contract/PIN.json` | `nexus-workspaces@c6e4c36` | `charts/boundary`, `stream.schema.json`, `controllerKeyAuthority: true` |
+| `infra/host/chart/ci/kernel-contract/PIN.json` | `nexus_v2@4f9c0c7` | `kernel/deploy` `0.2.16`, `imageDigest` (awaiting `0.2.17` / `0e625a6` pin bump) |
 
 `check.py` and `infra/cell-addons/{host,installation}.tf` hash these files before `tofu plan`. Any commit, `<ver>-<commit7>` tag, or ECR digest mismatch aborts deployment.
 
@@ -133,7 +134,7 @@ Zero floating tags enter an `Installation`. Three SHA-256 `PIN.json` contracts b
 - **`nexus_v2` (`make image`):** `make image` builds the kernel image twice and fails on digest drift.
 - **`nexus-workspaces` (`make controller-image`):** `make controller-image` builds the distroless controller twice from `git archive HEAD controller` (`--no-cache`, `SOURCE_DATE_EPOCH`, `rewrite-timestamp=true`). `oci_digests.py` compares digests, and `CONTROLLER_IMAGE_PLANT_NONDETERMINISTIC=1` tests refusal.
 
-Third-party images enter `images.txt` (`40` artifacts at `nexus_iac@45a2c4f` across `10` upstream registries) by digest after `age.py` (14-day image, 7-day chart) and `consumers.py` pass. `make spiegel` pushes local charts and starts VPC CodeBuild `<installation>-spiegel` with four `crane` workers checking `ERWARTET` hashes. During the `2026-11-27` probe (`471c766`), that mirror copied `39` artifacts in `164` seconds (down from `52` minutes). Policy `images-aus-ecr` admits only ECR digest pins.
+Third-party images enter `images.txt` (`41` artifacts at `nexus_iac@d1f0178` across `10` upstream registries) by digest after `age.py` (14-day image, 7-day chart) and `consumers.py` pass. `make spiegel` pushes local charts and starts VPC CodeBuild `<installation>-spiegel` with four `crane` workers checking `ERWARTET` hashes. During the `2026-11-27` probe (`471c766`), that mirror copied `39` artifacts in `164` seconds (down from `52` minutes). Policy `images-aus-ecr` admits only ECR digest pins.
 
 ### Why `nexus_iac` Rejects Common Alternatives
 
@@ -167,28 +168,28 @@ This table connects Chapter 10's five operational delivery levels (`Verification
 | Chapter 10 Delivery Level | Figure 03 Pyramid Layer(s) | Appendix B.3 Claim Level(s) | Primary Scope |
 |---|---|---|---|
 | **Level 1:** Offline guards & renders | `L1`–`L2` (`no_std`, deny lists, schemas) | Tested (static / golden) | `guard.py`, `tofu validate`/`test`, `build-rules`, `decl`, `SHACL` |
-| **Level 2:** Proofs, bounds, & solvers | `L3`–`L6` (`SMT`, `Lean 4`, `Kani`, `DRT`, `Quint`) | Proved, Checked within bounds, Model checked, Decided, Tested | `Lean 4`, `Aeneas`, `Kani` (56 proofs), `TLC`, `Z3`/`cvc5`, `kernel-drt`, `kernel-sim` |
+| **Level 2:** Proofs, bounds, & solvers | `L3`–`L6` (`SMT`, `Lean 4`, `Kani`, `DRT`, `Quint`) | Proved, Checked within bounds, Model checked, Decided, Tested | `Lean 4`, `Aeneas`, `Kani` (62 proofs), `TLC`, `Z3`/`cvc5`, `kernel-drt`, `kernel-sim` |
 | **Level 3:** Live local containers | `L7` (runtime boundaries) | Tested (real binaries / `PG18`) | Ephemeral `PG18`, live `agentgateway`, `intake-broker`, `harness/tests/` |
-| **Level 4:** Browser & persona E2E | `L7` (surface trust) | Tested (`Playwright` / `axe-core`) | `Werkbank` personas, WCAG AA, `Vier-Augen` UI denials |
+| **Level 4:** Browser & persona E2E | `L7` (surface trust) | Tested (`Playwright` / `axe-core`) | `Werkbank` personas, WCAG AA, Hold v3 `WYSIWYS`, 5-tab `/mitglieder` |
 | **Level 5:** Live AWS probe | `L7` (cloud custody & runtime) | Tested (live AWS `eu-central-1`) | Probed `nexus_iac@471c766` (`nexus_v2@125cc96f`, `nexus-workspaces@93587201`) |
 
 ### `Verification Level 1`: Static Guards, Schemas, and Golden Renders (`make pre-ci`)
 
-- **`nexus_iac` offline suites:** `nexus_iac` runs `403` Python `def test_` functions across `42` unittest files, plus `rechte_test.py`, `15` `check.py` self-tests, and `41` `tofu test` runs. `guard.py` blocks secrets, home paths, and 12-digit AWS IDs. Sixteen roots pass `tofu validate`. Four `.tftest.hcl` suites test vCPU caps, Ed25519 decoding, `Keycloak` groups, and `D17` guards with zero `mock_provider`. Five charts check golden renders. DuckDB tests the `dbt` ledger.
-- **Sibling repositories:** `build-rules` checks `124,265` Rust lines and deny lists. `nexus-workspaces` runs `238` offline Python tests (`166` chart, `39` guard, `22` schema, `11` ontology). `nexus-enterprise` runs `666` Python tests (`decl`, JSON Schema, `SHACL`, `e2e/determinism.py`, charts, tools).
+- **`nexus_iac` offline suites:** `nexus_iac` runs `476` Python `def test_` functions plus `rechte_test.py`, `15` `check.py` self-tests, and `79` `tofu test` runs. `guard.py` blocks secrets, home paths, and 12-digit AWS IDs. Sixteen roots pass `tofu validate`. `.tftest.hcl` suites test vCPU caps, Ed25519 decoding, Store-2 KMS/IAM/S3 least privilege, `Keycloak` groups, and `D17` guards with zero `mock_provider`. Five charts check golden renders. DuckDB tests the `dbt` ledger.
+- **Sibling repositories:** `build-rules` checks `154,064` Rust lines and deny lists. `nexus-workspaces` runs `634` Python tests across charts, guards, schemas, ontology, and harness suites. `nexus-enterprise` runs `728` Python tests (`decl`, JSON Schema, `SHACL`, `e2e/determinism.py`, S2 authority compiler, charts, tools).
 
 ### `Verification Level 2`: Formal Proofs, Bounded Checks, and Dual Solvers
 
-- **`Lean 4` (theorem prover, `v4.35.0`):** `Lean 4` machine-checks `812` `modell/` and `64` `Charon`/`Aeneas`-extracted `beweis/` theorems with zero `sorry`.
-- **`Kani` (bounded Rust checker, `0.68.0`):** `Kani` checks `44` kernel proofs (all `56` planted mutants fail) and `12` workspace proofs (`56` total proofs). Those workspace proofs check 72-cell totality within bounds.
+- **`Lean 4` (theorem prover, `v4.35.0`):** `Lean 4` machine-checks `829` `modell/` (`458` required theorems) and `64` `Charon`/`Aeneas`-extracted `beweis/` theorems with zero `sorry`.
+- **`Kani` (bounded Rust checker, `0.68.0`):** `Kani` checks `47` kernel proofs (all `59` planted mutants fail) and `15` workspace proofs (`62` total proofs). Those workspace proofs check 72-cell totality and `B3A`/`B4` partition locks within bounds.
 - **`Quint` (protocol spec language) / `TLC` (explicit-state checker) and `Pflichten`:** `TLC` checks `5` invariants and rejects `8` bad variants. `Z3` (`5.4.1`) and `cvc5` (`1.4.2`) decide zero gaps, dead rules, or 64-bit overflows.
 - **Differential and fault tests:** `kernel-drt` checks Rust against `Lean 4` over `50,000` seeds. `kernel-sim` tests linearizability.
 
 ### `Verification Level 3`: Live Local Containers and Real Binaries
 
 - **`PG18` and `agentgateway` (`nexus_iac`):** Ephemeral `PG18` (`--network=none`) tests `bootstrap-enterprise.sql`, `btree_gist`, and `rolbypassrls = false` under `FORCE RLS`. Live `agentgateway` `v1.7.0` checks JWKS rotation, RFC 9728 URIs, `PreRouting` `/uploads/{ticket}` stripping, and body caps.
-- **Enterprise and normative `PG18`:** `nexus-enterprise` runs `PG18` `18.6` write E2E on `21` bound capabilities (of `22` authored; `regelwerk-pflege` unbound) plus `intake-broker`/`dokument-leser` `TLS 1.3` `h2` `mTLS`. Other suites test `schedule-ticker` 76-day chaos, `kernel-node` SIGKILL/`Forgejo`, and `34` `nexus-normen` `FORCE RLS` + `BINDING_V2` tests.
-- **Workspace wire and loopback:** `nexus-workspaces` runs `361` `harness/tests/` tests (bringing its Python total to `599`). Those suites check `5` controller calls over `SPIFFE` `mTLS` plus terminal and `Hybrid Desktop` loopback E2E.
+- **Enterprise and normative `PG18`:** `nexus-enterprise` runs `PG18` `18.6` write E2E on all `22` bound capabilities plus `intake-broker`/`dokument-leser` `TLS 1.3` `h2` `mTLS` and WAL-`LOGGED` `mcp_nonce_entries` tests. Other suites test `schedule-ticker` 76-day chaos, `kernel-node` SIGKILL/`Forgejo`, and `nexus-normen` `FORCE RLS` + `BINDING_V2` + `normen-api` live `e_auth` tests.
+- **Workspace wire and loopback:** `nexus-workspaces` runs `429` Rust tests and `634` Python tests. Those suites check `SPIFFE` `mTLS`, `B3A` partition locks, `<= 10 s` Forgejo v17.0.1 push-reconciliation, FGAP v2 pruning, and `Hybrid Desktop` loopback E2E.
 
 ### `Verification Level 4`: Multi-Persona `Playwright` Visual and Accessibility Checks
 
@@ -212,7 +213,7 @@ That probe confirmed live AWS operation across four areas:
 - **Core security and preflight:** Live `SPIFFE` `mTLS`, S3 `aws:kms` `412` read-back, and step `4c` KMS Ed25519 `/v1/gate` and `C2SP` signatures on `nexus_v2@125cc96f` passed (`probe-runs.md:59`). Block `4e` passed `8/8` live `core-*` preflight checks (of `32` defined in `preflight-checks.yaml`), `10/10` Mimir alerts, and scratch RDS `restore` + `verify`.
 - **Clean removal:** Clean `Gate` Stream removal left `0` Stream namespaces. Earlier teardowns (`probe-runs.md:25`) emptied cluster inventory while keeping `OpenTofu` state and KMS keys intact (workspace rules forbid automated deletion of state or KMS keys).
 
-That probe omitted baseline commits (`nexus_v2@4b87c62` chart `0.2.14`, `nexus-workspaces@891ff69`), `PgBouncer` `1.26.0`, the three `rule_store` Sync hooks, `infra/witness`, and `Cilium` L7 chaining.
+That probe omitted current commits (`nexus_v2@0e625a6` chart `0.2.17`, `nexus-workspaces@b7dbe6f`, `nexus_iac@d1f0178` host chart `0.1.57`). It also omitted Store-2 `authorityStore`, `PgBouncer` `1.26.0`, the three `rule_store` Sync hooks, `infra/witness`, and `Cilium` L7 chaining.
 
 ---
 
@@ -229,7 +230,7 @@ That probe omitted baseline commits (`nexus_v2@4b87c62` chart `0.2.14`, `nexus-w
 
 ### Explicit Unverified and Open Boundaries
 
-- **KMS signing doc reconciliation:** Probe step `4c` (`2026-11-27`) verified live KMS Ed25519 signatures on `nexus_v2@125cc96f` (`probe-runs.md:59`). `docs/SPEC.md:741` and `docs/testing.md:106` still carry stale unverified notes needing cleanup, and `nexus_v2@4b87c62` has no live AWS probe yet.
+- **Live AWS probe skew:** Probe step `4c` (`2026-11-27`) verified live KMS Ed25519 signatures on `nexus_v2@125cc96f` (`probe-runs.md:59`). Current `nexus_v2@0e625a6` (`0.2.17`), host chart `0.1.57`, and Store-2 KMS `authorityStore` have no live AWS probe yet.
 - **Off-host witness live run:** Offline suites (`guard.tftest.hcl`, `witness_test.py`) check `infra/witness/`. Live cross-account AWS `replay-verifier` waits for Wave-4 approval. `ML_DSA_44` `C2SP` wire encoding stays a proposal.
 - **Unverified AWS add-ons and hooks:** Live AWS runs omit `PgBouncer` `1.26.0`, `pgbouncer-enterprise` (gated on `Adm-A9`), and the three `rule_store` Sync hooks. They also omit `Cilium` L7/FQDN chaining on EKS `1.36`, `aws_kms` `SPIRE` keys, and `agentgateway` token counts. Probe `471c766` (`probe-runs.md:60`) also skipped block `4d` (`enterprise.generated.yaml` merge and view-paging), interactive browser login past redirect, and `Forgejo` native Bearer JWT auth.
 - **Pending workbench probes:** `make probe-terminal` and `make probe-desktop` pass loopback suites and wait for AWS cluster runs.
@@ -243,10 +244,10 @@ That probe omitted baseline commits (`nexus_v2@4b87c62` chart `0.2.14`, `nexus-w
 
 | Repo | Contract with `nexus_iac` | Runtime Boundary |
 |---|---|---|
-| **`nexus_v2`** | `kernel-contract/PIN.json` pins `0.2.14` (`4b87c62`), schema, `imageDigest`. | `Application/kernel` mounts trust keys, RDS `kern`, `S3 WORM`, KMS `kern_signer`; `witness` declares `replay-verifier`. |
-| **`nexus-workspaces`** | `schema/PIN.json` and `layer-contract/PIN.json` pin `891ff69`, `charts/boundary`. | `infra/installation` emits `installation.yaml`; `Application/installation` runs `workspace-controller` and `32` preflight check definitions. |
-| **`nexus-enterprise`** | PRs send `enterprise.generated.yaml`, `budgets.yaml`, `adapters/*`, `schedulers/*`. | `bind/drift` and `RiskClass 2`/`3` `Gate` guard merges; `enterprise` DB, `agentgateway`, and `Playwright` run on base. |
-| **`nexus-normen`** | `spec.core.ruleStore` declares three Sync hooks for Slice 1 and Track 6 DDL. | `PgBouncer` transaction pool isolates `13` runtime logins (`33` total roles); `NC-0a` governs `rule-release` keys. |
+| **`nexus_v2`** | `kernel-contract/PIN.json` pins `0.2.16` (`4f9c0c7`; `0.2.17` / `0e625a6` pin bump queued). | `Application/kernel` mounts trust keys, 9-field Store-2 `authorityStore`, RDS `kern`, `S3 WORM`, KMS `kern_signer`; `witness` declares `replay-verifier`. |
+| **`nexus-workspaces`** | `schema/PIN.json` and `layer-contract/PIN.json` pin `c6e4c36`, `charts/boundary`. | `infra/installation` emits `installation.yaml`; `Application/installation` runs `workspace-controller` and `32` preflight check definitions. |
+| **`nexus-enterprise`** | PRs send `enterprise.generated.yaml`, `org/s2-authority-policy.json`, `budgets.yaml`, `adapters/*`, `schedulers/*`. | `bind/drift` and `RiskClass 2`/`3` `Gate` guard merges; `enterprise` DB, `agentgateway`, and `Playwright` run on base. |
+| **`nexus-normen`** | `spec.core.ruleStore` and `spec.components.normen` declare three Sync hooks and `charts/normen`. | `PgBouncer` transaction pool isolates `13` runtime logins (`33` total roles); `NC-0a` governs `rule-release` keys. |
 
 Follow two steps to upgrade a component:
 

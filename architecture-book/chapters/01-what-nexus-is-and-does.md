@@ -129,7 +129,7 @@ Nexus separates transaction-time normative snapshots from live authority checks:
 - **Pinned run snapshot:** `lauf.begonnen` pins capability and rule digests. New releases never alter open runs.
 - **Live per-step authorization:** `kernel-core::authorize` checks every `read`, `read-all`, `act`, `use`, and `agent-step` against the active state (`Auth-A9`).
 - **Windowed memberships and `OrgUnit` trees:** Memberships expire on configurable windows (180 days default). `kernel-core` computes acyclic `OrgUnit` subtrees and emits matching `PG18` `FORCE RLS` SQL (`Auth-A6`).
-- **Cryptographic Hold v3 design:** `kernel-shell` and `kernel-keys` implement opt-in Hold v3 `WebAuthn` (hardware browser auth) assertions (`require_uv = risk_class >= 2 || four_eyes`). `kernel-node` exposes zero Hold v3 HTTP routes today, and Phase-1 `Werkbank` confirms Holds through `reviewId` with zero MFA step-up (Chapter 03, [Appendix B.6](appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries)).
+- **Live Hold v3 `WebAuthn` and channel wall:** `kernel-node` exposes six Hold v3 `WebAuthn` (hardware browser auth) routes behind `nexus_channel == "first-party"`. Those routes enforce `require_uv = true` and direct-from-kernel `WYSIWYS` delta signing. `Werkbank` enforces neutral defaults and mandatory reject or rework reasons (Chapters 03 and 06).
 - **Workload identity:** Services present rotating `SPIFFE` X.509-SVID certificates from `SPIRE` (workload identity server). `kernel-node` rejects any request that carries both `OIDC` and `mTLS` (`caller-both`).
 
 ---
@@ -163,8 +163,8 @@ Nexus also rejects Temporal and DBOS for capability runs (`O2`). External engine
 
 Nexus separates five strict verification claim levels (`nexus_v2/REPORT.md` §4):
 
-1. **Proved:** `Lean 4` (`v4.35.0`) checks 812 `modell/` theorems and 64 `Charon`/`Aeneas`-extracted `authorize` theorems (`beweis/`) with zero `sorry`.
-2. **Checked within bounds:** `Kani` (bounded Rust checker, `0.68.0`) checks 56 Rust harnesses (`44` in `nexus_v2`, `12` in `nexus-workspaces`). All 56 planted kernel mutants fail.
+1. **Proved:** `Lean 4` (`v4.35.0`) checks 829 `modell/` theorems (`458` required in `Modell.lean`) and 64 `Charon`/`Aeneas`-extracted `authorize` theorems (`beweis/`) with zero `sorry`.
+2. **Checked within bounds:** `Kani` (bounded Rust checker, `0.68.0`) checks 62 Rust harnesses (`47` in `nexus_v2`, `15` in `nexus-workspaces`). All 59 planted kernel mutants fail.
 3. **Model checked:** `Quint` and `TLC` (explicit-state checker) verify 5 invariants (`wirkung.qnt`, `commit.qnt`, `budget.qnt`) and reject 8 bad variants.
 4. **Decided:** Pinned `Z3` (primary SMT solver, `5.4.1`) and `cvc5` (secondary SMT solver, `1.4.2`) decide rule obligations (`evidenz.pflichten.offen == 0`) with zero waivers.
 5. **Tested:** `kernel-drt` (differential test harness) tests 50,000 seeds per function against `Lean 4`. `kernel-sim` (fault simulator) and live `PG18` suites test crashes.
@@ -188,21 +188,21 @@ This book states what formal tools do not prove ([Appendix B.6](appendix-b-refer
 - **Privileged base:** PostgreSQL superusers and Linux kernels sit in the trusted base. Zero standing admins, break-glass logs, and off-host `replay-verifier` limit risk.
 - **Open kernel items:** `beweis/` trusts `Charon`/`Aeneas`. Envelope theorem `ENV`, checkpoint proof `E2`, and calendar exactness `R5` stay open.
 - **Parked designs:** The team parks zkVM, `zkSoDProof`, BBS+, Store-1 DBSP, `HitPolicy::DefaultDag`, and offline tokens behind scale triggers.
-- **Pending cloud probes:** Current `nexus_v2@4b87c62`, `PgBouncer`, `rule_store` hooks, and cross-account `infra/witness` Wave-4 replay wait for AWS runs. `Cilium` L7 chaining, `aws_kms` `SPIRE` keys, and live terminal probes also wait.
+- **Pending cloud probes:** Current `nexus_v2@0e625a6`, Store-2 KMS `authorityStore`, `PgBouncer`, `rule_store` hooks, and cross-account `infra/witness` Wave-4 replay wait for AWS runs. `Cilium` L7 chaining, `aws_kms` `SPIRE` keys, and live terminal probes also wait.
 
 ---
 
 ## 01.6 Five-Repository Composition Without Circular Dependencies
 
-Nexus spans five Git repositories verified at the frozen baseline commits in [Appendix B.1](appendix-b-reference-matrix.md#b1-five-repository-inventory-and-verified-counts) (`2026-11-29`). Dependencies form a strict directed acyclic graph (DAG). Every downstream repository imports strictly toward the kernel root (`nexus_v2`). Boundaries use canonical JSON, `OpenAPI`, `Helm` (Kubernetes chart engine), or `SPIFFE`.
+Nexus spans five Git repositories verified at the baseline commits in [Appendix B.1](appendix-b-reference-matrix.md#b1-five-repository-inventory-and-verified-counts) (`2026-12-04`). Dependencies form a strict directed acyclic graph (DAG). Every downstream repository imports strictly toward the kernel root (`nexus_v2`). Boundaries use canonical JSON, `OpenAPI`, `Helm` (Kubernetes chart engine), or `SPIFFE`.
 
 | Repository | Role | Baseline | Upstream Inputs |
 |---|---|---|---|
-| `nexus_v2` | Universal kernel (`kernel-core`, `kernel-load`, `kernel-shell`, `kernel-node`, `kernel-worker`), `decl`, `Pflichten`, `replay-verifier` | 124,265 tracked Rust lines, 51 routes, 876 `Lean 4` theorems, 44 `Kani` proofs | None (DAG root) |
-| `nexus-workspaces` | `Stream` isolation (`workspace-controller`, `vCluster`, 17 `CEL` admission policies, `fleet:`, `Connect Portal`, `Unkernel`, `Wisp`) | 2 Rust crates, 6 `Helm` charts, 12 `Kani` proofs, 32 preflight checks | `nexus_v2` (`openapi.json` / `nexus-client`) |
-| `nexus_iac` | AWS base (`OpenTofu`, `Terragrunt`, `EKS`, `RDS` `PG18`, `Cilium`, `Karpenter`, `Argo CD`, `agentgateway`, `PgBouncer`, `infra/witness`) | 16 `.tf` roots, 12 `Terragrunt` units, 5 `Helm` charts, 41 `tofu test` runs, 40 mirrored artifacts | `nexus_v2` + `nexus-workspaces` `PIN.json` digests |
-| `nexus-enterprise` | Tier-3 `ex:` ontology, 40 rule sets, `build`/`bind`, `BFF`, `Werkbank`, `MCP`, CLI, `intake-broker`, `dokument-leser` | 22 authored capabilities (`21` bound: `4` `dispatch/1`, `17` `wasm-core/1`; `regelwerk-pflege` unbound), 43 actions, 22 schemas, 9 schedules, 6 catalogs, 4 bindings, 34 `BFF` paths | `nexus_v2` (`decl`, `Pflichten`, `openapi.json`) + `nexus-normen` (`OSCAL`/`DSSE`) + Tier 2/4 |
-| `nexus-normen` | Normative compiler (`normativ-leser`, `normen-ingest`, `OSCAL` 1.2.3, `DSSE`, `QF_LIA`, `rule_store`, `Regelwerk-Pflege`) | 3 Rust crates, 5 Python packages, 52 corpus files, 28 `FORCE RLS` tables (`8` `evaluation_source = false`) | `nexus_v2` (`decl`, `Pflichten`, rule-set & `SCITT`) |
+| `nexus_v2` | Universal kernel (`kernel-core`, `kernel-load`, `kernel-shell`, `kernel-node`, `kernel-worker`), `decl`, `Pflichten`, `replay-verifier` | 154,064 tracked Rust lines, 64 routes, 893 `Lean 4` theorems, 47 `Kani` proofs | None (DAG root) |
+| `nexus-workspaces` | `Stream` isolation (`workspace-controller`, `vCluster`, 17 `CEL` admission policies, `fleet:`, `Connect Portal`, `Unkernel`, `Wisp`) | 2 Rust crates, 6 `Helm` charts, 15 `Kani` proofs, 32 preflight checks | `nexus_v2` (`openapi.json` / `nexus-client`) |
+| `nexus_iac` | AWS base (`OpenTofu`, `Terragrunt`, `EKS`, `RDS` `PG18`, `Cilium`, `Karpenter`, `Argo CD`, `agentgateway`, `PgBouncer`, `infra/witness`) | 16 `.tf` roots, 12 `Terragrunt` units, 5 `Helm` charts (`host-chart` `0.1.57`), 79 `tofu test` runs, 41 mirrored artifacts | `nexus_v2` + `nexus-workspaces` `PIN.json` digests |
+| `nexus-enterprise` | Tier-3 `ex:` ontology, 48 rule sets, `build`/`bind`, `BFF`, `Werkbank`, `MCP`, CLI, `intake-broker`, `dokument-leser` | 22 bound capabilities (`4` `dispatch/1`, `18` `wasm-core/1`), 54 actions, 22 schemas, 9 schedules, 6 catalogs, 4 bindings, 45 `BFF` paths | `nexus_v2` (`decl`, `Pflichten`, `openapi.json`) + `nexus-normen` (`OSCAL`/`DSSE`) + Tier 2/4 |
+| `nexus-normen` | Normative compiler (`normativ-leser`, `normen-ingest`, `OSCAL` 1.2.3, `DSSE`, `QF_LIA`, `rule_store`, `normen-api`, `normen-intake`, `normen-seed`) | 3 Rust crates, `normen-api` (`30` paths), `charts/normen`, 11 schemas, 52 corpus files, 28 `FORCE RLS` tables (`8` `evaluation_source = false`) | `nexus_v2` (`decl`, `Pflichten`, live N21 `e_auth`, rule-set & `SCITT`) |
 
 ### Mechanical CI Enforcement of Repository Cuts
 

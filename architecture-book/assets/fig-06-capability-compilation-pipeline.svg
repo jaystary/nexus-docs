@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 884" width="1160" height="884" role="img" aria-labelledby="fig06-title fig06-desc">
   <title id="fig06-title">Figure 06: Five-Stage Enterprise Capability Compilation Pipeline (decl, build, emit-schema, lower, bind)</title>
-  <desc id="fig06-desc">Offline deterministic compilation pipeline from Tier-3 RDF/SHACL ontology, 22 authored YAML capabilities (21 bound; regelwerk-pflege unbound), and 40 signed rule-set files plus Tier-4 installation inputs through decl, build, emit-schema, lower, and bind behind a fail-closed verification wall to PostgreSQL 18 DDL, 17 wasm-core/1 carriers, and 21 bound capabilities.</desc>
+  <desc id="fig06-desc">Offline deterministic compilation pipeline from Tier-3 RDF/SHACL ontology, 22 authored YAML capabilities (22/22 bound incl. regelwerk-pflege), and 48 signed rule-set files plus Tier-4 installation inputs through decl, build, emit-schema, lower, and bind behind a fail-closed verification wall to PostgreSQL 18 DDL, 18 wasm-core/1 carriers, and 22 bound capabilities.</desc>
 
   <defs>
     <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -43,7 +43,7 @@
 
   <!-- Header -->
   <text x="580" y="36" text-anchor="middle" class="diagram-title">Figure 06: Five-Stage Enterprise Capability Compilation Pipeline (decl, build, emit-schema, lower, bind)</text>
-  <text x="580" y="56" text-anchor="middle" class="diagram-subtitle">Tier-3 ontology, 22 authored capabilities (21 bound), and 40 rule-set files → 5 offline stages → PG18 DDL, 17 wasm-core/1, and bundle</text>
+  <text x="580" y="56" text-anchor="middle" class="diagram-subtitle">Tier-3 ontology, 22/22 bound capabilities, and 48 rule-set files → 5 offline stages → PG18 DDL, 18 wasm-core/1, and bundle</text>
 
   <!-- ===================================================================== -->
   <!-- BAND 1: AUTHORED SOURCES (TIER-3 BLUE + TIER-4 AMBER)                 -->
@@ -58,7 +58,7 @@
     <rect x="40" y="100" width="244" height="128" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
     <text x="162" y="126" text-anchor="middle" class="box-title">YAML Capabilities</text>
     <line x1="56" y1="138" x2="268" y2="138" stroke="#bfdbfe" stroke-width="1"/>
-    <text x="162" y="160" text-anchor="middle" class="box-body">22 authored (21 bound) · Befugnis</text>
+    <text x="162" y="160" text-anchor="middle" class="box-body">22/22 bound · Befugnis &amp; S2</text>
     <text x="162" y="182" text-anchor="middle" class="box-body">4 Bindung · 9 Zeitplan</text>
     <text x="162" y="204" text-anchor="middle" class="box-body">17 Rust wasm32 worker crates</text>
   </g>
@@ -68,7 +68,7 @@
     <rect x="308" y="100" width="244" height="128" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
     <text x="430" y="126" text-anchor="middle" class="box-title">Signed Regelwerke</text>
     <line x1="324" y1="138" x2="536" y2="138" stroke="#bfdbfe" stroke-width="1"/>
-    <text x="430" y="160" text-anchor="middle" class="box-body">40 rule sets (DSSE signed)</text>
+    <text x="430" y="160" text-anchor="middle" class="box-body">48 rule sets (DSSE signed)</text>
     <text x="430" y="182" text-anchor="middle" class="box-body">10 de · 30 betrieb rule-set files</text>
     <text x="430" y="204" text-anchor="middle" class="box-body">OSCAL 1.2.3 provenance</text>
   </g>
@@ -244,7 +244,7 @@
   <!-- Output 2: wasm-core/1 Carriers -->
   <g id="output-2">
     <rect x="404" y="660" width="352" height="154" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="580" y="686" text-anchor="middle" class="box-title">wasm-core/1 Carriers (17)</text>
+    <text x="580" y="686" text-anchor="middle" class="box-title">wasm-core/1 Carriers (18)</text>
     <text x="580" y="706" text-anchor="middle" class="box-tag" fill="#15803d">Rust 1.99.1 · wasmtime 50.0.1 worker</text>
     <line x1="422" y1="718" x2="738" y2="718" stroke="#bbf7d0" stroke-width="1"/>
     <text x="580" y="740" text-anchor="middle" class="box-body">≤ 700 KiB · zero host imports</text>
@@ -252,11 +252,11 @@
     <text x="580" y="788" text-anchor="middle" class="box-body">64p · 20M fuel · 1 s (prop.; def. 16p/100k)</text>
   </g>
 
-  <!-- Output 3: 21 Bound Capabilities & Bundle -->
+  <!-- Output 3: 22 Bound Capabilities & Bundle -->
   <g id="output-3">
     <rect x="784" y="660" width="352" height="154" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="960" y="686" text-anchor="middle" class="box-title">21 Bound Capabilities &amp; Bundle</text>
-    <text x="960" y="706" text-anchor="middle" class="box-tag" fill="#15803d">4 dispatch/1 + 17 wasm-core/1 (1 unbound)</text>
+    <text x="960" y="686" text-anchor="middle" class="box-title">22 Bound Capabilities &amp; Bundle</text>
+    <text x="960" y="706" text-anchor="middle" class="box-tag" fill="#15803d">4 dispatch/1 + 18 wasm-core/1 (22/22 bound)</text>
     <line x1="802" y1="718" x2="1118" y2="718" stroke="#bbf7d0" stroke-width="1"/>
     <text x="960" y="740" text-anchor="middle" class="box-body">enterprise.generated.yaml · budgets</text>
     <text x="960" y="764" text-anchor="middle" class="box-body">org/applicability.json · org/bindings</text>

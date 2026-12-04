@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1308 882" width="1308" height="882" role="img" aria-labelledby="fig07-title fig07-desc">
   <title id="fig07-title">Figure 07: Human and Agent Surface Trust Boundaries (Werkbank, BFF, MCP, intake-broker, CLI)</title>
-  <desc id="fig07-desc">Maps trust boundaries across five domain-neutral surfaces: Isolated first-party Werkbank origin (apps-login, loopback Werkbank on 127.0.0.1:8082, apps/bff under W5), external AI hosts and nexus CLI through agentgateway into Streamable HTTP apps/mcp with 10 closed meta-tools and hard blocks on Hold answers and RiskClass 2/3 commits, non-Stream intake-broker and zero-egress dokument-leser (C9), and sole authority kernel-node (with planned Hold v3 WebAuthn HTTP routes) plus PG18 FORCE RLS and Keycloak split channels.</desc>
+  <desc id="fig07-desc">Maps trust boundaries across five domain-neutral surfaces: Isolated first-party Werkbank origin (apps-login, loopback Werkbank on 127.0.0.1:8082, apps/bff under W5), external AI hosts and nexus CLI through agentgateway into Streamable HTTP apps/mcp with 10 closed meta-tools, RFC 9449 DPoP, Standing-Only AI OBO ceiling, and hard blocks on Hold answers and RiskClass 2/3 commits, non-Stream intake-broker and zero-egress dokument-leser (C9), and sole authority kernel-node (with live Hold v3 WebAuthn HTTP routes and Store-2 AuthEpoch) plus PG18 FORCE RLS and Keycloak split channels.</desc>
 
   <defs>
     <style type="text/css">
@@ -316,13 +316,13 @@
   <g id="node-kernel-node">
     <rect x="1088" y="106" width="188" height="232" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
     <text x="1182" y="133" text-anchor="middle" class="box-title">kernel-node</text>
-    <text x="1182" y="152" text-anchor="middle" class="box-bold" fill="#15803d">Sole Authority (51 API)</text>
+    <text x="1182" y="152" text-anchor="middle" class="box-bold" fill="#15803d">Sole Authority (64 API)</text>
     <line x1="1102" y1="163" x2="1262" y2="163" stroke="#bbf7d0" stroke-width="1"/>
     <text x="1182" y="185" text-anchor="middle" class="box-body">no_std kernel-core</text>
     <text x="1182" y="207" text-anchor="middle" class="box-body">Live authorize · Lauf</text>
     <text x="1182" y="229" text-anchor="middle" class="box-body">POST /v1/begin &amp; /answer</text>
-    <rect x="1096" y="241" width="172" height="28" rx="5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="4 2"/>
-    <text x="1182" y="259" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6d28d9">Hold v3 WebAuthn (plan)</text>
+    <rect x="1096" y="241" width="172" height="28" rx="5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
+    <text x="1182" y="259" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6d28d9">Hold v3 WebAuthn (UV=true)</text>
     <rect x="1100" y="278" width="164" height="44" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
     <text x="1182" y="296" text-anchor="middle" class="box-bold" fill="#166534">Mode C Ready</text>
     <text x="1182" y="313" text-anchor="middle" class="pill-sub" fill="#166534">Zero AI calls · all 5 work</text>
@@ -377,8 +377,8 @@
     <rect x="598" y="840" width="14" height="14" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
     <text x="618" y="851" class="legend-text">Sole Authority &amp; Identity</text>
 
-    <rect x="794" y="840" width="14" height="14" rx="3" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="3 2"/>
-    <text x="814" y="851" class="legend-text">Planned HTTP (Hold v3)</text>
+    <rect x="794" y="840" width="14" height="14" rx="3" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="814" y="851" class="legend-text">Hold v3 WebAuthn (Live)</text>
 
     <rect x="1002" y="840" width="14" height="14" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>
     <text x="1022" y="851" class="legend-text">Hard Wall / Fail-Closed</text>

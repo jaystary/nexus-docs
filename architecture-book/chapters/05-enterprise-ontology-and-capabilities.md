@@ -3,10 +3,10 @@
 > **What This Chapter Covers**
 >
 > - **Enterprise on a neutral kernel:** Section 05.1 explains how `nexus-enterprise` models one organization on the domain-neutral `nexus_v2` kernel.
-> - **Tier-3 ontology:** Section 05.2 details seven `RDF` 1.1 Turtle graphs, six closed `SHACL` shape files, and 43 ontology actions.
+> - **Tier-3 ontology:** Section 05.2 details seven `RDF` 1.1 Turtle graphs, six closed `SHACL` shape files, and 54 ontology actions.
 > - **Compilation and carriers:** Section 05.3 traces the five-stage pipeline (`decl`, `build`, `emit-schema`, `lower`, `bind`) and `<= 700 KiB` `wasm-core/1` carriers.
-> - **Capabilities and schedules:** Section 05.4 lists 22 authored capabilities (`21` bound: `4` `dispatch/1`, `17` `wasm-core/1`; `regelwerk-pflege` unbound) and nine active schedules.
-> - **Applicability, governance, and digital twin:** Sections 05.5 through 05.7 cover `NS-1b`, `NS-5` `horizon_scan` and `actor_envelope`, and the 90-day `SimCity` twin (`tools/sim/`).
+> - **Capabilities and schedules:** Section 05.4 lists all 22 bound capabilities (`4` `dispatch/1`, `18` `wasm-core/1`), 48 signed rule sets, and nine active schedules.
+> - **Applicability, S2 4-bucket auth, and digital twin:** Sections 05.5 through 05.7 cover `NS-1b`, `org/s2-authority-policy.json`, hardened `zugang-keycloak`, `NS-5`, and `SimCity` (`tools/sim/`).
 
 ---
 
@@ -48,9 +48,9 @@ Seven `RDF` 1.1 Turtle files define classes, properties, and `SKOS` schemes. Six
 
 Every shape obeys `schemas/shacl-profile.ttl`. `generator/shacl` validates each file alone and then the merged graph with `pySHACL`. It rejects `sh:sparql`, sequence paths, nested `sh:inversePath` forms, and implicit class targets.
 
-### 43 Domain Actions, Confidentiality Lattice, and Six Catalogs
+### 54 Domain Actions, Confidentiality Lattice, and Six Catalogs
 
-Forty-three files in `ontologie/aktionen/` declare each mutation, `RiskClass` (`0`–`3`), reversibility, and duties like `Vier-Augen` (four-eyes rule) or `datenschutz.fachdaten-person`.
+Fifty-four files in `ontologie/aktionen/` declare each mutation, `RiskClass` (`0`–`3`), reversibility, and duties like `Vier-Augen` (four-eyes rule) or `datenschutz.fachdaten-person`.
 
 Every bound type carries a `fleet:einstufung` mark on the five-level `DataClass` lattice: `public`, `normal`, `vertraulich`, `streng-vertraulich`, or `besonders`. Personal classes carry `fleet:personenbezogen true`, which the generator closes across `rdfs:subClassOf`.
 
@@ -75,10 +75,10 @@ Figure 06 traces all five compilation stages from Tier-3 sources to kernel bundl
 ### Five Pipeline Stages
 
 - **Stage 1 (`decl`, Check 1):** Pinned `decl` (declaration compiler) canonicalizes every YAML file and rejects unquoted dates, anchors, floats, and integers beyond `±2^53`.
-- **Stage 2 (`build`, Checks 1–8):** `generator/build` runs schema, `pySHACL`, taint, `dispatch/1`, `DataClass`, `guard`, and `OSCAL`/`DSSE` checks. `Pflichten` (`Z3` `5.4.1`, `cvc5` `1.4.2`) decides all 40 rule-set versions against the kernel baseline.
+- **Stage 2 (`build`, Checks 1–8):** `generator/build` runs schema, `pySHACL`, taint, `dispatch/1`, `DataClass`, `guard`, and `OSCAL`/`DSSE` checks. `Pflichten` (`Z3` `5.4.1`, `cvc5` `1.4.2`) decides all 48 rule-set versions (`10` `de`, `6` `tarif`, `32` `betrieb`) against the kernel baseline.
 - **Stage 3 (`emit-schema`):** `emit-schema` emits catalogs and `schema-bundle.json`. It generates `PG18` `migrationSql` with `btree_gist`, five `NOBYPASSRLS` roles, `siegel.siegel_ok`, `FORCE RLS`, `_id` tables, and `C8` indexes.
-- **Stage 4 (`lower`):** `generator/bind/lower.py` compiles `authority.json` into driver rows. It maps `S`, `L`, `F`, `R`, `B`, and `W` markers to `CEL` rules and drops `A` and `L/alle`.
-- **Stage 5 (`bind`, Checks 1, 6, 7, 9, 10):** `generator/bind` verifies digests, merges Tier-4 files, renders `Helm` charts, and runs `kernel-node check`. It writes `kernel/enterprise.generated.yaml`, `budgets.yaml`, `adapters/`, `schedulers/`, `org/`, `bff/`, and `.wasm` binaries.
+- **Stage 4 (`lower`):** `generator/bind/lower.py` compiles `authority.json` into driver rows, lowering `accounts[].approval_keys` and N41 renewals (`#191`). It maps `S`, `L`, `F`, `R`, `B`, and `W` markers to `CEL` rules and drops `A` and `L/alle`.
+- **Stage 5 (`bind`, Checks 1, 6, 7, 9, 10):** `generator/bind` verifies digests, merges Tier-4 files, compiles `org/s2-authority-policy.json`, renders `Helm` charts, and runs `kernel-node check`. It writes `kernel/enterprise.generated.yaml`, `budgets.yaml`, `adapters/`, `schedulers/`, `org/`, `bff/`, and `.wasm` binaries.
 
 No stage reads clocks, hostnames, or randomness. `make determinism` builds two directories under distinct Python hash seeds and verifies identical SHA-256 digests.
 
@@ -87,9 +87,9 @@ No stage reads clocks, hostnames, or randomness. `make determinism` builds two d
 Nexus follows one rule: code computes, and rules decide. Signed `Regelwerk` tables decide thresholds, legal rules, and routing. Pure computation runs on two carriers:
 
 - **`dispatch/1` (4 bound capabilities):** `kernel-core` interprets pure JSON tables in process with literals or JSON pointers (`{"$": "/event/..."}`) and zero foreign code.
-- **`wasm-core/1` (17 bound capabilities):** `kernel-worker` runs `wasm32-unknown-unknown` Rust modules inside isolated child processes on `wasmtime` (`50.0.1`).
+- **`wasm-core/1` (18 bound capabilities):** `kernel-worker` runs `wasm32-unknown-unknown` Rust modules inside isolated child processes on `wasmtime` (`50.0.1`).
 
-`workers/build-wasm.sh` builds all 17 crates with Rust `1.99.1`, `CHRONO_TZ_TIMEZONE_FILTER='^Europe/Berlin$'`, `-zstack-size=262144`, and `--remap-path-prefix`. `workers/verify_wasm.py` checks five carrier invariants:
+`workers/build-wasm.sh` builds all 18 crates with Rust `1.99.1`, `CHRONO_TZ_TIMEZONE_FILTER='^Europe/Berlin$'`, `-zstack-size=262144`, and `--remap-path-prefix`. `workers/verify_wasm.py` checks five carrier invariants:
 
 - **700 KiB ceiling:** Each raw `.wasm` module stays at or below 716,800 bytes (`MAX_MODULE_BYTES`) for Kubernetes ConfigMap shards.
 - **Zero host imports:** Modules import zero functions, memories, globals, or WASI calls. `kernel-worker` exits if any environment variable or descriptor above `2` exists.
@@ -101,9 +101,9 @@ This model rejects unchecked LLMs and shared origins. Agent steps (`art: agent`)
 
 ---
 
-## 05.4 The 22 Authored Capabilities (21 Bound) and 9 Active Reference Schedules
+## 05.4 The 22 Bound Capabilities and 9 Active Reference Schedules
 
-`nexus-enterprise` defines 22 authored capabilities (`4` `dispatch/1`, `18` declaring `wasm-core/1`) and 40 signed rule-set files (`10` `de`; `30` `betrieb`). Twenty-one capabilities bind into installations: four on `dispatch/1` and seventeen compiled `wasm-core/1` worker crates. The 22nd capability, `regelwerk-pflege 1.0.0`, declares `wasm-core/1` for four-`Hold` normative governance in `capabilities/` while its worker crate remains unbound outside `#118`.
+`nexus-enterprise` binds all 22 capabilities (`4` `dispatch/1`, `18` compiled `wasm-core/1` worker crates) alongside 48 signed rule-set files (`10` `de`, `6` `tarif`, `32` `betrieb`). The 22nd capability, `regelwerk-pflege 1.0.0`, now binds its compiled `wasm-core/1` worker crate for four-`Hold` normative governance.
 
 ### Domain 1: HR, Absence, Sick Leave, and Time (7)
 
@@ -144,15 +144,16 @@ Self-service writes on `zeit`, `abwesenheit`, and `personalantrag` enforce marke
 
 `tools/psp_budget` pairs `kostenrechnung` with monthly `ex:PspElement` budgets (`intern`/`extern`) and `Vier-Augen` raises under each `Kostenstelle` owner. `bind` emits layer-neutral `budgets.yaml` (`singleWriter: "enterprise"`, 80% warn, 100% suspend).
 
-### Domain 4: Equipment, Access, Governance, and Intake (3 Bound + 1 Authored)
+### Domain 4: Equipment, Access, Governance, and Intake (4 Bound)
 
 | Capability (Ver, Carrier) | Owner (`RiskClass`) | Owned Types and Actions |
 |---|---|---|
 | `arbeitsmittel` (`5.2.0`, `wasm-core/1`) | `systemverwaltung` (2) | `ex:Arbeitsmittel`, `ex:Miete`; `MieteBeantragen`, `MieteAusgeben`, `MieteBeenden`. |
-| `zugang` (`4.0.0`, `wasm-core/1`) | `systemverwaltung` (2) | `ex:Systemzugang`; `SystemzugangSetzen` through `keycloak-adapter`. |
+| `zugang` (`4.0.0`, `wasm-core/1`) | `systemverwaltung` (2) | `ex:Systemzugang`; `SystemzugangSetzen` through hardened RFC 7523 `keycloak-adapter`. |
 | `dokument-eingang` (`6.0.0`, `wasm-core/1`) | `posteingang` (2) | `ex:Eingangsdokument`, `ex:Dokumentfreigabe`; pre-model `C1` gate. |
+| `regelwerk-pflege` (`1.0.0`, `wasm-core/1`) | `regelwerksverantwortung` (2) | `ex:NormativVorlage`, `ex:RegelwerkEntwurf`; 4-Hold three-way `SoD`. |
 
-`dokument-eingang 6.0.0` pairs with zero-egress `dokument-leser` and `intake-broker`. Signed `betrieb/dokument-routing 1.0.0` decides 42 obligations and sends person files straight to `personalverwaltung` or `zeitwirtschaft` Holds without LLM calls. Non-person files use `extraktion 3.0.0` against stripped `Teilform` schemas. Unbound `regelwerk-pflege 1.0.0` owns `ex:NormativVorlage` and `ex:RegelwerkEntwurf`.
+`dokument-eingang 6.0.0` pairs with zero-egress `dokument-leser` and `intake-broker`. Signed `betrieb/dokument-routing 1.0.0` decides 42 obligations and sends person files straight to `personalverwaltung` or `zeitwirtschaft` Holds without LLM calls. Non-person files use `extraktion 3.0.0` against stripped `Teilform` schemas. Hardened `zugang-keycloak` (`apps/adapters/internal/keycloak/authority.go:46–72, 103`, `#196`) authenticates with RFC 7523 client assertions and rejects `forgejo`, `gitops`, `B3A`, `B3B`, and `B4` group mutations fail-closed.
 
 ### Nine Active Reference Schedules (`zeitplaene/`)
 
@@ -180,7 +181,7 @@ The Go `schedule-ticker` (schedule runner in `apps/scheduler/`) runs outside `St
 
 `generator/org` validates the acyclic `enterprise.units` tree (`id`, `parent`, `legalEntity`, `region`, `tariffGroup`). Under `nexus_v2#242`, `bind` does zero shadow subtree closure. It forwards raw `units` and `accounts[].units` into `declarations.authority` so `kernel-core/src/authority.rs` owns `subtree(u)` for `/v1/authorize` and `PG18` `FORCE RLS`.
 
-`bind` compiles `unitBindings` and `enterprise.ruleGovernance` into `org/applicability.json` (`org-applicability/v1`) and `org/bindings.json` (`org-bindings/v1`). Its algorithmic governance actions (`RegelwerkFreigeben`, `RegelwerkAbweichen` in `generator/org` and `nexus-enterprise.yaml`) stay distinct from the 43 ontology action files under `ontologie/aktionen/`. One canonical `RFC 8785` `applicability_digest` links both files to `authority_digest`, `rule_signatures_digest`, cohorts, contracts, and duties.
+`bind` compiles `unitBindings` and `enterprise.ruleGovernance` into `org/applicability.json` (`org-applicability/v1`) and `org/bindings.json` (`org-bindings/v1`). Under `#196`, `generator/org/org.py:3276` also compiles the zero-PII 4-bucket `org/s2-authority-policy.json` (`RoleBucket` `B1`–`B4`, `source_account` `SF-4`, dynamic unit templates, and statutory partitions) consumed by `nexus_v2` and `apps/bff`. Its algorithmic governance actions (`RegelwerkFreigeben`, `RegelwerkAbweichen` in `generator/org` and `nexus-enterprise.yaml`) stay distinct from the 54 ontology action files under `ontologie/aktionen/`. One canonical `RFC 8785` `applicability_digest` links both files to `authority_digest`, `rule_signatures_digest`, cohorts, contracts, and duties.
 
 Four fail-closed guards protect `org/` outputs:
 
@@ -252,7 +253,7 @@ Every enterprise check fails closed with explicit codes and writes zero partial 
 
 ### Cross-Repository Connections and Open Boundaries
 
-- **To `nexus_v2`:** `nexus-enterprise` pins `6dfcc9ce` in `kernel-commit` for `decl`, `pflichten`, `kernel-node check`, `kernel-worker`, `schema-pg-adapter`, and Chart `0.2.8`–`0.2.14` ([Appendix B.5](appendix-b-reference-matrix.md#b5-pinned-toolchain-solver-container-and-commit-pin-ledger)). Upstream `nexus_v2#309` still tracks `schema-pg-adapter` RLS synthesis while `LivePostgres18SchemaCheck` tests `migrationSql` directly. Direct `SPIFFE` schedule starts also await passage rows under `nexus_v2#311`.
+- **To `nexus_v2`:** `nexus-enterprise` pins `4b87c62d` in `kernel-commit` for `decl`, `pflichten`, `kernel-node check`, `kernel-worker`, `schema-pg-adapter`, and Chart `0.2.14`–`0.2.17` ([Appendix B.5](appendix-b-reference-matrix.md#b5-pinned-toolchain-solver-container-and-commit-pin-ledger)). Upstream `nexus_v2#309` still tracks `schema-pg-adapter` RLS synthesis while `LivePostgres18SchemaCheck` tests `migrationSql` directly. Direct `SPIFFE` schedule starts also await passage rows under `nexus_v2#311`.
 - **To `nexus-workspaces`:** `nexus-enterprise` reads Tier-4 `installation.yaml`, `streams/*.yaml`, and `tombstones.yaml` in `bind` without edits. It emits layer-neutral `budgets.yaml` and `schedulers/grants.json` without domain terms.
 - **To `nexus-normen`:** `nexus-enterprise` shares four-layer `rule-set.schema.json`, `OSCAL` 1.2.3 layouts, `DSSE` envelopes, and `BINDING_V2` `FORCE RLS` for `Normen-Linse` (effective norm lens) and `Lattice` (topology view).
 - **To `nexus_iac`:** `nexus-enterprise` delivers `kernel/enterprise.generated.yaml`, `budgets.yaml`, and adapter configs through pull requests before `Argo CD` syncs. `release.py drift --pull` and `Gate` verify every PR. `nexus-enterprise` consumes `workspace-cost-statement/v1` rows for exact PSP and `Kostenstelle` rollups.
@@ -262,7 +263,7 @@ Every enterprise check fails closed with explicit codes and writes zero partial 
 ## Key Takeaways
 
 - **One neutral kernel, one enterprise repo:** `nexus-enterprise` owns business semantics and keeps installation names out of sources.
-- **Closed `RDF`/`SHACL` stops drift:** Seven Turtle graphs, six closed shape files, and 43 ontology actions drive schemas, `CEL` rules, and `FORCE RLS`.
-- **Code computes, rules decide:** Four `dispatch/1` tables and 17 `<= 700 KiB` `wasm-core/1` modules (`21` bound of `22` authored) run beside 40 signed rule sets.
-- **Proactive checks need zero heavy engines:** `org/applicability.json` (`NS-1b`), dual-clock `horizon_scan`, and `A-OB2`/`A-OB4` checks (`NS-5`) catch drift before merge.
+- **Closed `RDF`/`SHACL` stops drift:** Seven Turtle graphs, six closed shape files, and 54 ontology actions drive schemas, `CEL` rules, and `FORCE RLS`.
+- **Code computes, rules decide:** Four `dispatch/1` tables and 18 `<= 700 KiB` `wasm-core/1` modules (`22/22` bound) run beside 48 signed rule sets.
+- **Proactive checks need zero heavy engines:** `org/applicability.json` (`NS-1b`), `org/s2-authority-policy.json` (4-bucket S2 policy), dual-clock `horizon_scan`, and `A-OB2`/`A-OB4` checks (`NS-5`) catch drift before merge.
 - **Digital-twin runs replace mocks:** `tools/sim/` runs an `AK-SIM-24` pure 90-day `SimCity` simulation behind the `C11`/`N61` wall and 16-role split.

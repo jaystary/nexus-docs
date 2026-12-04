@@ -1,18 +1,18 @@
 # Kapitel 04: Von der Fachanforderung zur geprüften Unternehmens-Fähigkeit
 
-> **Das Wichtigste in 30 Sekunden:** Product Owner und Fachbereiche gestalten Prozesse in Nexus als geprüfte Fähigkeiten auf einem gemeinsamen Fachmodell. Der Kern steuert 21 gebundene Fähigkeiten und neun Routine-Prüfungen sicher über die Betriebsmodi A und C. Ein sichtbares Kostenbuch ordnet jeden Euro direkt zu und schützt Budgets mit harten Monatsgrenzen.
+> **Das Wichtigste in 30 Sekunden:** Product Owner und Fachbereiche gestalten Prozesse in Nexus als geprüfte Fähigkeiten auf einem gemeinsamen Fachmodell. Der Kern steuert alle 22 gebundenen Fähigkeiten und neun Routine-Prüfungen sicher über die Betriebsmodi A und C. Ein sichtbares Kostenbuch ordnet jeden Euro direkt zu und schützt Budgets mit harten Monatsgrenzen.
 
 ## Wie Product Owner in Nexus arbeiten
 
 In vielen Unternehmen zerfällt eine Fachanforderung in Einzeltickets. Entwickler verteilen Geschäftsregeln über Formulare, Skripte und Handbücher. Niemand übersieht danach alle Fristen, Sonderfälle und Rechte.
 
-Nexus dreht diese Arbeitsweise um. Fachbereich und Entwicklung pflegen gemeinsam klare Fähigkeiten auf einem verbindlichen **Fachmodell**. Dieses Fachmodell beschreibt alle Datenobjekte, 43 fachliche Aktionen, Rollen, Fristen, sechs Referenzkataloge und fünf Datenschutzklassen zentral.
+Nexus dreht diese Arbeitsweise um. Fachbereich und Entwicklung pflegen gemeinsam klare Fähigkeiten auf einem verbindlichen **Fachmodell**. Dieses Fachmodell beschreibt alle Datenobjekte, 54 fachliche Aktionen, Rollen im 4-Klassen-Rollenmodell, Fristen, sechs Referenzkataloge und fünf Datenschutzklassen zentral.
 
 Die fünf Datenschutzklassen reichen von `öffentlich` über `normal`, `vertraulich` und `streng-vertraulich` bis zu `besonders` (Artikel 9 DSGVO). Für jede Fähigkeit bestimmt der Product Owner Datenobjekte und Befugnisse eindeutig. Keine zweite Fähigkeit ändert denselben Bestand direkt.
 
 Dabei gilt ein klares Prinzip: Code rechnet, Regelwerke entscheiden und der Kern protokolliert jeden Schritt. Bei Gesetzes- oder Tarifänderungen ändert sich allein das signierte Regelwerk. Der Rechenbaustein bleibt unverändert.
 
-**Praxisbeispiel Tarifänderung und Mindestlohn:** Der gesetzliche Mindestlohn steigt, oder ein Tarifvertrag ändert Zuschläge. Im Zielbild der `Regelwerk-Pflege` pflegt der Fachbereich die neue Regelversion ohne Programmänderung in der passenden Schicht. Dabei gilt die Rangfolge: `Gesetz` schlägt `Tarif`, `Tarif` schlägt `Betrieb`, `Betrieb` schlägt `Vertrag`. Zwei unabhängige mathematische Regelbeweiser prüfen zwölf Regelpflichten auf Lücken, Rechen- und Zahlengrenzen sowie Widersprüche. Erst bei null offenen Befunden öffnet das Prüftor die Freigabe. Nexus verwaltet 40 signierte Regelversionen, davon 10 gesetzliche und 30 betriebliche.
+**Praxisbeispiel Tarifänderung und Mindestlohn:** Der gesetzliche Mindestlohn steigt, oder ein Tarifvertrag ändert Zuschläge. Über die gebundene `Regelwerk-Pflege` pflegt der Fachbereich die neue Regelversion ohne Programmänderung in der passenden Schicht. Dabei gilt die Rangfolge: `Gesetz` schlägt `Tarif`, `Tarif` schlägt `Betrieb`, `Betrieb` schlägt `Vertrag`. Zwei unabhängige mathematische Regelbeweiser prüfen zwölf Regelpflichten auf Lücken, Rechen- und Zahlengrenzen sowie Widersprüche. Erst bei null offenen Befunden öffnet das Prüftor die Freigabe. Nexus verwaltet 48 signierte Regelversionen: 10 gesetzliche, 6 tarifliche und 32 betriebliche.
 
 Vor jeder Freigabe prüft Nexus Datenschutz, Vier-Augen-Prinzip und KI-freien Betrieb automatisch. Ein 90-Tage-Testsimulator der Entwicklung prüft das Zusammenspiel über drei Monatsabschlüsse ohne echte Produktivdaten.
 
@@ -31,13 +31,11 @@ Befolgen Sie sechs Schritte bei jeder Fähigkeit:
 5. Prüfen Sie den vollständigen Ablauf im KI-freien Betriebsmodus C.
 6. Geben Sie den Entwurf erst bei null offenen Prüfbefunden frei.
 
-## Die 21 gebundenen Fähigkeiten im Überblick
+## Alle 22 gebundenen Fähigkeiten im Überblick
 
-Nexus beschreibt 22 Fähigkeiten, bindet 21 fest ein und prüft sie in Tests (Stand `2026-11-29`). Vier laufen als Entscheidungstabellen direkt im Kern, siebzehn als gekapselte Rechenbausteine ohne Netzzugang.
+Nexus bindet alle 22 Fähigkeiten fest ein und prüft sie in Tests (Stand `2026-12-04`). Vier laufen als Entscheidungstabellen direkt im Kern, achtzehn als gekapselte Rechenbausteine ohne Netzzugang.
 
-Die 22. Fähigkeit `Regelwerk-Pflege` steuert Regeländerungen im Zielbild über vier Haltepunkte und trennt Autor, Fachprüfer und Freigeber strikt. Sie besteht Offline-Prüfungen und wartet auf ihre Einbindung.
-
-Die Tabelle ordnet alle 21 gebundenen Fähigkeiten denselben vier Geschäftsbereichen wie das Architekturhandbuch zu. Zwanzig tragen Risikoklasse 2, nur `verhandlung` trägt Risikoklasse 1.
+Die Tabelle ordnet alle 22 gebundenen Fähigkeiten denselben vier Geschäftsbereichen wie das Architekturhandbuch zu. Einundzwanzig tragen Risikoklasse 2, nur `verhandlung` trägt Risikoklasse 1.
 
 | Bereich | Fähigkeit | Verantwortung | Fachlicher Zweck |
 |---|---|---|---|
@@ -59,9 +57,10 @@ Die Tabelle ordnet alle 21 gebundenen Fähigkeiten denselben vier Geschäftsbere
 | **Finanzen, Abrechnung, Budgets & Kalkulation (3)** | Kalkulation (`kalkulation`) | Geschäftsleitung | Berechnet Kostensätze, Sozialabgaben und Preislisten. |
 | **Finanzen, Abrechnung, Budgets & Kalkulation (3)** | Kostenrechnung (`kostenrechnung`) | Rechnungswesen | Verwaltet Kostenstellen, Projektbudgets und Kostenbuchungen. |
 | **Finanzen, Abrechnung, Budgets & Kalkulation (3)** | Rechnung (`rechnung`) | Rechnungswesen | Erstellt Rechnungen, steuert Mahnungen und bucht Zahlungen. |
-| **Arbeitsmittel, Zugänge, Eingang & Steuerung (3 + 1)** | Arbeitsmittel (`arbeitsmittel`) | Systemverwaltung | Steuert Miete, Ausgabe und Rücknahme von Arbeitsmitteln. |
-| **Arbeitsmittel, Zugänge, Eingang & Steuerung (3 + 1)** | Systemzugang (`zugang`) | Systemverwaltung | Vergibt und entzieht Systemzugänge über geprüfte Freigaben. |
-| **Arbeitsmittel, Zugänge, Eingang & Steuerung (3 + 1)** | Dokumenteneingang (`dokument-eingang`) | Posteingang | Prüft Belege vor jeder KI und trennt Personendaten. |
+| **Arbeitsmittel, Zugänge, Eingang & Steuerung (4)** | Arbeitsmittel (`arbeitsmittel`) | Systemverwaltung | Steuert Miete, Ausgabe und Rücknahme von Arbeitsmitteln. |
+| **Arbeitsmittel, Zugänge, Eingang & Steuerung (4)** | Systemzugang (`zugang`) | Systemverwaltung | Vergibt und entzieht Fachzugänge mit Sperrliste für Schutzrollen (`B3A`/`B3B`/`B4`). |
+| **Arbeitsmittel, Zugänge, Eingang & Steuerung (4)** | Dokumenteneingang (`dokument-eingang`) | Posteingang | Prüft Belege vor jeder KI und trennt Personendaten. |
+| **Arbeitsmittel, Zugänge, Eingang & Steuerung (4)** | Regelwerk-Pflege (`regelwerk-pflege`) | Regelwerksverantwortung | Steuert Regeländerungen über vier Haltepunkte mit Drei-Rollen-Trennung. |
 
 Drei Schutzbeispiele aus dem Alltag:
 
@@ -97,7 +96,7 @@ KI-Modelle und KI-Assistenten (MCP) arbeiten strikt außerhalb der Kernsteuerung
 |---|---|---|---|
 | **Betriebsmodus A** | Geprüfter Modus mit Bestätigung | KI erstellt Vorschläge auf Risikoklasse 0 ohne Werkzeuge. Eine Fachperson bestätigt jede Wirkung am Haltepunkt. | Fachbereich bestätigt in der Werkbank. Sensible Vorgänge fordern Vier-Augen-Prinzip. |
 | **Betriebsmodus B** | Zielbild (noch nicht freigegeben) | Kalibrierte KI entscheidet später eng begrenzte Routinefälle innerhalb gemessener Vertrauensgrenzen und enger Risikoklassen. | Fachleitung und Prüftor setzen Grenzen. Blinde Stichproben prüfen Qualität. |
-| **Betriebsmodus C** | Geprüfter KI-Stillstand | Alle KI-Modelle stehen kontrolliert still. Alle 21 Fähigkeiten laufen deterministisch über Regelwerke und Haltepunkte weiter. | Betriebsführung schaltet um. Bei Störungen rastet der Kern automatisch ein. |
+| **Betriebsmodus C** | Geprüfter KI-Stillstand | Alle KI-Modelle stehen kontrolliert still. Alle 22 Fähigkeiten laufen deterministisch über Regelwerke und Haltepunkte weiter. | Betriebsführung schaltet um. Bei Störungen rastet der Kern automatisch ein. |
 
 Betriebsmodus C stoppt allein alle KI-Modelle, nicht den Geschäftsbetrieb.
 
@@ -127,14 +126,12 @@ Ungenutzte Grundlast weist das Kostenbuch als Gemeinkosten aus. Personennamen sp
 
 Für dieses Kapitel sind folgende offene Ausbaustufen wichtig (Gesamtübersicht in der [Einführung](../README.md)):
 
-- **Regelwerk-Pflege:** Die 22. Fähigkeit besteht Offline-Prüfungen und wartet auf ihre Einbindung.
 - **Betriebsmodus B:** Das Architekturmodell definiert diesen Modus, doch er wartet noch auf seine Freigabe.
-- **Live-Cloud-Nachweise:** Der Budget-Abgleich besteht Offline-Prüfungen. Live-Cloud-Läufe der Überwachung und des externen Zeugen stehen noch aus.
-- **Zweitfaktor:** Phase 1 nutzt die `Freigabe-Kennung`. Der Hardware-Zweitfaktor wartet noch auf die Web-Schnittstelle.
+- **Live-Cloud-Nachweise:** Der Budget-Abgleich und alle 22 Fähigkeiten bestehen lokale Tests. Live-Cloud-Läufe für den aktuellen Stand und den externen Zeugen stehen noch aus.
 
 ## Kernaussagen für die Praxis
 
-- **Fachmodell statt Einzeltickets:** Fachbereich und Entwicklung pflegen 21 gebundene Fähigkeiten und 40 signierte Regelversionen gemeinsam.
+- **Fachmodell statt Einzeltickets:** Fachbereich und Entwicklung pflegen alle 22 gebundenen Fähigkeiten und 48 signierte Regelversionen gemeinsam.
 - **Klare Grenzen und Fristen:** Jede Fähigkeit verwaltet eigene Datenobjekte mit fester Risikoklasse. Neun Routine-Prüfungen und der Fristen-Horizont (`T-30`, `T-7`, `T-0`) wachen kalendergeführt.
 - **Geschäftsbetrieb ohne KI-Abhängigkeit:** Betriebsmodus A und C bestehen die Prüfungen und sichern den Betrieb bei Störungen. Betriebsmodus B bleibt ein Zielbild.
 - **Transparente Kosten mit Schutzstopp:** Das Kostenbuch rechnet exakt gegen die Cloud-Rechnung ab. Es warnt bei 80 % und bremst bei 100 %.

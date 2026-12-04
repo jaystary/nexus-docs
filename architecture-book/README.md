@@ -6,7 +6,7 @@ The Nexus Architecture Book documents the design, security boundaries, and verif
 
 Nexus runs automated enterprise work, with or without AI agents, under declared rules and cryptographic proof. The deterministic kernel (`nexus_v2`) records every run step, human approval, external effect, and usage unit in an append-only PostgreSQL 18 journal. Every downstream layer consumes strictly versioned canonical JSON contracts and never forks kernel logic.
 
-All facts, counts, and version pins match the frozen baseline commits in [Appendix B.1](chapters/appendix-b-reference-matrix.md#b1-five-repository-inventory-and-verified-counts) (`2026-11-29`). Repositories advance independently on `main`. [Appendix B.6](chapters/appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries) records every open and unverified boundary. Each chapter separates machine-checked proofs from bounded checks, solver decisions, deterministic tests, and unverified cloud tasks.
+All facts, counts, and version pins match the verified baseline commits in [Appendix B.1](chapters/appendix-b-reference-matrix.md#b1-five-repository-inventory-and-verified-counts) (`2026-12-04`). Repositories advance independently on `main`. [Appendix B.6](chapters/appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries) records every open and unverified boundary, and [Appendix B.7](chapters/appendix-b-reference-matrix.md#b7-auditor-ready-berechtigungskonzept-and-verfahrensdokumentation-summary) summarizes the auditor-ready `Berechtigungskonzept`. Each chapter separates machine-checked proofs from bounded checks, solver decisions, deterministic tests, and unverified cloud tasks.
 
 ## How to Read This Book
 
@@ -44,37 +44,37 @@ Every chapter and appendix in this book follows ASD-STE100 controlled technical 
 ### Part II: The Deterministic Nexus Kernel (`nexus_v2`)
 
 - **Chapter 03:** [Kernel State Machine, Runs, Holds, and Authority](chapters/03-kernel-state-machine-and-authority.md).  
-  Pure core `no_std` crates, journal-folded `Lauf` transitions, `Gate` risk classes, Hold v3 design, dual clocks, and live authority.
+  Pure core `no_std` crates, journal-folded `Lauf` transitions, live Hold v3 `WebAuthn`, 4-bucket org-derived authority (`A5-v2`, `A1-Admin`), Store-2 `AuthEpoch`, and journaled `e_krl`.
 - **Chapter 04:** [Rule Evaluation, Obligations, and Sealed Persistence](chapters/04-kernel-rules-obligations-and-persistence.md).  
-  16-byte `DtNode` arenas, four-layer `Schicht` precedence, `Pflichten` obligations, `BINDING_V2` `FORCE RLS`, `C2SP`, and `SCITT`.
+  16-byte `DtNode` arenas, four-layer `Schicht` precedence, `Pflichten` obligations, `BINDING_V2` `FORCE RLS`, `LOGGED` nonces, `C2SP`, `SCITT`, and `D17` pseudonymous replay.
 
 ### Part III: Enterprise Domain Model and Surfaces (`nexus-enterprise`)
 
 - **Chapter 05:** [Enterprise Domain Model, Ontology, and Capabilities](chapters/05-enterprise-ontology-and-capabilities.md).  
-  Tier-3 `RDF`/`SHACL` ontology, deterministic compilation, 22 authored capabilities (`21` bound), `dispatch/1`, `wasm-core/1`, schedules, and `SimCity` twin.
+  Tier-3 `RDF`/`SHACL` ontology, deterministic compilation, 22 bound capabilities (`4` `dispatch/1`, `18` `wasm-core/1`), 48 rule sets, `org/s2-authority-policy.json`, hardened `zugang-keycloak`, and `SimCity`.
 - **Chapter 06:** [Human and Agent Surfaces: Werkbank, BFF, MCP, Intake, and CLI](chapters/06-human-and-agent-surfaces.md).  
-  `Rule-1` neutrality, six closed archetypes, `Werkbank`, stdlib `BFF`, `MCP` meta-tools, `intake-broker`, `dokument-leser`, and `PKCE` CLI.
+  `Rule-1` neutrality, six archetypes, Hold v3 `WYSIWYS`, 5-tab `/mitglieder` live N21 UX, 45-route `BFF`, `MCP` (`DPoP`, `LOGGED` nonces, standing-only OBO), `intake-broker`, and `PKCE` CLI.
 
 ### Part IV: Normative Compiler and Rule Governance (`nexus-normen`)
 
 - **Chapter 07:** [From Law to Signed Rule: The nexus-normen Pipeline](chapters/07-normen-pipeline-and-oscal-provenance.md).  
   Zero-egress `normativ-leser` (`seccomp-bpf`), `deviation_gate`, `OSCAL` 1.2.3 provenance, `DSSE`, `Pflichten`, and `QF_LIA` cohorts.
 - **Chapter 08:** [Rule Store, Effective Norm Lens, and 4-Hold Governance](chapters/08-rule-store-effective-lens-and-governance.md).  
-  Store-1 `rule_store` (`evaluation_source = false`), `FORCE RLS`, `Normen-Linse`, `CRIT-07` redaction, `horizon_scan`, and `Regelwerk-Pflege`.
+  Store-1 `rule_store` (`evaluation_source = false`), `FORCE RLS`, `Normen-Linse`, `CRIT-07`, `normen-api` (`30` paths) live `e_auth` & `SF-6` SoD, `horizon_scan`, and `Regelwerk-Pflege`.
 
 ### Part V: Workspace Isolation and AWS Cloud Base (`nexus-workspaces`, `nexus_iac`)
 
 - **Chapter 09:** [Workspaces, Isolation Boundaries, and Developer Surfaces](chapters/09-workspaces-isolation-and-dev-surfaces.md).  
-  `workspace-controller`, `vCluster` Streams, 17 `CEL` admission policies, `Kata`, `Connect Portal`, `Unkernel`, `Wisp`, and `CUR 2.0` budgets.
+  `workspace-controller`, `vCluster` Streams, 17 `CEL` policies, `B3A` partition lock, FGAP v2 pruning, `<= 10 s` Forgejo reconciler, `Kata`, `Connect Portal`, `Unkernel`, and `CUR 2.0` budgets.
 - **Chapter 10:** [Infrastructure, Key Custody, and End-to-End Verification](chapters/10-infrastructure-key-custody-and-verification.md).  
-  `OpenTofu` roots, EKS `1.36`, `Cilium`, `SPIRE`, `agentgateway`, `PgBouncer`, `S3 WORM`, KMS, `D17` witnesses, and verification pipeline.
+  `OpenTofu` roots, EKS `1.36`, `Cilium`, `SPIRE`, `agentgateway`, `PgBouncer`, `host-chart` `0.1.57` (9-field `authorityStore`), KMS custody, `D17` witnesses, and verification pipeline.
 
 ### Appendices
 
 - **Appendix A:** [Registered Technical Names, Identifier Families, and ASD-STE100 Glossary](chapters/appendix-a-glossary.md).  
   Locked spellings, author rules, `OD-NS-09` terminology map, identifier family key, and active-voice definitions of at most 20 words.
-- **Appendix B:** [Cross-Repository Reference Index and Verification Evidence Matrix](chapters/appendix-b-reference-matrix.md).  
-  Subsystem-to-repository map, `A1`–`P1` proof matrix, line budgets, pin-skew ledger, pinned toolchains, and explicit unverified boundaries.
+- **Appendix B:** [Cross-Repository Reference Index, Verification Evidence Matrix, and `Berechtigungskonzept`](chapters/appendix-b-reference-matrix.md).  
+  Subsystem-to-repository map, `A1`–`P1` proof matrix, line budgets, pin-skew ledger, pinned toolchains, open boundaries, and auditor-ready `Berechtigungskonzept` & `Verfahrensdokumentation` summary.
 
 ## List of Figures
 

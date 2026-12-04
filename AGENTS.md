@@ -7,7 +7,7 @@ Rules for people and automation maintaining `jaystary/nexus-docs`. Read this fil
 `nexus-docs` is the cross-repository documentation hub for the six-repository Nexus platform (`nexus_v2`, `nexus-workspaces`, `nexus_iac`, `nexus-enterprise`, `nexus-normen`, and `nexus-docs`). It hosts the hub overview, onboarding and verification entrypoints, the English Architecture Handbook (`architecture-book/`), and the German PO & Executive Guide (`executive-guide-de/`).
 
 - **100% Factual Verification:** Never invent repository paths, `Makefile` targets, version pins, test counts, schema keys, or live cloud claims. Verify every cross-repo fact directly against the sibling checkouts under `nexus-hub/` (read-only) before writing.
-- **Explicit Baseline Framing:** Keep the distinction clear between the frozen `2026-11-29` handbook editions (`architecture-book/` and `executive-guide-de/`, with `dist/` HTML/PDF builds) and HEAD-of-`main` hub navigation docs (`README.md`, `docs/`). Never claim an unverified live deployment or proof as complete.
+- **Explicit Baseline Framing:** Keep the distinction clear between the frozen `2026-12-04` handbook editions (`architecture-book/` and `executive-guide-de/`, with `dist/` HTML/PDF builds) and HEAD-of-`main` hub navigation docs (`README.md`, `docs/`). Never claim an unverified live deployment or proof as complete.
 - **Zero Non-Doc Mutations:** This repository owns documentation, diagrams, and handbook build/lint scripts only. Never copy runtime code, secrets, or proprietary third-party documents here.
 
 ## 2. Canonical Naming & Hygiene

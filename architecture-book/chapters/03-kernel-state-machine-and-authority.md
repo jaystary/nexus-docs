@@ -4,9 +4,9 @@
 >
 > - **Pure core and I/O shell:** Section 03.1 splits `no_std` `Pure core` crates from `I/O shell` drivers and servers.
 > - **Journal-folded runs:** Section 03.2 explains how each `Lauf` (capability run) folds append-only journal chains.
-> - **Gate and Holds:** Sections 03.3 and 03.4 detail `RiskClass 0`–`3`, `Vier-Augen` (four-eyes rule), Hold v3 `WebAuthn` (`N65a`), and cohort coalescing (`N65b`).
+> - **Gate and Holds:** Sections 03.3 and 03.4 detail `RiskClass 0`–`3`, `Vier-Augen` (four-eyes rule), live Hold v3 `WebAuthn` (`N65a`), `edge.rs` channel walls, and cohort coalescing (`N65b`).
 > - **Clocks and outage modes:** Section 03.5 covers `SecurityClock` and `BusinessClock` isolation (`N61`), `Mode A`/`C` (`N29`), and incident exit (`N65d`).
-> - **Authority and hot reloads:** Sections 03.6 through 03.8 explain authority graphs, bitemporal `OrgUnit` windows (`N63a`), `EpochSealer`, and `ArcSwap` reloads (`NC-3`).
+> - **Authority, Store-2, and reloads:** Sections 03.6 through 03.8 explain the 4-bucket authority engine (`A5-v2`, `A1-Admin`) and durable Store-2 `AuthEpoch`. They also cover live N21 routes, journaled `e_krl`, and `ArcSwap` reloads.
 
 ---
 
@@ -18,18 +18,18 @@ The `nexus_v2` kernel is a universal, deterministic Rust engine with zero enterp
 
 | Crate | Role | Lines | Responsibility |
 |---|---|---:|---|
-| `kernel-core` | `Pure core` (`no_std`) | 32,357 | Canonical JSON, `CEL`, `DtNode`, authority, `authorize`, `Gate`, `step`, `Hold`, `SCITT`. |
-| `kernel-load` | `Pure core` (`no_std`) | 17,149 | Declaration checks, `CEL` parser, `PG18` row SQL, `SMT` encoder. |
-| `kernel-shell` | `I/O shell` | 31,517 | Nine port traits, drivers, Holds, leases, timers, `EpochSealer`, `ArcSwap`, checkpoints. |
-| `kernel-node` | `I/O shell` | 20,374 | 51-route Client API (TLS 1.3 HTTP/1) and outbound HTTP/2 `mTLS`. |
-| `kernel-keys` | `I/O shell` | 2,568 | `Cell` (kernel cell) keys, Ed25519 checks, delegations, `WebAuthn` library, ML-DSA-44 framing. |
+| `kernel-core` | `Pure core` (`no_std`) | 39,099 | Canonical JSON, `CEL`, `DtNode`, 4-bucket authority, `authorize`, `Gate`, `step`, `Hold`, `SCITT`. |
+| `kernel-load` | `Pure core` (`no_std`) | 18,728 | Declaration checks, `CEL` parser, `PG18` row SQL, `SMT` encoder. |
+| `kernel-shell` | `I/O shell` | 40,908 | Nine port traits, drivers, Holds, Store-2 `AuthEpoch`, `e_krl`, `EpochSealer`, `ArcSwap`, checkpoints. |
+| `kernel-node` | `I/O shell` | 29,518 | 64-route Client API (TLS 1.3 HTTP/1), `S3KmsAuthorityStore`, and outbound HTTP/2 `mTLS`. |
+| `kernel-keys` | `I/O shell` | 2,621 | `Cell` (kernel cell) keys, Ed25519 checks, delegations, `WebAuthn` library, ML-DSA-44 framing. |
 | `kernel-worker` | `I/O shell` | 954 | Child `wasmtime` (`50.0.1`) sandbox for zero-import `wasm-core/1` modules. |
 
 `Pure core` (`kernel-core`, `kernel-load`) declares `#![cfg_attr(not(test), no_std)]` (so it is `no_std` outside tests) and compiles for `wasm32v1-none` with zero files, sockets, clocks, or threads. Every crate forbids `unsafe` and bans `unwrap`, `expect`, and `panic!` outside tests.
 
-`I/O shell` runs I/O through nine port traits (`Journal`, `Blobs`, `Signer`, `Clock`, `Decider`, `Effects`, `Advisor`, `Estimator`, and `Facts` for read-only external fact lookups at `ports.rs:506`). Every driver invokes `Pure core` functions for every decision.
+`I/O shell` runs I/O through nine port traits (`Journal`, `Blobs`, `Signer`, `Clock`, `Decider`, `Effects`, `Advisor`, `Estimator`, and `Facts` for read-only external fact lookups at `ports.rs:523`). Every driver invokes `Pure core` functions for every decision.
 
-Stateless `kernel-node` (kernel HTTP server) replicas share `PG18` and serve 51 OpenAPI 3.1 routes (`POST /v1/<call>`, `/healthz`, `/readyz`, `/v1/sim/clock`) over TLS 1.3 HTTP/1. For outbound `Bestand` (enterprise store) reads, effects, and advisor calls, `kernel-node` dials HTTP/2 (`h2`) over `SPIFFE` (workload identity spec) `mTLS` (mutual TLS) 1.3 with `TCP_NODELAY`.
+Stateless `kernel-node` (kernel HTTP server) replicas share `PG18` and serve 64 OpenAPI 3.1 routes (`POST /v1/<call>`, `GET /v1/events/stream`, `/healthz`, `/readyz`, `/v1/sim/clock`) over TLS 1.3 HTTP/1. For outbound `Bestand` (enterprise store) reads, effects, and advisor calls, `kernel-node` dials HTTP/2 (`h2`) over `SPIFFE` (workload identity spec) `mTLS` (mutual TLS) 1.3 with `TCP_NODELAY`.
 
 **Rejected alternatives:**
 
@@ -104,16 +104,16 @@ A `Hold` pauses work until an authorized human submits one canonical answer. The
 
 Decision `GO-5` keeps Hold v1/v2 byte-identical. `N11c` adds `SubjectPolicy` to `answer_for` for `target_subject` and `subject_ref` bans with rotatable `hmac-sha256:v2:<kid>:<hex>` keys and read-only `v1` checks. Explicit `target_subject` admits only that verified human in a declared role. That rule prevents deadlocks while `Vier-Augen` `answerers` bans hold. `POST /v1/holds` hides targeted Holds from others.
 
-### Opt-In Hold v3 `WebAuthn` Dynamic Linking (`N65a`)
+### Live Hold v3 `WebAuthn` (`N65a`), Mode 2d Enrollment, and First-Party Channel Wall
 
-Unsigned clicks risk CSRF, stale tabs, and silent payload swaps. `N65a` (`OD-NS-04`) implements opt-in Hold v3 `WebAuthn` (hardware browser auth) in `Pure core` and `I/O shell` (`kernel-core/src/hold.rs`, `kernel-shell/src/hold.rs`, `kernel-keys/src/webauthn.rs`). Hold v3 passes `Pure core` and `I/O shell` test suites, while `kernel-node` exposes zero Hold v3 HTTP routes today. Phase-1 `Werkbank` (enterprise web app) confirms Holds through `reviewId` with zero `WebAuthn` MFA step-up (`OD-UX-5`, [Appendix B.6](appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries)).
+Unsigned clicks risk CSRF, stale tabs, and silent payload swaps. `N65a` (`OD-NS-04`, `#370`) exposes live Hold v3 `WebAuthn` (hardware browser auth) routes in `kernel-node` (`hold.rs:282–802`). `kernel-core/src/hold.rs:393, 496` and `kernel-keys/src/webauthn.rs` back those routes.
 
-- **Server policy (`hold.eroeffnet` V6):** `open_v3` reads `rp_id` and `expected_origin` from `Setup`, derives `require_uv = (req.risk_class >= 2 || four_eyes)`, and creates a 256-bit CSPRNG `nonce`.
-- **Journaled keys:** `register_webauthn_credential` writes Ed25519 (COSE `-8`) or ES256/P-256 (COSE `-7`) keys to `webauthn/{factory}/{cred_hex}` with owner HMAC digests. `answer_v3` blocks revoked keys, checks monotonic `sign_count`, and commits `webauthn.verwendet` V1 with `frage.beantwortet` V4.
-- **Dynamic linking:** `dynamic_linking_challenge` hashes domain-separated JSON over `hold_id`, `revision`, `nonce`, `expected_content_digest`, witnesses, `disposition`, `choice`, `key`, `reason`, `caller_digest`, and `credential_digest`.
-- **Closed dispositions:** Callers pick one of six `HoldDisposition` values: `CONFIRM_WITNESS`, `CORRECT_AND_REPROVE`, `SPLIT_SINGLE_HOLD`, `OVERFLOW_REDRAFT`, `LEGAL_HOLD_QUARANTINE`, or `REJECT_TERMINAL`.
-- **Revision bumps:** `bump_revision` writes `hold.revision.erhoeht` V1 with a new digest and `nonce`. Stale tabs get `hold-superseded`. Unknown revisions get `hold-denied`.
-- **Date-only projection:** `project_operational` writes UTC date `YYYY-MM-DD` and a fresh-salted unlinkable pseudonym for `BetrVG § 87 Abs. 1 Nr. 6`.
+- **First-party channel wall (`edge.rs:51, 56, 108`):** `kernel-node` checks `nexus_channel == "first-party"`, omitted or `"first-party"` `client_trust_tier`, and zero RFC 8693 `act` claims. That wall guards Hold answers, `/v1/activate`, `/v1/staging*`, `/v1/webauthn-*`, `/v1/krl-update`, and `/v1/gate` (`authority`/`pin`). Non-first-party MCP, agent, or OBO tokens fail closed with `403`.
+- **Six live HTTP routes and `UV=true`:** `POST /v1/hold-v3-{open,inspect,challenge,answer}` and `/v1/webauthn-{register,revoke}` enforce unconditional `require_uv = true` (`hold.rs:400, 550`). They issue namespaced `v3:{id}` IDs and direct-from-kernel `WYSIWYS` (exact-view signing) canonical `delta` blobs.
+- **Run-bound consent and real-person four-eyes:** Consent Holds bind `reason` and canonical `expected_content_digest` (`kernel-node/src/hold.rs:168, 354`, Fix #2). Four-eyes Hold v3 checks require real `person: Some(_)` bindings (`Fix #3`) so anonymous accounts never bypass self-approval blocks.
+- **Mode 2d enrollment (`hold.rs:652`):** `POST /v1/webauthn-register` requires new-key `pop` proof-of-possession and `allow_synced_passkeys` backup checks. It requires unit-scoped two-human Mode 2d `credential-enroll` quorum (`onboarding-quorum`, `existing-key-cosigner`, `tier0-recovery`) bound to `cell_origin`.
+- **Journaled keys and dynamic linking:** `register_webauthn_credential` writes Ed25519 (COSE `-8`) or ES256/P-256 (COSE `-7`) keys to `webauthn/{factory}/{cred_hex}` with owner HMAC digests. `answer_v3` blocks revoked keys, checks monotonic `sign_count`, and commits `webauthn.verwendet` V1 with `frage.beantwortet` V4.
+- **Closed dispositions and revision bumps:** Callers pick one of six `HoldDisposition` values (`CONFIRM_WITNESS`, `CORRECT_AND_REPROVE`, `SPLIT_SINGLE_HOLD`, `OVERFLOW_REDRAFT`, `LEGAL_HOLD_QUARANTINE`, `REJECT_TERMINAL`). `bump_revision` writes `hold.revision.erhoeht` V1 with a fresh `nonce`, and `project_operational` emits UTC date-only pseudonyms for `BetrVG § 87 Abs. 1 Nr. 6`.
 
 ### Cohort Coalescing (`N65b`) and Re-Ratification (`N65f`)
 
@@ -152,42 +152,66 @@ Feature `N65d` gates every `Mode C` exit on `POST /v1/set-mode`:
 
 ---
 
-## 03.6 Authority Computation, `installation_authority`, and Bitemporal Org Units (`N63a`)
+## 03.6 Org-Derived Authority, 4-Bucket Taxonomy, and Durable Store-2 `AuthEpoch`
 
 Nexus rejects ad-hoc permission checks, stale JWT claims, and unsealed database views. `kernel-core::authority::compute` derives the authority relation as a pure total function that stops at `MAX_WORK = 65,536` steps.
 
 ### Chains, `start`/`use` Edges, and Per-Step `authorize` (`Auth-A1`–`Auth-A10`)
 
-Declarations list direct `Plain`, `Start`, and `Answer` rows beside `Edge` (`use`) and `Accept` rules. `compute` builds direct and chained rows under six rules:
+Declarations list direct `Plain`, `Start`, `Answer`, and administrative rows beside `Edge` (`use`) and `Accept` rules. `compute` builds direct and chained rows under six rules:
 
-- **Acyclicity (`Auth-A1`):** Capability cycles and `OrgUnit` parent cycles fail closed.
-- **Limits and class (`Auth-A2`):** Budget limits narrow along `use` chains (same currency only). Risk classes take the supremum.
+- **Acyclicity (`Auth-A1`, `A1-Admin`):** Capability cycles, `OrgUnit` parent cycles, and administrative delegation cycles fail closed (`org.rs:1098`, `Relation.lean:1415`).
+- **Limits and class (`Auth-A2`, `O27`):** Budget limits narrow along `use` chains and `o27_limit_meet` (`org.rs:1959`) across same-currency bounds. Risk classes take the supremum.
 - **No amplification (`Auth-A3`):** Chained calls never widen direct rights without an escalation finding.
 - **Duty separation (`Auth-A4`):** No account holds conflicting start and answer roles across separated decisions.
-- **Grant monotonicity (`Auth-A5`):** Authority edits pass only when a distinct merger holds every new right.
-- **Reachability and windows (`Auth-A8`, `Auth-A10`, `O27`):** `compute` emits rows only for reachable states. Memberships expire (`180`-day default), and expired memberships or principals grant zero rows.
+- **Grant monotonicity (`Auth-A5`, `A5-v2`):** `A5` stays untouched for non-admin changes, including exact non-unit `row_rule` coverage (`#371`). `A5-v2` gates org-derived admin grants (`Relation.lean:1560–1735`).
+- **Reachability and windows (`Auth-A8`, `Auth-A10`, `O27`):** `compute` emits rows only for reachable states. Coalesced standing renewals (`#365`) preserve temporary windows, and expired memberships grant zero rows.
 
-One state visit sets authorization scope (`O25`). Before each `read`, `read-all`, `act`, `use`, or `agent-step`, the driver calls `kernel_core::authorize::authorize` (`Auth-A9`). That call checks state, relation digest, row rule, class, limit, and dual-day membership windows (valid-on business day plus recorded-at day). External callers invoke `POST /v1/authorize` live so revocations stop the next call.
+One state visit sets authorization scope (`O25`). Before each `read`, `read-all`, `act`, `use`, or `agent-step`, the driver calls `kernel_core::authorize::authorize` (`Auth-A9`). That call checks state, relation digest, row rule, class, limit, and dual-day membership windows. External callers invoke `POST /v1/authorize` and `POST /v1/views` (which tails live authority under `#365`) so revocations stop the next call.
+
+### 4-Bucket Role Taxonomy, Modes 1–3b, and Dynamic Project Units (`#373`)
+
+`kernel-core/src/authority/org.rs:175, 516, 2658` implements the Org-Derived Authority Engine over five `RoleBucket` (role bucket class) partitions and four first-class administrative rows (`AdminGrant`, `AdminRevoke`, `AdminUnitCreate`, `AdminUnitClose`):
+
+| Bucket | Class and Examples | Mutation Mode and Protection Wall |
+|---|---|---|
+| **`B1`** | Birthright roles (`<= normal` `DataClass`) | Mode 2a commit-time kernel recomputation on HR unit changes (`MF-3`, `MF-5`). |
+| **`B2`** | Operational roles (`leitung`, specialist, project) | Mode 1 bounded `Vertretung` (bounded delegation) or Mode 2 Clean-Manager `AdminGrant` (`A5-v2`). |
+| **`B3A`** | Elected statutory roles (`betriebsrat`, `sbv`, `jav`) | Mode 3a attested statutory facts (`BetrVG §§ 21–25`, 4-year term); employer Mode 1/2 edits refused (`MF-7`). |
+| **`B3B`** | Appointed oversight roles (`DPO`, internal audit) | Mode 3b-Oversight appointment and recall-protected removal requiring partition co-signature (`SF-8`). |
+| **`B4`** | Tier-0 infrastructure roles (`tier0_dedicated`) | Mode 3b-Tier0 `>= 2` hardware signers; isolated from daily Mode 1/2 requests (`SF-9`). |
+
+Four transition modes govern daily changes without Git pull requests while keeping statutory walls intact:
+
+- **Mode 1 (`Vertretung`, `Transfer`, `DualNotifiedGrant`):** Peer or downward delegation enforces `O27` limit meet, `passiv` substitute window caps (`SF-1`), and `source_account` tracking (`SF-4`). Revocations cascade eagerly into `AuthEpoch`, and transfers trigger atomic revoke-on-transfer (`SF-5`).
+- **Mode 2 (`Clean-Manager` and Dynamic Units):** Unit managers grant scoped `B2` roles inside their `OrgUnit` subtree without holding operational rights themselves. `MF-3` bans company-root moves, and `MF-10` checks quorum satisfiability. Managers spawn `DynamicUnitTemplate` project or service units (`org.rs:490`) with `atomic_revoke_on_close: true`, while `B3A` and `B4` subtrees forbid dynamic units.
+- **Mode 3a and 3b (Statutory, Oversight, and Tier-0):** Mode 3a verifies signed statutory election facts (`org.rs:2435`) exempt from `longest_term` caps and blocks peer removal. Mode 3b enforces recall co-signatures on `B3B` (`org.rs:2561`) and two-signer hardware quorums on `B4`.
+- **Constant-shape `SoD` and observers (`SF-6`, `SF-7`):** `SF-6` blocks delegation of non-delegable governance roles, and `SF-7` returns constant-shape `SoD` refusals without leaking hidden roles. Read-only `kernel-shell/src/observers.rs:24–47` runs HR drift and velocity checks without writing mutations.
+
+Three dormant Spec-17 form hooks ship off by default (`#373`): `PrincipalKind::Agent` (`window.rs:125`), optional `AgentLedger` (`org.rs:1549`), and `lauf.begonnen.agent_mediated` defaulting `false` (`driver.rs:1266`). Archived research specs `research/16-org-derived-authority-holistic-spec.md`, `research/17-org-resident-agents-boards-and-federation-spec.md`, and `research/18-decision-intelligence-and-verifiable-dsl-spec.md` stay specification-only beyond the implemented `#373` baseline.
 
 ### Layer-2 `installation_authority` (`N21b`)
 
 Scheduled workloads (`schedule-ticker`, schedule runner) present fixed `SPIFFE` SVIDs instead of human JWTs:
 
 - **`installation_authority.start[]`:** `kernel-load` merges `(subject, capability)` `Kind::Start` rows for non-stream, non-controller `SPIFFE` workloads before `compute()` checks `Auth-A1`–`Auth-A4` (and `Auth-A5` on `gate::authority`). It lowers isolated `install_chains[capability]` rows from reachable `Plain` rows, disjoint from `DIRECT_CHAIN`, `use` chains, Holds, and views.
-- **`installation_authority.stock_view[]`:** `kernel-load` pairs `(subject, object_type, capability)` (cap `64`) with `start[]` and object views. `kernel-node` clears `person`, `units`, and `roles` and signs assertion field `stock_capabilities`. `schema-pg-adapter` maps that field to SQL context column `bestand_capabilities` (`schema.rs:1138`) so `FORCE RLS` (forced row security) runs only on `readAllAllowed && !besonders` tables.
+- **`installation_authority.stock_view[]`:** `kernel-load` pairs `(subject, object_type, capability)` (cap `64`) with `start[]` and object views. `kernel-node` clears `person`, `units`, and `roles` and signs assertion field `stock_capabilities`. `schema-pg-adapter` maps that field to SQL context column `bestand_capabilities` (`schema.rs:1429, 2442`) so `FORCE RLS` (forced row security) runs only on `readAllAllowed && !besonders` tables.
 
-### Bitemporal `OrgUnit` Windows and Epoch Vectors (`N63a`)
+### Bitemporal `OrgUnit` Windows, Store-2 `AuthEpoch`, and `#294` Crypto-Shredding (`N63a`, `#373`)
 
-Flat unit lists erase history and let backdated edits rewrite audits. `N63a` (`OD-NS-03`) replaces flat `Account.units` with bitemporal `UnitAssignment` windows `(unit, valid_from, valid_until, recorded_from, recorded_until)`. `kernel-load` and `kernel-core` reject inverted bounds (`AuthorityValue`) and overlapping rectangles (`AuthorityTwice`). On `ChangeKind::Authority`, `gate::authority` enforces append-only recording windows and catches renewals in `Auth-A5`.
+Flat unit lists erase history and let backdated edits rewrite audits. `N63a` (`OD-NS-03`) replaces flat `Account.units` with bitemporal `UnitAssignment` windows `(unit, valid_from, valid_until, recorded_from, recorded_until)`. `kernel-load` and `kernel-core` reject inverted bounds (`AuthorityValue`) and overlapping rectangles (`AuthorityTwice`). On `ChangeKind::Authority`, `gate::authority` enforces append-only recording windows, admits one-time `N13i` unique `person` genesis bindings (`#366`), and keeps active unmerged PR webhook re-evaluations idempotent (`#367`).
 
-`N63a` also closes mid-run drift:
+Store-2 `AuthEpoch` (authority epoch snapshot, `#373`) eliminates process-local `N63a` overlay loss across restarts and multi-replica fleets:
 
-- **Child `use` inheritance:** `resolve_child_capability` copies parent `(rule_epoch, rule_epoch_root)` verbatim into child `lauf.begonnen` V2 and resolves versions from `EpochSnapshot` closures.
-- **Per-step `epoch_vector`:** All 22 transition records stamp `(e_norm, norm_epoch, e_auth, e_krl)`. `driver::fold` verifies every stamp and blocks unstamped downgrades.
+- **Durable Store-2 chain (`auth_epoch.rs:41`):** Accepted authority transitions append signed `befugnis.epoche` records onto `epoche/befugnis/{factory}`. `kernel-node` writes pseudonymous ledger snapshots to `S3 WORM` with `If-None-Match: "*"` (`authority_store.rs:6, 638`).
+- **`#294` KMS-DEK crypto-shredding (`authority_store.rs:13, 380`):** `S3KmsAuthorityStore` separates witness-readable pseudonymous ledgers (`ledgerPrefix`) from encrypted identity links (`identityLinkPrefix`). Per-subject KMS `DEK`s bind a 4-key `EncryptionContext` (`nexus:purpose`, `nexus:installation`, `nexus:factory`, `nexus:subject`), configured by the 9-field Helm `authorityStore` contract (`values.schema.json:470`). Operators erase raw PII permanently when they delete one subject's `DEK`. Off-host `D17` `replay_auth_epoch_chain()` (`auth_epoch.rs:591`) verifies the chain identically before and after shredding with zero KMS calls.
+- **Tier-4 `prod` zero-PII guard (`auth_epoch.rs:1019`, `gate.rs:2102`):** Production cells reject raw PII in `declarations.authority.accounts[]` fail-closed (`PII_FORBIDDEN`) unless a `Kind::KeyAuthority`-signed, origin-bound DPO override (`dpo_pii_override` + `dpo_override_attestation`) verifies.
+- **Live N21 API, tailing, and SSE (`authority_api.rs:3`, `lib.rs:342`):** Five routes (`/v1/authority/{directory,compare,propose,unit-create,unit-close}`) serve live authority with multi-replica Store-2 tailing and an atomic `X-Nexus-Auth-Epoch` response header. `GET /v1/events/stream` emits `befugnis.epoche`, `einheit.angelegt`, and `einheit.geschlossen` invalidation events without polling.
+- **Child `use` inheritance and `epoch_vector`:** `resolve_child_capability` copies parent `(rule_epoch, rule_epoch_root)` verbatim into child `lauf.begonnen` V2. All 22 transition records stamp `(e_norm, norm_epoch, e_auth, e_krl)` so `driver::fold` blocks unstamped downgrades.
 
 ---
 
-## 03.7 Two-Speed Epoch Sealer and Lock-Free `ArcSwap` Hot Reloads (`NC-3`)
+## 03.7 Two-Speed Epoch Sealer, Journaled `e_krl`, and Lock-Free `ArcSwap` Reloads (`NC-3`, `D-05`, `D-10`)
 
 Pod restarts on every `Regelwerk` change disrupt traffic, and queries against mutable tables break replay and invite rollbacks. `N62c` (`NC-3`, `#281`) combines two-speed sealing with wait-free `ArcSwap` (lock-free pointer) snapshots.
 
@@ -202,15 +226,16 @@ Three guards stop stale replicas:
 - **Causality barrier (`/v1/begin`):** Callers send `X-Nexus-Min-Epoch` (or `required_min_epoch`). Replicas behind that epoch catch up or return `503 epoch-not-reached`.
 - **Freshness cap:** `epoch_age_ms` reads `SecurityClock`. Stale directories past `maxEpochStaleness` refuse runs without an offline four-eyes `ModeCAuthorization` (`<= 30` days).
 
-### Zero-Lock `ArcSwap` Hot Reloads
+### Zero-Lock `ArcSwap` Hot Reloads, Journaled `e_krl`, and Offline Tier-0 Quorum
 
 `kernel-shell` and `kernel-node` pin `arc-swap = "=1.9.5"` (zero transitive deps, zero `Pure core` footprint) for wait-free swaps:
 
 - **`ArcSwap<BTreeMap<String, Arc<RuleDirectory>>>`:** `RuleDirectoryStore` shares snapshots through `Arc::clone` with `64` hot and `8` cold epochs. A cgroup `ShardCache` LRU caps RAM at `<= 25%` (`256 MiB` fallback) and re-verifies cold shards.
 - **`ArcSwap<InstalledIndex>` and `ArcSwap<RuntimePolicy>`:** `kernel-shell` replaces `O(N)` scans with `O(log N)` capability lookups after `/v1/link`.
-- **`ArcSwapOption` overlays (`N63a`):** `kernel-shell` publishes wait-free authority (`e_auth`) and forward-only `KRL` (key revocation list, `e_krl`) overlays so revocations apply immediately without torn reads.
+- **Durable Store-2 `e_auth` and `e_krl` (`D-05`, `#370`, `#373`):** `kernel-shell` tails durable `epoche/befugnis/{factory}` snapshots into wait-free `e_auth` overlays. It replays Cell-wide `befugnis/krl` (`install.rs:37`, `POST /v1/krl-update`, `nexus:krl-update:v2`) before `AUTHORITY_CHAIN`. Watched `keys` files (`list_file`, `digest_file`) ratchet revocations and `until` caps monotonically without pod restarts.
+- **Offline Tier-0 quorum (`D-10`, `config.rs:344`):** When Forgejo is unreachable, `allow_offline_quorum: true` (`install.rs:1314`) admits `forge: None` Tier-0 hardware-quorum authority transitions. Those transitions enforce distinct real `person` accounting and emit `authority.offline_mode` verdict markers.
 
-Compiled 16-byte `DtNode` (decision-tree node, `kernel-core/src/dt.rs`) evaluation meets `< 5 µs` p50 across 5,000 rules in release benchmarks (`Tested` in `dt.rs`, `epoch.rs`; proposal target). Wait-free `ArcSwap` swaps `RuleDirectory` snapshots without pod restarts.
+Compiled 16-byte `DtNode` (decision-tree node, `kernel-core/src/dt.rs`) evaluation meets `< 5 µs` p50 across 5,000 rules in release benchmarks (`Tested` in `dt.rs`, `epoch.rs`; proposal target). Wait-free `ArcSwap` swaps `RuleDirectory`, `e_auth`, and `e_krl` snapshots without pod restarts.
 
 ---
 
@@ -220,30 +245,30 @@ Compiled 16-byte `DtNode` (decision-tree node, `kernel-core/src/dt.rs`) evaluati
 
 | Property / Feature | Enforced Invariant or Failure Mode | Claim Level and Evidence |
 |---|---|---|
-| Authority (`Auth-A1`–`A8`, `A10`, `N63a`) | Cycles, amplifications, `SoD` conflicts, and overlapping `OrgUnit` windows fail closed. | Proved (`Lean 4` `Befugnis/`: 122 theorems) + `DRT`. |
+| Authority (`Auth-A1`–`A8`, `A10`, `A1-Admin`, `A5-v2`, `N63a`) | Cycles, amplifications, `SoD` conflicts, `B3A`/`B4` breaches, and overlapping `OrgUnit` windows fail closed. | Proved (`Lean 4` `Befugnis/`: 134 theorems; `Relation.lean:1415–1735`) + `Kani` (`3` harnesses + `3` mutants) + `DRT`. |
 | Per-step `authorize` (`Auth-A9`) | Admits calls only under active state, row rule, class, limit, and dual-day window. | Proved on `Charon`/`Aeneas` Rust (`beweis/`: 64 theorems) + `Kani`. |
 | Run fold (`X1`–`X3`) and effects (`X4`, `O1`) | Replay matches history; effects run at most once across crashes and `SIGKILL`. | Proved (`Lauf/Schritt.lean`: 51 theorems for `X1`–`X3`); Model checked + Tested (`Quint`/`TLC` + `make kill-pg` for `X4`, `O1`). |
 | `Gate` and Risk Classes (`F1`–`F4`) | Errors and absent rules or blocks yield `verletzt`; unknown objects take `RiskClass 2`. | Proved (`Gate.lean`: 2, `Gate/Kern.lean`: 11; 13 theorems) + 50,000-seed `DRT`. |
-| Hold v3 `answer_for_v3` (`N65a`) | Enforces `Vier-Augen`, closed `HoldDisposition` values, and revision checks in `Pure core`. | Proved (`Lauf/Antwort.lean`: 60 theorems) + 50,000-seed `DRT`. |
-| Hold v3 `WebAuthn`, `sign_count`, cohort caps (`N65a`, `N65b`) | Checks `WebAuthn` linking, monotonic `sign_count`, and `QueueCapacity` limits in `I/O shell`. | Tested (`kernel-shell/tests/ns3b.rs`, `kernel-keys/src/webauthn.rs`, `kernel-drt`); zero HTTP routes today. |
-| Mode A/C and Clock (`N29`, `N61`, `N65d`) | Corrupt chains fold to `Mode C`; `SimClock` refuses `"prod"`; exit needs signed evidence. | Checked within bounds (`Kani` latch proof) + Tested (`kernel-sim`, `kernel-node`). |
+| Hold v3 `WebAuthn` & channel wall (`N65a`, `N65b`, `D-04`) | Enforces `nexus_channel == "first-party"`, `UV=true`, `WYSIWYS` delta, `person: Some(_)`, Mode 2d enrollment, and cohort caps. | Proved (`Lauf/Antwort.lean`: 65 theorems) + Tested (`kernel-node/src/hold.rs`, `edge.rs`, `ns3b.rs`, `DRT`). |
+| Store-2 `AuthEpoch` & `#294` shredding (`#373`) | Durable `epoche/befugnis/{factory}`, 4-key KMS `DEK`, `D17` pseudonymous replay, `prod` zero-PII guard, live N21 routes, SSE. | Tested (`kernel-shell/tests/store2_and_fixes.rs`, `kernel-node/tests/authority_n21.rs`). |
+| Mode A/C, Clock, `e_krl`, & Tier-0 (`N29`, `N61`, `D-05`, `D-10`) | Corrupt chains fold to `Mode C`; `SimClock` refuses `"prod"`; journaled `befugnis/krl` ratchets revocations; offline quorum gates `forge: None`. | Checked within bounds (`Kani` latch proof) + Tested (`kernel-sim`, `kernel-node`). |
 | `DtNode` evaluation (`N62c`) | Compiled 16-byte decision-tree walks match layered sequential rule evaluation. | Proved (`Regeln/Entscheidungsbaum.lean`: 64 theorems) + `Kani` + `DRT`. |
-| `EpochSealer` and `ArcSwap` (`NC-3`) | Blocks absent statutory floors, witness rollbacks, and child `use` epoch drift; swaps without restarts. | Tested (`kernel-shell/tests/epoch.rs`: 10, `kernel-node/tests/epoch.rs`: 4, `kernel-keys/tests/delegation.rs`: 3). |
+| `EpochSealer` and `ArcSwap` (`NC-3`) | Blocks absent statutory floors, witness rollbacks, and child `use` epoch drift; swaps without restarts. | Tested (`kernel-shell/tests/epoch.rs`, `kernel-node/tests/epoch.rs`, `kernel-keys/tests/delegation.rs`). |
 
 **Explicit open boundaries:**
 
 - **Unbuilt proofs:** Envelope theorem `ENV`, checkpoint consistency `E2`, cross-run `Auth-A9` limits, and `X3` pause/resume bounds stay open.
-- **Hold v3 HTTP boundary (`N65a`, `N65b`, `N65f`):** Hold v3 `WebAuthn`, cohort coalescing, and re-ratification pass `Pure core` and `I/O shell` suites. `kernel-node` exposes zero Hold v3 HTTP routes today.
-- **Tooling and overlays:** `beweis/` trusts `Charon`/`Aeneas`. `N63a` overlays stay process-local until operators republish them after restart.
+- **Trusted extraction and live cloud scope:** `beweis/` trusts `Charon`/`Aeneas`. Live AWS deployment of `nexus_v2@0e625a6` (`0.2.17`), Store-2 `S3KmsAuthorityStore` KMS envelopes, and cross-account `D17` witness replay await cloud probe runs ([Appendix B.6](appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries)).
+- **Spec-only research tracks:** `research/16`–`18` (`Spec 17` org-resident agents/boards/federation beyond the 3 dormant hooks, and `Spec 18` verifiable DSL) remain unimplemented specifications.
 
 ### Connections to Neighboring Repositories
 
 `nexus_v2` sits at the dependency root and imports zero sibling code:
 
-- **`nexus-normen`:** `nexus-normen` extracts `Regelwerk` shards, runs dual-solver `Pflichten` (`Z3` `5.4.1`, `cvc5` `1.4.2`), and signs `DSSE` envelopes for `EpochSealer`.
-- **`nexus-enterprise`:** `nexus-enterprise` defines 22 authored capabilities (`21` bound: `4` `dispatch/1`, `17` compiled `wasm-core/1`; `regelwerk-pflege` unbound) and runs `schema-pg-adapter` over HTTP/2 `mTLS` with `BINDING_V2` `FORCE RLS`. `intake-broker` and `schedule-ticker` start runs, and `Werkbank` reads live state through `BFF`.
-- **`nexus-workspaces`:** `workspace-controller` connects over `SPIFFE` for `gate`, `usage-append`, `stream-*`, and `publish`. `vCluster` and `Kata` isolate Streams.
-- **`nexus_iac`:** `nexus_iac` provisions `PG18`, `PgBouncer`, `SPIRE`, AWS KMS keys, `S3 WORM` buckets, and off-host `C2SP` witness declarations with `OpenTofu` and `Argo CD`.
+- **`nexus-normen`:** `nexus-normen` extracts `Regelwerk` shards, runs dual-solver `Pflichten` (`Z3` `5.4.1`, `cvc5` `1.4.2`), and signs `DSSE` envelopes. `normen-api` also binds live `/v1/authority/directory` (`e_auth`) over HTTP/2 `SPIFFE` `mTLS`.
+- **`nexus-enterprise`:** `nexus-enterprise` binds all 22 capabilities (`4` `dispatch/1`, `18` `wasm-core/1`) and runs `schema-pg-adapter` with `LOGGED` nonces and causal `auth_epoch` watermarks. `Werkbank` wires live Hold v3 `WebAuthn` and 5-tab `/mitglieder` N21 routes.
+- **`nexus-workspaces`:** `workspace-controller` connects over `SPIFFE` for `gate`, `body.genesis`, `approval_keys`, `usage-append`, `stream-*`, and `publish`, while enforcing `B3A` partition locks and FGAP v2 pruning.
+- **`nexus_iac`:** `nexus_iac` provisions `PG18`, `PgBouncer`, `SPIRE`, hardware `KeyAuthority` and KMS Ed25519 keys, 9-field Store-2 `authorityStore` prefixes, `S3 WORM` buckets, and off-host `D17` witness declarations.
 
 ---
 
@@ -251,6 +276,6 @@ Compiled 16-byte `DtNode` (decision-tree node, `kernel-core/src/dt.rs`) evaluati
 
 - **Pure core separation:** `kernel-core` and `kernel-load` compile `#![cfg_attr(not(test), no_std)]` for `wasm32v1-none` with zero I/O, clocks, or `unsafe`.
 - **Crash-safe folds:** Every `Lauf` folds append-only records and writes `wirkung.versucht` first so effects run at most once (`X4`).
-- **Accountable Holds:** `RiskClass 0`–`3`, `Vier-Augen`, and tested Hold v3 `WebAuthn` (`N65a`, no HTTP route yet) plus cohort coalescing (`N65b`) guard approvals.
-- **Fail-closed outages:** `SecurityClock` isolation (`N61`), `Mode C` latching (`N29`), and signed incident blocks (`N65d`) guard outages.
-- **Fast evaluation and wait-free reloads:** `DtNode` evaluation meets `< 5 µs` p50 (`Tested` benchmark, proposal target), while `EpochSealer` and `ArcSwap` (`NC-3`) swap `RuleDirectory` snapshots without restarts.
+- **Live Hold v3 `WebAuthn` and channel walls:** Six HTTP routes enforce `UV=true`, direct-from-kernel `WYSIWYS`, `person: Some(_)` four-eyes, Mode 2d enrollment, and `nexus_channel == "first-party"`.
+- **Durable Store-2 `AuthEpoch` and 4-Bucket authority:** `epoche/befugnis/{factory}`, `#294` KMS-DEK crypto-shredding, `A1-Admin`, `A5-v2`, `B1`–`B4`, and journaled `befugnis/krl` eliminate process-local drift across restarts.
+- **Fast evaluation and wait-free reloads:** `DtNode` evaluation meets `< 5 µs` p50 (`Tested` benchmark, proposal target), while `EpochSealer`, Store-2 tailing, and `ArcSwap` swap snapshots without restarts. See [Appendix B.7](appendix-b-reference-matrix.md#b7-auditor-ready-berechtigungskonzept-and-verfahrensdokumentation-summary) for the auditor-ready `Berechtigungskonzept`.

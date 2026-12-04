@@ -217,7 +217,7 @@
     <text x="402" y="602" class="font box-title">Three-Line C2SP Checkpoint</text>
     <text x="402" y="636" class="font box-sub">kernel-shell Signer (KMS)</text>
     <text x="402" y="660" class="font box-sub">Ed25519 (probed 125cc96f)</text>
-    <text x="402" y="684" class="font box-sub-muted">4b87c62 unprobed · 0 ext.</text>
+    <text x="402" y="684" class="font box-sub-muted">0e625a6 unprobed · 0 ext.</text>
   </g>
 
   <!-- Box 10: replay-verifier (D17) (Dashed: Declared / Wave 4) -->

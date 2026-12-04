@@ -576,7 +576,7 @@ def build_named_page_css(specs: List[DocSpec]) -> str:
       margin-bottom: 5pt;
     }}
     @bottom-left {{
-      content: "Verified Baseline 2026-11-29  ·  ASD-STE100 Controlled Technical English";
+      content: "Verified Baseline 2026-12-04  ·  ASD-STE100 Controlled Technical English";
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-size: 6.8pt;
       color: #64748b;
@@ -606,7 +606,7 @@ def build_cover_html(total_words: int, figure_count: int) -> str:
     return f"""<header class="book-cover" id="cover">
   <div class="cover-top-bar">
     <span class="cover-eyebrow">ARCHITECTURE MONOGRAPH · FIVE-REPOSITORY TECHNICAL REFERENCE</span>
-    <span class="cover-badge">VERIFIED BASELINE 2026-11-29</span>
+    <span class="cover-badge">VERIFIED BASELINE 2026-12-04</span>
   </div>
   <div class="cover-accent-rule"></div>
   <h1 class="cover-title">The Nexus Architecture Book</h1>
@@ -619,33 +619,33 @@ def build_cover_html(total_words: int, figure_count: int) -> str:
     <div class="pillar-card">
       <div class="pillar-num">Part I–II</div>
       <div class="pillar-name">Deterministic Kernel</div>
-      <div class="pillar-desc"><code>nexus_v2</code> pure <code>no_std</code> core, 812 Lean 4 model theorems, 44 Kani proofs, Hold/Gate authority, sealed PG18 journal, C2SP &amp; SCITT evidence.</div>
+      <div class="pillar-desc"><code>nexus_v2</code> pure <code>no_std</code> core, 829 Lean 4 model theorems (458 required), 47 Kani proofs, Hold v3 WebAuthn, Store-2 <code>AuthEpoch</code> &amp; 4-bucket org-auth, sealed PG18 journal, C2SP &amp; SCITT evidence.</div>
     </div>
     <div class="pillar-card">
       <div class="pillar-num">Part III</div>
       <div class="pillar-name">Enterprise Surfaces</div>
-      <div class="pillar-desc"><code>nexus-enterprise</code> Tier-3 RDF/SHACL ontology, 22 capabilities (21 bound), Rule-1 neutral Werkbank, stdlib BFF, MCP, intake-broker &amp; PKCE CLI.</div>
+      <div class="pillar-desc"><code>nexus-enterprise</code> Tier-3 RDF/SHACL ontology, 22/22 bound capabilities, 48 rule sets, Rule-1 neutral Werkbank with 5-tab <code>/mitglieder</code> &amp; WYSIWYS Hold v3, 45-route BFF, DPoP MCP &amp; Standing-Only OBO.</div>
     </div>
     <div class="pillar-card">
       <div class="pillar-num">Part IV</div>
       <div class="pillar-name">Normative Compiler</div>
-      <div class="pillar-desc"><code>nexus-normen</code> zero-egress extraction, OSCAL 1.2.3 provenance, dual-solver Z3/cvc5 Pflichten, Store-1 FORCE RLS &amp; 4-Hold governance.</div>
+      <div class="pillar-desc"><code>nexus-normen</code> zero-egress extraction, OSCAL 1.2.3 provenance, dual-solver Z3/cvc5 Pflichten, Store-1 FORCE RLS, live N21 <code>e_auth</code> SPIFFE mTLS &amp; 4-Hold governance.</div>
     </div>
     <div class="pillar-card">
       <div class="pillar-num">Part V</div>
       <div class="pillar-name">Workspaces &amp; Cloud</div>
-      <div class="pillar-desc"><code>nexus-workspaces</code> &amp; <code>nexus_iac</code> vCluster Streams, 17 CEL admission policies, Kata, Unkernel/Wisp, OpenTofu, Cilium, SPIRE &amp; KMS custody.</div>
+      <div class="pillar-desc"><code>nexus-workspaces</code> &amp; <code>nexus_iac</code> vCluster Streams, 17 CEL policies, 15 Kani proofs, B3A partition lock, Forgejo push-reconciler, Kata, Unkernel/Wisp, <code>host-chart 0.1.57</code>, SPIRE &amp; KMS-DEK custody.</div>
     </div>
   </div>
 
   <div class="cover-baseline-box">
-    <div class="cover-baseline-hdr">Frozen Five-Repository Verification Baseline (2026-11-29)</div>
+    <div class="cover-baseline-hdr">Frozen Five-Repository Verification Baseline (2026-12-04)</div>
     <div class="baseline-grid">
-      <div><span class="repo-k">nexus_v2</span><code>4b87c62</code></div>
-      <div><span class="repo-k">nexus-enterprise</span><code>4cfae07</code></div>
-      <div><span class="repo-k">nexus-normen</span><code>baea7a6</code></div>
-      <div><span class="repo-k">nexus-workspaces</span><code>891ff69</code></div>
-      <div><span class="repo-k">nexus_iac</span><code>45a2c4f</code></div>
+      <div><span class="repo-k">nexus_v2</span><code>0e625a6</code></div>
+      <div><span class="repo-k">nexus-enterprise</span><code>7f4f8f5</code></div>
+      <div><span class="repo-k">nexus-normen</span><code>e9993bb</code></div>
+      <div><span class="repo-k">nexus-workspaces</span><code>b7dbe6f</code></div>
+      <div><span class="repo-k">nexus_iac</span><code>d1f0178</code></div>
     </div>
   </div>
 
@@ -1678,7 +1678,7 @@ h4:hover .heading-anchor {{
       margin-bottom: 5pt;
     }}
     @top-right {{
-      content: "Verified Baseline 2026-11-29";
+      content: "Verified Baseline 2026-12-04";
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-size: 6.8pt;
       color: #475569;
@@ -1687,7 +1687,7 @@ h4:hover .heading-anchor {{
       margin-bottom: 5pt;
     }}
     @bottom-left {{
-      content: "Verified Baseline 2026-11-29  ·  ASD-STE100 Controlled Technical English";
+      content: "Verified Baseline 2026-12-04  ·  ASD-STE100 Controlled Technical English";
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-size: 6.8pt;
       color: #64748b;
@@ -2367,7 +2367,7 @@ def build_html() -> Dict[str, object]:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Nexus Architecture Book — Verified Baseline 2026-11-29</title>
+  <title>The Nexus Architecture Book — Verified Baseline 2026-12-04</title>
   <meta name="description" content="The Nexus Architecture Book documents the design, security boundaries, and verification evidence of the Nexus platform across five repositories.">
   <style>
 {css_text}
@@ -2385,7 +2385,7 @@ def build_html() -> Dict[str, object]:
       <div class="sidebar-brand">
         <div>
           <a class="sidebar-title" href="#cover">Nexus Architecture Book</a>
-          <div class="sidebar-sub">Baseline 2026-11-29 · 5 Repos · {len(embedded_figures)} Figures</div>
+          <div class="sidebar-sub">Baseline 2026-12-04 · 5 Repos · {len(embedded_figures)} Figures</div>
         </div>
       </div>
       <div class="sidebar-controls">

@@ -45,30 +45,30 @@ Nexus teilt seine Verantwortung in vier abgegrenzte Bausteine. Jeder Baustein l�
 
 ![Abbildung 1: Die vier Bausteine von Nexus — Normen, Unternehmens-Fähigkeiten, Nexus-Kern sowie Oberflächen und Arbeitsbereiche.](../assets/fig-01-gesamtueberblick.svg)
 
-Abbildung 1 zeigt den Weg eines Geschäftsereignisses durch alle vier Bausteine von Nexus von links nach rechts. Geprüfte Normen speisen 21 gebundene Unternehmens-Fähigkeiten. Der zentrale Nexus-Kern prüft Befugnis, Regeln sowie Haltepunkte und verbindet sich mit geschützten Oberflächen und Arbeitsbereichen.
+Abbildung 1 zeigt den Weg eines Geschäftsereignisses durch alle vier Bausteine von Nexus von links nach rechts. Geprüfte Normen speisen alle 22 gebundenen Unternehmens-Fähigkeiten. Der zentrale Nexus-Kern prüft Befugnis, Regeln sowie Haltepunkte und verbindet sich mit geschützten Oberflächen und Arbeitsbereichen.
 
 ### 1. Normen: Vom Gesetz und Tarif zur geprüften Regel
 
 Der Baustein Normen überführt Gesetze, Tarifverträge und Betriebsvereinbarungen geordnet in maschinenlesbare Regelwerke. Vier strenge Schichten regeln den Vorrang eindeutig: Gesetz schlägt Tarif, Tarif schlägt Betrieb und Betrieb schlägt Vertrag. Niedrigere Schichten verengen höhere Vorgaben, brechen aber niemals zwingendes Recht.
 
-Der Stand vom `2026-11-29` umfasst 40 signierte Regelversionen. Davon sind 10 gesetzliche und 30 betriebliche Regelversionen. Vor jeder Freigabe führen zwei unabhängige mathematische Regelbeweiser die Pflichtenprüfung über zwölf Regelpflichten aus. Lückenprüfung und Widerspruchsprüfung blockieren fehlerhafte Entwürfe vor jedem Einsatz.
+Der Stand vom `2026-12-04` umfasst 48 signierte Regelversionen. Davon sind 10 gesetzliche, 6 tarifliche und 32 betriebliche Regelversionen. Vor jeder Freigabe führen zwei unabhängige mathematische Regelbeweiser die Pflichtenprüfung über zwölf Regelpflichten aus. Lückenprüfung und Widerspruchsprüfung blockieren fehlerhafte Entwürfe vor jedem Einsatz.
 
-Im Zielbild der `Regelwerk-Pflege` trennen vier Haltepunkte Autor, Fachprüfer und Freigeber strikt. Bei mitbestimmungspflichtigen Betriebsregeln zeichnet der Betriebsrat am dritten Haltepunkt mit. Ein täglicher Fristen-Horizont prüft auslaufende Gesetze, Verträge und Schlüssel in drei Stufen: `T-30`, `T-7` und `T-0`. Die automatische Warnzustellung und die Live-Anbindung der `Normen-Linse` folgen im modularen Ausbau.
+Die fest gebundene Fähigkeit `Regelwerk-Pflege` trennt Autor, Fachprüfer und Freigeber strikt über vier Haltepunkte. Bei mitbestimmungspflichtigen Betriebsregeln zeichnet der Betriebsrat am dritten Haltepunkt mit. Der Live-Normendienst prüft Befugnisse direkt gegen den Kern und sperrt vertretene Rollen für Regel-Freigaben. Ein täglicher Fristen-Horizont meldet auslaufende Gesetze, Verträge und Schlüssel in drei Stufen (`T-30`, `T-7`, `T-0`).
 
-### 2. Unternehmens-Fähigkeiten: 21 gebundene Geschäftsabläufe
+### 2. Unternehmens-Fähigkeiten: Alle 22 Geschäftsabläufe fest gebunden
 
-Auf dem neutralen Kern ruht das verbindliche Fachmodell des Unternehmens. Es definiert alle Datenobjekte, 43 fachliche Aktionen und fünf Datenschutzklassen von öffentlich bis besonders nach Artikel 9 DSGVO. Alle Abteilungen sprechen damit dieselbe präzise Geschäftssprache.
+Auf dem neutralen Kern ruht das verbindliche Fachmodell des Unternehmens. Es definiert alle Datenobjekte, 54 fachliche Aktionen und fünf Datenschutzklassen von öffentlich bis besonders nach Artikel 9 DSGVO. Alle Abteilungen sprechen damit dieselbe präzise Geschäftssprache.
 
-Abgegrenzte Fähigkeiten (Capabilities) setzen dieses Modell um. Am geprüften Stand vom `2026-11-29` bindet Nexus genau 21 von 22 beschriebenen Fähigkeiten fest ein und prüft sie in Tests:
+Abgegrenzte Fähigkeiten (Capabilities) setzen dieses Modell um. Am geprüften Stand vom `2026-12-04` bindet Nexus alle 22 Fähigkeiten fest ein und prüft sie in Tests:
 
 - **Personal, Abwesenheit, Krankmeldung und Zeit (7):** Onboarding, Personalstamm, Abwesenheit, Krankmeldung, Personalantrag, Arbeitszeit und Offboarding.
 - **Besetzung, Einsatz, Verträge und Fristen (8):** Leistungsanfrage, Besetzung, bisherige Verhandlung, getrennte Verhandlung (Anbieter und Anfrager), Einsatzplanung, Arbeitsvertrag und Vertragsfrist.
 - **Finanzen, Abrechnung, Budgets und Kalkulation (3):** Kalkulation, Kostenrechnung und Rechnungsstellung mit festen Monatsbudgets.
-- **Arbeitsmittel, Zugänge, Eingang und Regelsteuerung (3 gebunden + 1 beschrieben):** Arbeitsmittel, Systemzugänge und geprüfter Dokumenteneingang. Die 22. Fähigkeit `Regelwerk-Pflege` besteht Offline-Prüfungen und wartet auf ihre Einbindung.
+- **Arbeitsmittel, Zugänge, Eingang und Regelsteuerung (4):** Arbeitsmittel, abgesicherte Systemzugänge, geprüfter Dokumenteneingang und die fest gebundene `Regelwerk-Pflege`.
 
-### 3. Nexus-Kern: Zentrale Regel- und Beweismaschine
+### 3. Nexus-Kern: Zentrale Regel-, Rechte- und Beweismaschine
 
-Der Kern ist die zentrale, branchenneutrale Steuerungslogik der Plattform. Er kennt keine Abteilungsnamen und bleibt dadurch schlank, stabil und prüfbar. Vor jedem Schritt prüft der Kern jede Befugnis live gegen aktuelle Rollen.
+Der Kern ist die zentrale, branchenneutrale Steuerungslogik der Plattform. Er verwaltet alle Befugnisse im 4-Klassen-Rollenmodell (`B1` Grundausstattung bis `B4` Infrastruktur) und speichert jeden Berechtigungsstand dauerhaft und revisionssicher. Vor jedem Schritt prüft der Kern jede Befugnis live gegen aktuelle Rollen und befristete Vertretungen.
 
 Vor jeder kritischen Wirkung bewertet das deterministische Prüftor (Gate) die Änderung ohne KI nach vier Risikoklassen:
 
@@ -77,7 +77,7 @@ Vor jeder kritischen Wirkung bewertet das deterministische Prüftor (Gate) die �
 - **Risikoklasse 2 (wesentlich):** Wichtige Freigaben, externe Wirkungen sowie sicherheitshalber jeder unbekannte Fall.
 - **Risikoklasse 3 (Grundsatzänderung):** Tiefgreifende Eingriffe in den Kern, Budgets oder zentrale Prüfschlüssel.
 
-Wo menschliches Urteil zählt, stoppt der Kern den Vorgang an einem Haltepunkt (Hold). Das Vier-Augen-Prinzip schließt den Auslöser aus, sodass eine zweite Person den Haltepunkt in der Werkbank bestätigt. Danach versieht der Kern die Entscheidung mit einer kryptografischen Signatur und speichert sie unveränderlich im Nachweisprotokoll.
+Wo menschliches Urteil zählt, stoppt der Kern den Vorgang an einem Haltepunkt (Hold). Das Vier-Augen-Prinzip bindet jede Freigabe an echte Personen und schließt den Auslöser technisch aus. In der Werkbank bestätigt die zweite Person direkt auf Basis der Kern-Originalanzeige per Hardware-Zweitfaktor. Danach speichert der Kern die signierte Entscheidung unveränderlich im Nachweisprotokoll.
 
 ### 4. Oberflächen und Arbeitsbereiche: Geschützte Räume für Teams
 
@@ -93,12 +93,12 @@ Klare Grenzen schaffen Vertrauen bei Geschäftsführung, Fachbereichen und Betri
 - **Kein autonomer KI-Autopilot ohne Freigabe:** KI-Modelle arbeiten außerhalb des Kerns und betreten niemals das Prüftor. Sie treffen keine rechtlichen Entscheidungen über Personen und weichen bei Störungen dem Betriebsmodus C.
 - **Kein generisches ERP für unstrukturierte Ad-hoc-Wünsche:** Nexus automatisiert wiederkehrende, regelgebundene Abläufe mit hohem Nachweisbedarf. Kreative Projektarbeit und spontane Sonderwünsche bleiben bewusst in regulären Büro-Werkzeugen.
 
-Ebenso ehrlich benennt dieser Leitfaden den aktuellen Reifegrad (Stand `2026-11-29`). Nexus läuft heute noch nicht im Produktivbetrieb. Belegt sind Offline-Beweise, automatisierte Tests gegen echte Datenbanken und ein Cloud-Probelauf. Offene Ausbaustufen wie `Regelwerk-Pflege`, Live-`Normen-Linse`, Hardware-Zweitfaktor, externer Zeuge und Live-Cloud-Prüfungen stehen gesammelt in der [Einführung](../README.md) und im [Kapitel 07](07-datenschutz-trennung-reifegrad.md). Alle verbindlichen Begriffe dieses Kapitels finden Sie im [Fach-Glossar](anhang-glossar.md).
+Ebenso ehrlich benennt dieser Leitfaden den aktuellen Reifegrad (Stand `2026-12-04`). Nexus läuft heute noch nicht im Produktivbetrieb. Belegt sind Offline-Beweise, automatisierte Tests gegen echte Datenbanken und ein Cloud-Probelauf auf einem früheren Stand. Offene Ausbaustufen wie Live-Cloud-Prüfungen, der Live-Betrieb des externen Zeugen und die einheitliche Navigation stehen gesammelt in der [Einführung](../README.md) und im [Kapitel 07](07-datenschutz-trennung-reifegrad.md). Alle verbindlichen Begriffe dieses Kapitels finden Sie im [Fach-Glossar](anhang-glossar.md).
 
 ## Kernaussagen für die Praxis
 
 - **Beweisen statt suchen:** Der Kern protokolliert Person, Regelversion und Fakten jedes Vorgangs unveränderlich.
-- **Saubere Aufgabenteilung:** Code rechnet, signierte Regelwerke entscheiden, und Menschen bestätigen Haltepunkte nach dem Vier-Augen-Prinzip.
+- **Saubere Aufgabenteilung:** Code rechnet, signierte Regelwerke entscheiden, und Menschen bestätigen Haltepunkte per Hardware-Zweitfaktor nach dem Vier-Augen-Prinzip.
 - **KI ohne Blindflug:** Nutzen Sie KI zum Einstieg im Betriebsmodus A oder arbeiten Sie im Betriebsmodus C ohne KI.
-- **Vier Bausteine trennen:** Normen, 21 gebundene Fähigkeiten, Nexus-Kern sowie Oberflächen und Arbeitsbereiche begrenzen Risiken und Kosten.
+- **Vier Bausteine trennen:** Normen, alle 22 gebundenen Fähigkeiten, Nexus-Kern sowie Oberflächen und Arbeitsbereiche begrenzen Risiken und Kosten.
 - **Reifegrad realistisch einplanen:** Nexus läuft noch nicht produktiv und eignet sich heute für geprüfte Pilotvorhaben im regulierten Kernprozess.

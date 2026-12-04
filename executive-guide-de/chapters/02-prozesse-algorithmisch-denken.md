@@ -1,6 +1,6 @@
 # Kapitel 02: Was es bedeutet, Prozesse algorithmisch zu denken
 
-> **Das Wichtigste in 30 Sekunden:** Ein algorithmischer Prozess ersetzt lose Handbücher und reine Stichprobentests durch ein ausführbares, mathematisch prüfbares Geschäftsmodell. Zwei unabhängige Regelbeweiser prüfen jede Regeländerung vor dem Produktivstart auf Lücken, Widersprüche und Schichtgrenzen. Der Kern führt alle 21 gebundenen Fähigkeiten eindeutig aus, erzwingt menschliche Freigaben und sichert lückenlose Nachweise.
+> **Das Wichtigste in 30 Sekunden:** Ein algorithmischer Prozess ersetzt lose Handbücher und reine Stichprobentests durch ein ausführbares, mathematisch prüfbares Geschäftsmodell. Zwei unabhängige Regelbeweiser prüfen jede Regeländerung vor dem Produktivstart auf Lücken, Widersprüche und Schichtgrenzen. Der Kern führt alle 22 gebundenen Fähigkeiten eindeutig aus, erzwingt menschliche Freigaben und sichert lückenlose Nachweise.
 
 ## Der Paradigmenwechsel: Vom Wiki-Prozess zum prüfbaren Geschäftsmodell
 
@@ -10,9 +10,9 @@ Dieses Muster scheitert unter gesetzlicher Aufsicht regelmäßig. Ändert der Ge
 
 Algorithmisches Prozessdenken dreht dieses Vorgehen um. Geschäftsregeln liegen nicht mehr als unverbindliche Prosa neben der Software. Sie bilden ein eindeutiges, ausführbares Geschäftsmodell. Ein klares Grundprinzip trägt diese Architektur: Code rechnet, Regeln entscheiden und der Kern protokolliert jeden Schritt.
 
-Der zentrale Kern steuert jeden Vorgang (Lauf) deterministisch und prüft jede Befugnis live. Das gemeinsame Fachmodell beschreibt verbindlich alle Datenobjekte, 43 fachliche Aktionen, fünf Datenschutzklassen und feste Wertelisten. Auf dieser Basis liegen heute 21 gebundene Fähigkeiten aus 22 beschriebenen Fachabläufen geprüft vor. Sie steuern unter anderem Arbeitszeit, Arbeitsvertrag, Abwesenheit, Krankmeldung, Vertragsfrist, Kostenrechnung und Rechnung.
+Der zentrale Kern steuert jeden Vorgang (Lauf) deterministisch und prüft jede Befugnis live. Das gemeinsame Fachmodell beschreibt verbindlich alle Datenobjekte, 54 fachliche Aktionen, fünf Datenschutzklassen und feste Wertelisten. Auf dieser Basis liegen heute alle 22 Fachabläufe fest gebunden und geprüft vor. Sie steuern unter anderem Arbeitszeit, Arbeitsvertrag, Abwesenheit, Krankmeldung, Vertragsfrist, Kostenrechnung, Rechnung und `Regelwerk-Pflege`.
 
-Die fachlichen Entscheidungen liegen nicht im Programmcode verstreut. Nexus verwaltet derzeit 40 signierte Regelversionen, davon 10 gesetzliche und 30 betriebliche. Im Zielbild der `Regelwerk-Pflege` steuern Product Owner, Recht und Fachbereiche Regeländerungen direkt über vier Haltepunkte. Mathematische Regelbeweiser prüfen das gesamte Regelwerk bereits heute vor jedem Produktivstart vollständig.
+Die fachlichen Entscheidungen liegen nicht im Programmcode verstreut. Nexus verwaltet derzeit 48 signierte Regelversionen: 10 gesetzliche, 6 tarifliche und 32 betriebliche. Über die fest gebundene `Regelwerk-Pflege` steuern Product Owner, Recht und Fachbereiche Regeländerungen direkt über vier Haltepunkte. Mathematische Regelbeweiser prüfen das gesamte Regelwerk vor jedem Produktivstart vollständig.
 
 ## Durchgerechnetes Beispiel: Von der Prosa-Regel zum algorithmischen Prozess
 
@@ -125,7 +125,7 @@ Die Tabelle zeigt Product Ownern und Geschäftsführung den Unterschied zwischen
 
 | Dimension | Klassisches ERP / Ticket-Workflow | Freier KI-Agent | Algorithmischer Prozess in Nexus |
 |---|---|---|---|
-| **Regelquelle** | Verstreut über Wikis, Code, Formulare und Abfragen. | Unverbindliche Textanweisungen und Trainingswissen. | 40 signierte Regelversionen (10 gesetzliche, 30 betriebliche) in vier Schichten. |
+| **Regelquelle** | Verstreut über Wikis, Code, Formulare und Abfragen. | Unverbindliche Textanweisungen und Trainingswissen. | 48 signierte Regelversionen (10 gesetzliche, 6 tarifliche, 32 betriebliche) in vier Schichten. |
 | **Sonderfälle** | Klassische Stichprobentests übersehen Randfälle bis zum Schaden. | Modell improvisiert und vergisst Ausnahmen. | Zwei unabhängige Regelbeweiser prüfen den definierten Fallraum vor dem Produktivstart. |
 | **Widerspruchsprüfung** | Manuelle Durchsicht mit hohem Risiko. | Keine verlässliche Prüfung. Modell glättet Konflikte sprachlich. | Automatische Lücken- und Widerspruchsprüfung über zwölf Regelpflichten. |
 | **Haftung / Freigabe** | Häufig per E-Mail, Ticket oder weiten Sonderrechten. | Hohe Gefahr unbeaufsichtigter Aktionen ohne Haftung. | Prüftor (Risikoklassen 0–3), Werkbank-Haltepunkte, Vier-Augen-Prinzip. |
@@ -146,10 +146,9 @@ Algorithmisches Prozessdenken verbessert drei zentrale Steuerungsgrößen im reg
 
 Vertrauen wächst durch Ehrlichkeit über offene Baustellen. Für dieses Kapitel sind folgende offene Punkte besonders wichtig (Gesamtübersicht in der [Einführung](../README.md)):
 
-- Die 22. Fähigkeit `Regelwerk-Pflege` besteht Offline-Prüfungen und wartet auf ihre Einbindung.
-- Die `Normen-Linse` zeigt Regelzusammenhänge bereits als Vorschau und wartet auf die Live-Anbindung an den Regelspeicher.
-- In Phase 1 bestätigt die Werkbank Haltepunkte über eine `Freigabe-Kennung`. Der Hardware-Zweitfaktor folgt nach Phase 1.
-- Der externe Zeuge rechnet Prüfpunkte offline nach und wartet auf seinen Live-Betrieb im getrennten Prüfkonto.
+- Alle 22 Fähigkeiten inklusive `Regelwerk-Pflege` und der Hardware-Zweitfaktor bestehen lokale und Datenbank-Tests, warten aber auf Live-Cloud-Prüfungen.
+- Der externe Zeuge rechnet Prüfpunkte und pseudonyme Rechte-Ketten offline nach und wartet auf seinen Live-Betrieb im getrennten Prüfkonto.
+- Betriebsmodus B und vollautomatische KI-Regelsynthese bleiben bewusst gesperrt.
 
 Zudem gilt eine klare Grenze jeder Technik. Mathematische Beweise schützen Regeln und Befugnisse innerhalb des beschriebenen Regel- und Fallraums. Sie ersetzen niemals menschliche Urteilskraft, rechtliche Bewertung oder verantwortliche Führung.
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 912" width="1260" height="912" role="img" aria-labelledby="fig08-title fig08-desc">
   <title id="fig08-title">Figure 08: Five-Stage nexus-normen Pipeline, Zero-Egress Boundary, and Fleet Impact</title>
-  <desc id="fig08-desc">Five-stage nexus-normen pipeline isolating Stages 1 through 3 inside a zero-egress confinement perimeter (seccomp-bpf normativ-leser with HIGH-16 to HIGH-19 guards, OSCAL 1.2.3 deduplication, and Z3+cvc5 solver decisions compiling 4-branch SQL), while Stage 4 opens one controlled TLS 1.3 link to PG18 rule_store and declared Stage 5 (Regelwerk-Pflege, unbound worker crate) defines four-Hold governance into isolated Store 3, Store 1, and Store 2 outputs.</desc>
+  <desc id="fig08-desc">Five-stage nexus-normen pipeline isolating Stages 1 through 3 inside a zero-egress confinement perimeter (seccomp-bpf normativ-leser with HIGH-16 to HIGH-19 guards, OSCAL 1.2.3 deduplication, and Z3+cvc5 solver decisions compiling 4-branch SQL), while Stage 4 opens one controlled TLS 1.3 link to PG18 rule_store and Stage 5 (Regelwerk-Pflege, bound wasm-core/1 carrier) enforces four-Hold governance into isolated Store 3, Store 1, and Store 2 outputs.</desc>
 
   <defs>
     <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -80,7 +80,7 @@
     <text x="814" y="96" class="zone-label" fill="#b91c1c">OFFLINE &amp; SCHEMA CONTRACT</text>
     <line x1="814" y1="108" x2="1222" y2="108" stroke="#fecaca" stroke-width="1"/>
     <text x="814" y="133" class="wall-body">• Stages 1–3: 0 sockets · synth-vertraulich: 0 hosted AI</text>
-    <text x="814" y="161" class="wall-body">• 10 closed Draft 2020-12 JSON Schemas (RFC 8785)</text>
+    <text x="814" y="161" class="wall-body">• 11 closed Draft 2020-12 JSON Schemas (RFC 8785)</text>
     <text x="814" y="189" class="wall-body">• Exact ints ±2^53 (0 floats) · Deterministic replay</text>
   </g>
 
@@ -167,14 +167,14 @@
     <text x="873" y="481" text-anchor="middle" class="artifact-text">rule_store + vertrag.*</text>
   </g>
 
-  <!-- Stage 5: 4-Hold Release (Purple · Declared / Unbound Worker) -->
+  <!-- Stage 5: 4-Hold Release (Purple · Bound wasm-core/1 Carrier) -->
   <g id="stage-5">
-    <rect x="1008" y="292" width="216" height="218" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 3"/>
-    <text x="1116" y="313" text-anchor="middle" class="stage-badge" fill="#6d28d9">STAGE 5 · DECLARED (UNBOUND)</text>
+    <rect x="1008" y="292" width="216" height="218" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="1116" y="313" text-anchor="middle" class="stage-badge" fill="#6d28d9">STAGE 5 · BOUND (WASM-CORE/1)</text>
     <text x="1116" y="335" text-anchor="middle" class="box-title">4-Hold Release</text>
     <line x1="1022" y1="347" x2="1210" y2="347" stroke="#ddd6fe" stroke-width="1"/>
     <text x="1116" y="369" text-anchor="middle" class="box-body">Regelwerk-Pflege H1–H4</text>
-    <text x="1116" y="393" text-anchor="middle" class="box-body">capability_pack · offline tests</text>
+    <text x="1116" y="393" text-anchor="middle" class="box-body">33-role SF-6 · live e_auth mTLS</text>
     <text x="1116" y="417" text-anchor="middle" class="box-body">3-way SoD · Tarifvorrang</text>
     <text x="1116" y="441" text-anchor="middle" class="box-body">Isolated origin · add-only</text>
     <rect x="1020" y="462" width="192" height="30" rx="5" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/>

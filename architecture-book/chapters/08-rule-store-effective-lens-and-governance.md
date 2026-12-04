@@ -148,9 +148,9 @@ Interactive scans refuse hidden probes (`INTERACTIVE_HIDDEN_PROBE_FORBIDDEN`) an
 
 ---
 
-## 08.5 Four-Hold Three-Way `SoD` Governance (`Regelwerk-Pflege`) and `Slot A`/`B1`/`B2`
+## 08.5 Four-Hold Three-Way `SoD` Governance (`Regelwerk-Pflege`), Live `e_auth`, and `Slot A`/`B1`/`B2`
 
-`Regelwerk-Pflege` (`capability_pack/regelwerk_pflege.py`, `capabilities/regelwerk-pflege/versionen/1.0.0.yaml`) defines normative release governance as a declared `wasm-core/1` capability (`maxRiskClass: 2`, `timeZone: Europe/Berlin`, `personenbezogen: false`, `budgetProTag.tokens: "0"`). Today, these four-Hold rules run in `capability_pack` and offline tests. `regelwerk-pflege` has no bound worker crate yet until the modular rollout.
+`Regelwerk-Pflege` (`capability_pack/regelwerk_pflege.py`, `capabilities/regelwerk-pflege/versionen/1.0.0.yaml`) defines normative release governance as a bound `wasm-core/1` capability (`maxRiskClass: 2`, `timeZone: Europe/Berlin`, `personenbezogen: false`, `budgetProTag.tokens: "0"`). `normen-api` (`#56`, `#57`) enforces live kernel authority, non-delegable governance roles, and server-side Hold 2b blindness across 30 OpenAPI routes.
 
 ![Four-hold three-way separation-of-duties workflow in Regelwerk-Pflege](../assets/fig-09-four-hold-normen-governance.svg)
 
@@ -169,7 +169,15 @@ Inside `capability_pack/regelwerk_pflege.py`, each declared governance `Lauf` (c
 | **Hold 3** (`fach-freigabe-hold`) | Domain reviewer (+ `betriebsrat`, works council, for co-determined `betrieb`) | Reviews PDF `(page, bbox)`, `OSCAL` 1.2.3, 300-DPI crops, and `CEL` diffs in `nexus-document-dropzone-diff@v1`; confirms `solver-evidence/v1` (`offen == 0`) and signs `freigabe.dsse.json`. |
 | **Hold 4** (`veroeffentlichen-act`) | `geschaeftsleitung` or `betriebsleitung` (excludes `betriebsrat` and prior teams) | Confirms `Vier-Augen` (four-eyes rule) in `isolatedConfirmationOrigin: true` (`mcpCliAllowed: false`); verifies `VerifiedAdmissionTime`, `Tier2SignedClosure` (source alias for `Store 2`), `Tarifvorrang` (collective precedence), and `hold.rs::answer_for`. |
 
-Pre-diff blind vignettes defeat anchoring bias, while unfiltered `Tier2SignedClosure` checks replace mock-only tests and stop RLS-blind approvals (`CRIT-07`).
+Pre-diff blind vignettes defeat anchoring bias (`normen_api/runs.py:13` freezes the candidate before Hold 2b, Hold 3, and Hold 4). Unfiltered `Tier2SignedClosure` checks replace mock-only tests and stop RLS-blind approvals (`CRIT-07`).
+
+### Live N21 `e_auth` Binding, `regelwerk-steuerung`, and `SF-6` Non-Delegable Roles (`#56`, `#57`)
+
+`normen-api` binds directly to `kernel-node` over HTTP/2 (`h2`) `SPIFFE` `mTLS` (`normen_api/unit_bindings.py:4–6, 182`, `normen_api/app.py:68, 168, 197`):
+
+- **Monotonic `e_auth` freshness:** `LiveKernelAuthorityBindings` queries `POST /v1/authority/directory`, checks `X-Nexus-Min-Epoch` and `X-Nexus-Auth-Epoch` headers monotonically, and fails closed on epoch rollback or kernel outage.
+- **`regelwerk-steuerung` and S2 clearances (`#56`):** `normen_api/app.py:68` reconciles `regelwerk-steuerung` clearance across all 33 `rule_store` roles alongside S2-compiled role clearances and `Tarifvorrang` zero-oracle redaction.
+- **Non-delegable governance roles (`SF-6`, `sod.py:45–57`):** Governance roles (`regelautor`, `tarifabteilung`, `regelwerk-steuerung`, `regelwerksverantwortung`) mark `delegable: false` and reject delegated `TempMembership` exercise. They enforce kernel-declared `disjoint` and `vier_augen` SoD over `Standing ∪ Temporary` roles.
 
 ### `Slot A` vs. `Slot B1` / `B2` Intake Slotting and Meta-Governance
 
@@ -200,32 +208,29 @@ Every database, lens, scanner, and governance check fails closed under offline t
 | 3-way `SoD` & meta-gov | `regelwerk_pflege.py`, `meta_governance.py` | Enforces `author != signer != approver`, isolated origin, `add`-only |
 | Exposure & batches | `template_ddl.py`, `batch_review_core.py` | Caps `auto_ceiling_cent <= 25,000,000` (`EUR 250k`), batches `<= 25` |
 
-Automated tests cover these bounds across all three repositories with an explicit live-vs-offline split. `nexus-normen` runs 283 Python tests and 12 Rust tests across 52 corpus files and 35 contracts. That suite includes 34 disposable-PG18 container tests (`make test-pg18-live`), 19 `SMT` tests, and 4 Rust parity tests. `nexus-enterprise` runs `EffectiveNormLens` Vitest/`axe-core` and Go `-race` `horizon_scan` tests. `nexus_iac` checks `bootstrap-rule-store.sql` and `rule-store-rds-db.yaml` strictly offline (`RuleStoreBootstrapOfflineTest`). The three Sync hook Jobs in `Argo CD` have no logged AWS run yet ([Appendix B.6](appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries)).
+Automated tests cover these bounds across all three repositories with an explicit live-vs-offline split. `nexus-normen` runs 417 Python tests (`339` unit, `1` E2E, `PG18`, `SMT`, and parity) and 14 Rust tests across 52 corpus files. `nexus-enterprise` runs `EffectiveNormLens` Vitest/`axe-core` and Go `-race` `horizon_scan` tests. `nexus_iac` checks `bootstrap-rule-store.sql` and `rule-store-rds-db.yaml` strictly offline (`RuleStoreBootstrapOfflineTest`). The three Sync hook Jobs in `Argo CD` have no logged AWS run yet ([Appendix B.6](appendix-b-reference-matrix.md#b6-explicit-unverified-open-and-parked-boundaries)).
 
-Three boundaries limit current production scope:
+Two boundaries limit current production scope:
 
-- **Live 1-bit signal (`OD-NS-08`):** `gate_batch_prover` emits an unthrottled `restricted_scope_impacted` flag. Rate limiting tracks in `nexus-enterprise#125`, and `PG18` outbox delivery waits for rollout.
-- **Unbound Wasm worker:** `capabilities/regelwerk-pflege` holds the manifest today. Its worker binds during the modular rollout (`#29`–`#33`, `#137`–`#139`, `#152`–`#154`).
+- **Live 1-bit signal (`OD-NS-08`):** `gate_batch_prover` emits an unthrottled `restricted_scope_impacted` flag. Rate limiting tracks in `nexus-enterprise#125`, and live AWS deployment of `charts/normen` awaits cloud probes.
 - **Parked designs:** Store-1 DBSP (`OD-NS-06`), `T-90` shadow epochs (`OD-NS-07`), and `zkSoDProof` (`OD-NS-05`) wait behind revisit triggers.
 
 ---
 
-## 08.7 Planned Modular Rollout and Cross-Repository Integration
+## 08.7 Modular Runtime Services and Cross-Repository Integration
 
-Smaller installations run without a normative graph DB. Nexus therefore plans to integrate `nexus-normen` as an optional, dynamically discovered component.
+Smaller installations run without a normative graph DB. Nexus therefore ships `nexus-normen` as an optional, dynamically discovered component (`charts/normen` `0.1.0`, `normen-api`, `normen-intake`, `normen-seed`).
 
-Today, `Werkbank` separates navigation from deployments. `GET /v1/werkbank/sitzung` returns optional HTTPS links (`portalUrl`, `desktopUrl`, `terminalUrl`), and `Sidebar.tsx` omits unset links. Without a live endpoint, `/normen` (`EffectiveNormLensPage.tsx`) shows an unconnected state plus a sample preview. None of `normen-api`, `normen-intake`, or `charts/normen` exist in `nexus-normen` yet.
+`Werkbank` separates navigation from deployments through `GET /v1/werkbank/sitzung` (`sitzung.komponenten[]` and optional HTTPS links). When `spec.components.normen` opts in, `apps/bff` proxies `/v1/werkbank/modules/normen/*` over `SPIFFE` `mTLS` to `normen-api`, and `Sidebar.tsx` renders the live link (`404` when absent):
 
-The ratified modular rollout (`nexus-normen#29`–`#33`, `nexus-enterprise#137`–`#139`, `nexus_iac#152`–`#154`, `nexus-workspaces#194`) will complete discovery under `Rule-1`:
-
-| Rollout Slice | Owning Repository | Planned Target Behavior (Not Yet Deployed) |
+| Service Slice | Owning Repository | Implemented Contract (Offline / Local Container Verified) |
 |---|---|---|
-| **1. Opt-in chart** | `nexus_iac` | Will declare `spec.components.normen` with pinned digests, `SPIFFE` IDs, and `spec.core.ruleStore`; `Argo CD` will deploy `charts/normen`, and `agentgateway` (MCP ingress proxy) will expose `/normen-uploads/{ticket}` (`<= 50 MiB`). |
-| **2. Generic `BFF` proxy** | `nexus-enterprise` | `apps/bff` (Go web backend) will stay stdlib-only, read `-module-manifest`, emit `sitzung.komponenten[]`, and proxy `/v1/werkbank/modules/{id}/*` over `SPIFFE` `mTLS` (`404` without config). |
-| **3. Dynamic `Sidebar` & portal** | `nexus-enterprise`, `nexus-workspaces` | `Werkbank` will drop hardcoded `normen` links from `nav.ts` and render `Sidebar.tsx` from `sitzung.komponenten[]`; `Connect Portal` will render `installation.connect.components[]` under `default-src 'none'` CSP. |
-| **4. Sealed services** | `nexus-normen` | `normen-api` will connect through `pgbouncer-rule-store:6432` (`BINDING_V2`, `READ ONLY`, `5000ms`), and `normen-intake` (`normativ-leser`, `seccomp-bpf`) will handle `Slot A`/`B1`/`B2` intake. |
+| **1. Opt-in chart** | `nexus_iac`, `nexus-normen` | `spec.components.normen` deploys `charts/normen` (`0.1.0`) by digest with `SPIFFE` IDs, `spec.core.ruleStore`, and `agentgateway` intake routes. |
+| **2. Generic `BFF` proxy** | `nexus-enterprise` | Stdlib-only `apps/bff` reads `-module-manifest`, emits `sitzung.komponenten[]`, and proxies `/v1/werkbank/modules/{id}/*` over `SPIFFE` `mTLS`. |
+| **3. Sealed `normen-api`** | `nexus-normen` | `normen-api` serves `30` OpenAPI paths (Phase-2 Normenschnitt Scale API + live 6-stage governance) over HTTP/2 `SPIFFE` `mTLS`, `BINDING_V2` `READ ONLY` pools, and live N21 `e_auth`. |
+| **4. Zero-egress intake & seed** | `nexus-normen` | `normen-intake` (`normativ-leser`, `seccomp-bpf`) handles `Slot A`/`B1`/`B2` uploads, and `normen-seed` seeds idempotent corpus baselines. |
 
-This layout keeps five-repo boundaries clean. `nexus_v2` evaluates `Store 2` closures and enforces `Hold`/`Gate` receipts. `nexus-normen` owns `rule_store`, `normen-ingest`, `horizon_scan`, and `Regelwerk-Pflege`. `nexus-enterprise` serves `Werkbank`, `BFF`, and `schedule-ticker`, while `nexus-workspaces` runs `Kata` Streams and `Connect Portal` over `nexus_iac` RDS and `Cilium`.
+This layout keeps five-repo boundaries clean. `nexus_v2` evaluates `Store 2` closures, serves live N21 `e_auth`, and enforces `Hold`/`Gate` receipts. `nexus-normen` owns `rule_store`, `normen-ingest`, `normen-api`, `normen-intake`, `normen-seed`, `horizon_scan`, and `Regelwerk-Pflege`. `nexus-enterprise` serves `Werkbank`, `BFF`, and `schedule-ticker`, while `nexus-workspaces` runs `Kata` Streams and `Connect Portal` over `nexus_iac` RDS and `Cilium`.
 
 ---
 
@@ -234,6 +239,6 @@ This layout keeps five-repo boundaries clean. `nexus_v2` evaluates `Store 2` clo
 - **`Store 1` never evaluates rules:** Eight normative tables in `rule_store` enforce `CHECK ("evaluation_source" = false)` so `kernel-node` runs unfiltered `Store 2` closures.
 - **`PG18` seals every query:** Twenty-eight `FORCE RLS` tables, 38 partitions, 33 roles (`18` `NOLOGIN`, `13` runtime, `2` maintenance), `BINDING_V2`, and `normen-ingest` block spoofing.
 - **`CRIT-07` closes compliance oracles:** `Normen-Linse` sets `overallCompliant = null` and emits `conflict_in_restricted_scope` on hidden rules or Art. 9 rows.
+- **Live `e_auth` and `SF-6` locks:** `normen-api` (`30` paths) binds `/v1/authority/directory` over HTTP/2 `SPIFFE` `mTLS` (`X-Nexus-Min-Epoch`/`X-Nexus-Auth-Epoch`). It blocks delegated governance roles (`SF-6`) and enforces Hold 2b blindness.
 - **Drift scans cap leakage:** `horizon_scan` splits `BusinessClock` (`T-30`/`T-7`/`T-0`) from `SecurityClock` and caps restricted alerts at `4` bits/day.
-- **`Regelwerk-Pflege` defines four Holds:** `Mode C` drafting, vignettes, 3-pane diffs, `Z3`/`cvc5` checks, `betriebsrat` co-sign, and `Vier-Augen` run in `capability_pack` while the worker awaits rollout.
-- **Optional discovery leaves zero dead links:** Planned `apps/bff`, `Sidebar.tsx`, and `Connect Portal` hooks will reveal `nexus-normen` over `SPIFFE` `mTLS` only on opt-in.
+- **Optional discovery leaves zero dead links:** `charts/normen`, `apps/bff`, and `Sidebar.tsx` reveal `nexus-normen` over `SPIFFE` `mTLS` strictly on opt-in.
