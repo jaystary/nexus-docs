@@ -93,6 +93,16 @@ In Einführungsprojekten locken fünf scheinbare Abkürzungen. Jede erzeugt spä
 | **4. „Wir packen alles in eine Maske“** | Ein Portal vermischt freie KI-Chats, fremde Dateien und verbindliche Freigaben. | Nexus trennt die Werkbank strikt von KI-Assistent (MCP), Kommandozeile (CLI) und Dokumenteneingang. Klassen 2 und 3 laufen nur in der Werkbank. |
 | **5. „Passwörter und Rechte per E-Mail“** | Geteilte Zugänge zerstören Nachweise und hebeln das Vier-Augen-Prinzip sofort aus. | Der Kern prüft jede persönliche Befugnis live pro Schritt und stoppt bei Lücken im sicheren Stopp (Fail-Closed). Nur eine zweite Person ändert Rechte. |
 
+## Fremdsysteme anbinden: Protokoll-zuerst statt Schnittstellen-Wildwuchs
+
+Viele Digitalisierungsprojekte scheitern an hunderten handgebauten Einzel-Schnittstellen mit fest gespeicherten Zugangsdaten. Nexus folgt deshalb bei jeder Systemanbindung einer klaren Führungsregel aus [Kapitel 06](06-mensch-und-ki-oberflaechen.md#externe-systeme-anbinden-offenes-nexus-protokoll).
+
+1. Prüfen Sie zuerst, ob das Zielsystem eigene Dienste, ERP-Erweiterungen oder anpassbare Partnerplattformen umfasst.
+2. Fordern Sie dort zwingend die vier offenen Verträge des Föderationsprotokolls statt zentraler Passwort-Adapter.
+3. Genehmigen Sie eine schmale Identitätsbrücke ohne Azure-Cloud-Infrastruktur ausschließlich für unveränderbare Cloud-Dienste wie Microsoft 365.
+
+Fordern Sie zudem für jedes dokumentenlastige Fachmodul rechtlich freigegebene Dokumentvorlagen und die `Systemgeführte Ablage` ein. So bleiben Daten im Bestand führend, Verträge über sechs bis zehn Jahre nachrechenbar und SharePoint-Ordner dauerhaft frei von Personendaten.
+
 ## Sicher starten: Betriebsmodus C und ehrliche Ausbaustufen
 
 Ein sicherer Start beginnt klein, messbar und ohne KI-Abhängigkeit. Im Betriebsmodus C läuft jede Fähigkeit komplett ohne KI. Bei wiederholten Modellstörungen wechselt der Kern automatisch in Betriebsmodus C. Die Rückkehr in den KI-Betrieb erfordert einen signierten Störungsabschluss durch eine berechtigte Betriebsrolle.
@@ -117,4 +127,5 @@ Alle technischen Details und das vollständige Prüfungs-Verzeichnis dokumentier
 - **Bewusste Auswahl spart Aufwand:** Nutzen Sie das Fünf-Punkte-Raster für regelstarke, prüfpflichtige Abläufe statt für freie Abstimmungen.
 - **Sechs Pflichtfragen vor Baubeginn:** Klären Sie Schichten, Risikoklasse, Haltepunkte, Vertretungsgrenzen, Datenschutzklasse und Kostenbudget immer vorab.
 - **Schutz im Kern schlägt Papierregeln:** Pflichtenprüfung, Prüftor, isolierte Werkbank und Live-Befugnisprüfung blockieren Einführungsfehler technisch.
+- **Protokoll-zuerst bei Fremdsystemen:** Verbinden Sie eigene und Partner-Systeme offen über das Föderationsprotokoll und begrenzen Sie Sonderbrücken auf Microsoft 365.
 - **Handlungsfähig ohne KI:** Starten Sie Pilotvorhaben in Betriebsmodus C oder A und planen Sie offene Ausbaustufen ehrlich ein.

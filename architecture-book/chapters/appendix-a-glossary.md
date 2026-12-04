@@ -41,9 +41,11 @@ Architecture decision `OD-NS-09` disambiguates five overloaded terms across spec
 | `Besitzstand` | `nexus-normen` | grandfather rule | This grandfather rule keeps a pinned entity on its current major branch when a new major rule launches. |
 | `Bestand` | `nexus-enterprise`, `nexus_v2` | enterprise store | This authoritative enterprise store holds domain objects behind bindings. Governed runs and declared views read from it. |
 | `Bindung` | `nexus-enterprise`, `nexus_v2` | effect binding | This declaration maps capability actions and object types to an external system adapter, retry policy, and idempotency rule. |
+| `Canonical Filing` | `nexus-docs`, `nexus-enterprise` | deterministic path filing | This capability-driven filing rule computes zero-PII storage paths from ontology keys, revisions, template IDs, and content hashes. |
 | `Cell` | `nexus_v2` | kernel cell | This kernel term names one installation with one journal and one key list. Enterprise views omit it. |
 | `Factory` | `nexus_v2`, `nexus-workspaces` | workspace group | This logical group names all Streams in one installation. It owns no cluster, namespace, or workload. |
 | `Gate` | `nexus_v2` | change gate | This deterministic kernel evaluator grades each effect or change by `RiskClass` and writes a signed decision record. |
+| `GateReceipt` | `nexus_v2`, `nexus-enterprise` | signed gate receipt | This Ed25519-signed kernel record binds one mutation to its idempotency key, action name, binding target, and canonical payload hash. |
 | `Hold` | `nexus_v2` | approval pause | This recorded pause stops a run until an authorized person submits a verified, independent answer. |
 | `Hybrid Binding` | `nexus_v2`, `nexus-normen` | combined binding | This binding joins explicit `statisch-pin` anchors with dynamic `OrgUnit` attribute predicates for Store-3 contracts. |
 | `Hybrid Desktop` | `nexus-workspaces` | browser Linux desktop | This browser workspace runs `Unkernel` in WebAssembly and proxies traffic through `Wisp` into a `Kata` pod. |
@@ -67,6 +69,7 @@ Architecture decision `OD-NS-09` disambiguates five overloaded terms across spec
 | `Regelwerk-Pflege` | `nexus-normen`, `nexus-enterprise` | rule governance | This bound four-Hold governance capability enforces three-way separation of duties (`author != signer != approver`) on normative releases. |
 | `RoleBucket` | `nexus_v2`, `nexus-enterprise`, `nexus-workspaces` | role bucket class | This five-class taxonomy (`B1`, `B2`, `B3A`, `B3B`, `B4`) isolates birthright, operational, statutory, oversight, and Tier-0 roles. |
 | `Relax_F` | `nexus_v2`, `nexus-normen` | relaxed envelope | This mathematical relaxation lifts a higher-layer envelope under signed `OpeningFrame` corridors for `ProfileMonotonicity` checks. |
+| `Ricardian Template` | `nexus-docs`, `nexus-enterprise` | versioned legal template | This immutable, SHACL-typed template renders bit-exact legal documents from structured state and pins data, template, and PDF digests. |
 | `Ring` | `nexus-workspaces` | upgrade ring | This numbered set of pinned chart and image digests controls staged `vCluster` upgrades across Streams. |
 | `Rule-1` | `nexus-enterprise` | UI domain neutrality | This architecture rule forbids domain-specific nouns and layouts inside `Werkbank`, `BFF`, `MCP`, and `CLI` source code. |
 | `Schicht` | `nexus_v2`, `nexus-normen` | normative layer | This normative precedence layer orders rule sets strictly from `gesetz` down through `tarif`, `betrieb`, and `vertrag`. |

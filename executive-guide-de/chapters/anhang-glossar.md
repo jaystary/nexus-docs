@@ -29,9 +29,11 @@ Befolgen Sie diese fünf Regeln in jedem Kapitel und in Fachgesprächen:
 | **Datenschutzklasse** | Diese fünfstufige Skala stuft Daten ein: öffentlich, normal, vertraulich, streng-vertraulich und besonders nach Artikel 9 DSGVO. |
 | **Dauerrollen-Grenze** | Diese Schutzgrenze beschränkt KI-Assistenten streng auf dauerhafte Fachrollen und schließt befristete Vertretungen sowie Schutzrollen aus. |
 | **Determinismus** | Gleiche Eingaben, gleiche Regelversion und gleiches Datum erzeugen bei jeder Ausführung exakt dasselbe Ergebnis ohne Zufall. |
+| **Dokumentvorlage (versioniert)** | Eine unveränderliche, rechtlich freigegebene Vorlage erzeugt prüffeste Rechtsdokumente aus Fachdaten und versiegelt Daten, Vorlage und PDF dreifach. |
 | **Fachmodell** | Das strukturierte Geschäftsmodell beschreibt verbindlich alle Datenobjekte, 54 fachlichen Aktionen, Datenschutzklassen und Wertelisten einer Organisation. |
 | **Fähigkeit (Capability)** | Ein abgegrenzter Geschäftsbaustein steuert einen Fachablauf. Nexus bindet heute alle 22 Fähigkeiten fest ein. |
 | **Fail-Closed (Sicherer Stopp)** | Bei fehlenden Rechten, Regelkonflikten oder Fehlern stoppt Nexus den Vorgang sofort und verhindert jede ungeprüfte Änderung. |
+| **Föderationsprotokoll** | Vier offene Verträge verbinden Fremdsysteme direkt mit Kern, Prüftor, Werkbank und Nachweisprotokoll ohne zentrale Passwort-Zwischenschicht. |
 | **Freigabe-Kennung** | Eine einmalige Bestätigungs-Kennung verbindet einen kritischen Haltepunkt eindeutig mit der geschützten Werkbank und verhindert fremde Freigaben. |
 | **Fristen-Horizont** | Ein täglicher Frühwarndienst meldet kommende Gesetzes-, Vertrags- und Schlüsselfristen in drei Stufen: T-30, T-7 und T-0. |
 | **Haltepunkt (Hold)** | Eine verbindliche Pause stoppt einen laufenden Vorgang, bis eine berechtigte Person eine eindeutige Entscheidung in der Werkbank bestätigt. |
@@ -62,6 +64,7 @@ Befolgen Sie diese fünf Regeln in jedem Kapitel und in Fachgesprächen:
 | **Stichprobe (Blinde Prüfung)** | Eine verdeckte Testmenge prüft Regelentwürfe und Massenfreigaben gegen unerwartete Fälle. Bei einem Fehltreffer stoppt das System automatische Entwürfe dauerhaft. |
 | **Stichtag** | Das fachliche Kalenderdatum legt genau fest, welche Regelversion, Frist und Teamzuordnung für einen Geschäftsfall verbindlich gilt. |
 | **Strukturkarte** | Diese schreibgeschützte Übersicht der Werkbank zeigt Fähigkeiten von Regeln bis Datenobjekten nach persönlicher Befugnis ohne Personendaten. |
+| **Systemgeführte Ablage** | Fähigkeit und Fachmodell bestimmen jeden Dokumentpfad ohne Personendaten automatisch und sichern direkten Zugriff ohne fehleranfällige Suche. |
 | **Vier-Augen-Prinzip** | Diese Kontrollregel schließt den Auslöser eines Vorgangs aus, damit stets eine zweite, unabhängige Person kritische Haltepunkte bestätigt. |
 | **Vorgang (Lauf)** | Ein Vorgang führt genau eine fest benannte Fähigkeitsversion aus. Der Kern berechnet den Zustand allein aus dem Nachweisprotokoll. |
 | **Werkbank** | Die geschützte Web-Oberfläche für Mitarbeitende zeigt Vorgänge, Bestände, Kosten und Normen. Nur dort bestätigen Berechtigte kritische Haltepunkte. |
@@ -86,9 +89,11 @@ Diese Tabelle verbindet jeden deutschen Geschäftsbegriff mit seinem Gegenstück
 | Datenschutzklasse | `DataClass` (`Dateneinstufung`) | [Anhang A](../../architecture-book/chapters/appendix-a-glossary.md), [Kapitel 05](../../architecture-book/chapters/05-enterprise-ontology-and-capabilities.md) |
 | Dauerrollen-Grenze | Standing-Only AI OBO (`StandingOperational ∩ JWT`) & `DPoP` | [Kapitel 06](../../architecture-book/chapters/06-human-and-agent-surfaces.md) |
 | Determinismus | `Pure core` (`R1`, `X1`) | [Kapitel 02](../../architecture-book/chapters/02-methods-techniques-and-why.md), [Anhang B](../../architecture-book/chapters/appendix-b-reference-matrix.md) |
+| Dokumentvorlage (versioniert) | `Ricardian Template` (`(canonical_data_digest, template_digest, rendered_pdf_digest)`) | [Kapitel 06.8](../../architecture-book/chapters/06-human-and-agent-surfaces.md#068-nexus-federation-protocol-for-external-systems) |
 | Fachmodell | Tier-3 Enterprise Ontology (`ex:`) | [Kapitel 01](../../architecture-book/chapters/01-what-nexus-is-and-does.md), [Kapitel 05](../../architecture-book/chapters/05-enterprise-ontology-and-capabilities.md) |
 | Fähigkeit (Capability) | Capability (`nexus-enterprise`) | [Kapitel 05](../../architecture-book/chapters/05-enterprise-ontology-and-capabilities.md), [Anhang B](../../architecture-book/chapters/appendix-b-reference-matrix.md) |
 | Fail-Closed (Sicherer Stopp) | Fail-Closed / Default Deny (`Auth-A7`, `F1`–`F4`) | [Kapitel 01](../../architecture-book/chapters/01-what-nexus-is-and-does.md), [Anhang B](../../architecture-book/chapters/appendix-b-reference-matrix.md) |
+| Föderationsprotokoll | Nexus Federation Protocol (4 Open Contracts + M365 WIF Edge-Shim) | [Kapitel 06.8](../../architecture-book/chapters/06-human-and-agent-surfaces.md#068-nexus-federation-protocol-for-external-systems), [Anhang B](../../architecture-book/chapters/appendix-b-reference-matrix.md) |
 | Freigabe-Kennung | `reviewId` (`OD-UX-5`) | [Kapitel 03](../../architecture-book/chapters/03-kernel-state-machine-and-authority.md), [Kapitel 06](../../architecture-book/chapters/06-human-and-agent-surfaces.md) |
 | Fristen-Horizont | `horizon_scan` (`T-30`, `T-7`, `T-0`) | [Anhang A](../../architecture-book/chapters/appendix-a-glossary.md), [Kapitel 08](../../architecture-book/chapters/08-rule-store-effective-lens-and-governance.md) |
 | Haltepunkt (Hold) | `Hold` | [Anhang A](../../architecture-book/chapters/appendix-a-glossary.md), [Kapitel 03](../../architecture-book/chapters/03-kernel-state-machine-and-authority.md) |
@@ -119,6 +124,7 @@ Diese Tabelle verbindet jeden deutschen Geschäftsbegriff mit seinem Gegenstück
 | Stichprobe (Blinde Prüfung) | Holdout Verification (`H-7`) & Batch Sampling | [Anhang A](../../architecture-book/chapters/appendix-a-glossary.md), [Kapitel 08](../../architecture-book/chapters/08-rule-store-effective-lens-and-governance.md) |
 | Stichtag | `BusinessClock` Effective Date (`gueltigAb`) | [Kapitel 03](../../architecture-book/chapters/03-kernel-state-machine-and-authority.md), [Kapitel 08](../../architecture-book/chapters/08-rule-store-effective-lens-and-governance.md) |
 | Strukturkarte | `Lattice` (`L4`–`L0` Topology View) | [Anhang A](../../architecture-book/chapters/appendix-a-glossary.md), [Kapitel 06](../../architecture-book/chapters/06-human-and-agent-surfaces.md) |
+| Systemgeführte Ablage | `Canonical Filing` (`canonical_storage_path`, zero-PII path grammar) | [Kapitel 06.8](../../architecture-book/chapters/06-human-and-agent-surfaces.md#068-nexus-federation-protocol-for-external-systems) |
 | Vier-Augen-Prinzip | `Vier-Augen` (`SoD`) | [Anhang A](../../architecture-book/chapters/appendix-a-glossary.md), [Kapitel 03](../../architecture-book/chapters/03-kernel-state-machine-and-authority.md) |
 | Vorgang (Lauf) | `Lauf` | [Anhang A](../../architecture-book/chapters/appendix-a-glossary.md), [Kapitel 01](../../architecture-book/chapters/01-what-nexus-is-and-does.md) |
 | Werkbank | `Werkbank` | [Anhang A](../../architecture-book/chapters/appendix-a-glossary.md), [Kapitel 06](../../architecture-book/chapters/06-human-and-agent-surfaces.md) |

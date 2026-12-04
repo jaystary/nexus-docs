@@ -630,7 +630,7 @@ def build_cover_html(total_words: int, figure_count: int) -> str:
     <div class="pillar-card">
       <div class="pillar-num">Teil III · Kapitel 07–08 &amp; Anhang</div>
       <div class="pillar-name">Datenschutz, Berechtigungskonzept &amp; Praxis</div>
-      <div class="pillar-desc">Abgeschottete Arbeitsbereiche (Streams), 4-Klassen-Berechtigungskonzept mit Krypto-Löschung, unveränderliches Nachweisprotokoll, Führungs-Checklisten und 52 verbindliche Glossar-Definitionen.</div>
+      <div class="pillar-desc">Abgeschottete Arbeitsbereiche (Streams), 4-Klassen-Berechtigungskonzept mit Krypto-Löschung, unveränderliches Nachweisprotokoll, Führungs-Checklisten und 55 verbindliche Glossar-Definitionen.</div>
     </div>
   </div>
 

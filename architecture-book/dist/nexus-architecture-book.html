@@ -2091,6 +2091,7 @@ h4:hover .heading-anchor {
       <li><a class="toc-sec-link" href="#065-streamable-http-appsmcp-10-meta-tools-and-embedded-shell">06.5 Streamable HTTP apps/mcp: 10 Meta-Tools and Embedded Shell</a></li>
       <li><a class="toc-sec-link" href="#066-zero-egress-intake-ux-2b-and-the-nexus-cli-ux-5">06.6 Zero-Egress Intake (UX-2b) and the nexus CLI (UX-5)</a></li>
       <li><a class="toc-sec-link" href="#067-invariants-failure-boundaries-and-cross-tier-connections">06.7 Invariants, Failure Boundaries, and Cross-Tier Connections</a></li>
+      <li><a class="toc-sec-link" href="#068-nexus-federation-protocol-for-external-systems">06.8 Nexus Federation Protocol for External Systems</a></li>
       <li><a class="toc-sec-link" href="#key-takeaways-6">Key Takeaways</a></li>
     </ul>
   </details>
@@ -2240,7 +2241,7 @@ h4:hover .heading-anchor {
     </div>
     <div class="meta-item">
       <span class="meta-label">Length</span>
-      <span class="meta-value">44,841 Words</span>
+      <span class="meta-value">46,068 Words</span>
     </div>
     <div class="meta-item">
       <span class="meta-label">Prose Standard</span>
@@ -2309,7 +2310,7 @@ Pure core <code>no_std</code> crates, journal-folded <code>Lauf</code> transitio
 <li><strong>Chapter 05:</strong> <a href="#ch-05">Enterprise Domain Model, Ontology, and Capabilities</a>.<br />
 Tier-3 <code>RDF</code>/<code>SHACL</code> ontology, deterministic compilation, 22 bound capabilities (<code>4</code> <code>dispatch/1</code>, <code>18</code> <code>wasm-core/1</code>), 48 rule sets, <code>org/s2-authority-policy.json</code>, hardened <code>zugang-keycloak</code>, and <code>SimCity</code>.</li>
 <li><strong>Chapter 06:</strong> <a href="#ch-06">Human and Agent Surfaces: Werkbank, BFF, MCP, Intake, and CLI</a>.<br />
-<code>Rule-1</code> neutrality, six archetypes, Hold v3 <code>WYSIWYS</code>, 5-tab <code>/mitglieder</code> live N21 UX, 45-route <code>BFF</code>, <code>MCP</code> (<code>DPoP</code>, <code>LOGGED</code> nonces, standing-only OBO), <code>intake-broker</code>, and <code>PKCE</code> CLI.</li>
+<code>Rule-1</code> neutrality, six archetypes, Hold v3 <code>WYSIWYS</code>, 5-tab <code>/mitglieder</code>, 45-route <code>BFF</code>, <code>MCP</code> (<code>DPoP</code>, <code>LOGGED</code> nonces, standing OBO), <code>intake-broker</code>, <code>PKCE</code> CLI, and Nexus Federation Protocol.</li>
 </ul>
 <h3 id="part-iv-normative-compiler-and-rule-governance-nexus-normen">Part IV: Normative Compiler and Rule Governance (<code>nexus-normen</code>)<a class="heading-anchor" href="#part-iv-normative-compiler-and-rule-governance-nexus-normen" aria-label="Link to section">#</a></h3>
 <ul>
@@ -6284,6 +6285,7 @@ Subsystem-to-repository map, <code>A1</code>–<code>P1</code> proof matrix, lin
 <li><strong>Neutrality and closed UI:</strong> Section 06.2 details <code>Rule-1</code>, six closed UI archetypes (<code>OD-UX-6</code>), and human-unit rules (<code>OD-UX-1..6</code>).</li>
 <li><strong>EN5 pages and <code>BFF</code>:</strong> Sections 06.3 and 06.4 cover all 13 EN5 pages, unified <code>Meine Zeit</code> (<code>UX-6</code>), and stdlib-only Go <code>apps/bff</code>.</li>
 <li><strong>Agent and CLI boundaries:</strong> Sections 06.5 through 06.7 trace <code>apps/mcp</code>, zero-egress <code>dokument-leser</code>, non-Stream <code>intake-broker</code> (<code>UX-2b</code>), and the <code>PKCE</code> CLI (<code>UX-5</code>).</li>
+<li><strong>Nexus Federation Protocol:</strong> Section 06.8 defines four open contracts, <code>Ricardian Template</code>s, <code>Canonical Filing</code>, and the narrow M365 WIF edge-shim exception.</li>
 </ul>
 </aside>
   <div class="chapter-body">
@@ -7039,6 +7041,69 @@ Subsystem-to-repository map, <code>A1</code>–<code>P1</code> proof matrix, lin
 <li><strong>To <code>nexus_iac</code>:</strong> Host charts (<code>0.1.57</code>) deploy <code>agentgateway</code> <code>v1.7.0</code>, <code>Cilium</code> (eBPF network plugin), <code>SPIRE</code> (workload identity server), and <code>Keycloak</code> <code>26.8.2</code> (with Back-Channel Logout). <code>Argo CD</code> (GitOps controller) deploys <code>charts/werkbank</code> and <code>charts/intake-broker</code> with <code>Helm</code> (Kubernetes chart engine).</li>
 </ul>
 <hr />
+<h2 id="068-nexus-federation-protocol-for-external-systems">06.8 Nexus Federation Protocol for External Systems<a class="heading-anchor" href="#068-nexus-federation-protocol-for-external-systems" aria-label="Link to section">#</a></h2>
+<p>Owned services, companion platforms, custom ERP extensions, and partner systems connect directly into Nexus instead of routing through central credential proxies. The standalone developer specification <code>docs/nexus-federation-protocol.md</code> details the full wire contracts and status matrix. This section summarizes all four open contracts, separates existing kernel endpoints (<code>[EXISTS TODAY]</code>) from target extensions (<code>[TARGET PATTERN / EXTENSION]</code>), and bounds the narrow M365 exception.</p>
+<h3 id="contract-1-identity-and-authepoch-federation">Contract 1: Identity and <code>AuthEpoch</code> Federation<a class="heading-anchor" href="#contract-1-identity-and-authepoch-federation" aria-label="Link to section">#</a></h3>
+<p>Federated systems trust Nexus <code>Keycloak</code> <code>OIDC</code> JWKS and the <code>SPIRE</code> trust bundle (<code>nexus.internal</code>). Live consumers query <code>POST /v1/authority/directory</code> (<code>kernel-authority-directory/v1</code>, <code>authority_api.rs:4, 768</code>, <code>lib.rs:179, 2670</code>) rather than holding stale local role tables (<code>[EXISTS TODAY]</code>).</p>
+<ul>
+<li><strong>Monotonic epoch barrier (<code>[EXISTS TODAY]</code>):</strong> Clients send <code>X-Nexus-Min-Epoch</code> (<code>lib.rs:4473</code>) and compare the JSON <code>auth_epoch</code> against the <code>X-Nexus-Auth-Epoch</code> header (<code>lib.rs:4601</code>). Stale kernel replicas fail closed with <code>409 epoch-stale</code> (<code>authority_api.rs:346–364</code>), matching the live consumer pattern in <code>nexus-normen/normen_api/unit_bindings.py:50–52, 1509–1547, 2350</code>.</li>
+<li><strong>Dual-ALPN <code>[&quot;h2&quot;, &quot;http/1.1&quot;]</code> transport:</strong> <code>kernel-node</code> listens on HTTP/1.1 (<code>lib.rs:4438–4442</code>), whereas outbound kernel <code>Effects</code> calls pin HTTP/2 <code>h2</code> (<code>adapter.rs:151</code>). Federated clients calling <code>kernel-node</code> advertise <code>[&quot;h2&quot;, &quot;http/1.1&quot;]</code> so one TLS 1.3 client reaches both <code>kernel-node</code> directly and HTTP/2 ingress proxies.</li>
+<li><strong>Epoch push and assertions:</strong> <code>kernel-node</code> pushes Store-2 updates to <code>POST /auth-epoch</code> (<code>adapter.rs:1050</code>) and attaches 30-second HMAC <code>RequestAssertion</code> headers (<code>kernel-keys/src/assertion.rs:20–74</code>). Go <code>apps/adapters/internal/protocol/server.go:161–198</code> marks both checks as a <code>[TARGET PATTERN / EXTENSION]</code> gap.</li>
+</ul>
+<h3 id="contract-2-signed-single-use-gatereceipt-on-mutations-r1r3">Contract 2: Signed Single-Use <code>GateReceipt</code> on Mutations (<code>R1</code>–<code>R3</code>)<a class="heading-anchor" href="#contract-2-signed-single-use-gatereceipt-on-mutations-r1r3" aria-label="Link to section">#</a></h3>
+<p>Target systems refuse <code>RiskClass 1</code> through <code>RiskClass 3</code> mutations unless a valid <code>GateReceipt</code> (signed gate receipt) accompanies the canonical payload. Offline Ed25519 verification finishes in under <code>1 ms</code> locally and removes central credential-holding proxies:</p>
+<ul>
+<li><strong>Existing <code>/act</code> wire (<code>[EXISTS TODAY]</code>):</strong> <code>kernel-node</code> sends <code>idempotency-key</code>, <code>nexus-action</code>, <code>nexus-receipt</code>, <code>nexus-receipt-key</code>, and <code>nexus-receipt-signature</code> headers (<code>adapter.rs:782–805</code>, <code>ports.rs:150–158</code>). The Go verifier (<code>protocol/server.go:206–294</code>, <code>ed25519_strict.go:171</code>) verifies strict RFC 8032 Ed25519 signatures, checks <code>outcome == &quot;offen&quot;</code>, matches <code>data.input == sha256(canonical_input)</code>, and locks <code>idempotency-key</code> single-use. Unkeyed writes without <code>reconcile: true</code> escalate to <code>RiskClass 3</code> (<code>kernel-core/src/binding.rs:178–184</code>).</li>
+<li><strong>Reusable <code>Nexus Gate Verifier</code> (<code>[TARGET PATTERN / EXTENSION]</code>):</strong> A lightweight SDK and sidecar accepts either raw <code>/act</code> headers or portable Ed25519 <code>DSSE</code> v1 envelopes (<code>kernel-core/src/dsse.rs:16–74</code>). It tracks live Gate keys, <code>KRL</code> cutoffs, <code>AuthEpoch</code> watermarks, and transactional single-use consumption inside the target system.</li>
+</ul>
+<h3 id="contract-3-action-contracts-signed-receipts-ricardian-templates-and-canonical-filing">Contract 3: Action Contracts, Signed Receipts, <code>Ricardian Template</code>s, and <code>Canonical Filing</code><a class="heading-anchor" href="#contract-3-action-contracts-signed-receipts-ricardian-templates-and-canonical-filing" aria-label="Link to section">#</a></h3>
+<p>Federated systems declare machine-readable boundaries and return signed proofs for independent replay:</p>
+<ul>
+<li><strong>OpenAPI, <code>SHACL</code>, and <code>SystemBinding</code> (<code>[EXISTS TODAY]</code>):</strong> Systems pin frozen OpenAPI 3.1 SHA-256 digests (<code>bindungen/zugang-keycloak.yaml</code>) and closed <code>SHACL</code> shapes declaring <code>riskClass</code>, <code>reversibel</code>, and <code>fleet:personenbezogen</code> (<code>ontologie/aktionen/*.yaml</code>, <code>referenz.ttl:49–94</code>). <code>kernel-load/src/binding.rs:197–260</code> rejects unknown keys and bounds <code>batchMax</code> to <code>1..=200</code>.</li>
+<li><strong>Signed execution receipts (<code>[EXISTS TODAY]</code> core / <code>[TARGET PATTERN / EXTENSION]</code> federation):</strong> External systems return Ed25519 <code>DSSE</code> receipts (<code>dsse.rs:16–74</code>, <code>_jcs_dsse.py:461, 501</code>). Those receipts feed <code>D17</code> off-host replay (<code>replay-verifier/src/lib.rs:487</code>, <code>auth_epoch.rs:591</code>) and <code>OSCAL</code> 1.2.3 Assessment Results (<code>provenance/oscal.py:30</code>, <code>template_provenance.py:1345</code>). Ed25519 runs today, whereas ML-DSA-44 remains fail-closed framing only.</li>
+<li><strong><code>Ricardian Template</code> (versioned legal template, <code>[TARGET PATTERN / EXTENSION]</code>):</strong> Capabilities own immutable SemVer templates such as <code>werkvertrag-de-standard@1.0.0</code>, <code>werkvertrag-de-dora@1.0.0</code>, and <code>werkvertrag-nachtrag@1.0.0</code>. Build checks type every placeholder against closed <code>SHACL</code> shapes, and Legal ratifies versions through Hold v3 like rule sets. Each signed receipt pins <code>(canonical_data_digest, template_digest, rendered_pdf_digest)</code> plus optional <code>countersigned_pdf_digest</code> (or <code>external_pdf_sha256</code> with attested spans for customer paper). Structured database state stays the single operational truth while legal PDFs reconstruct bit-exactly across 6-to-10-year HGB and GoBD retention.</li>
+<li><strong><code>Canonical Filing</code> (deterministic path filing, <code>[TARGET PATTERN / EXTENSION]</code>):</strong> Capabilities and ontologies compute every storage path deterministically without human folder naming or PII, such as <code>/{factory}/{stream}/vertraege/{kunde_id}/{vertrag_id}/rev-{nnnn}/{artifact_kind}_{template_id}_{short_digest}.pdf</code>. Paired metadata (<code>entity_iri</code>, <code>revision</code>, <code>canonical_data_digest</code>, <code>template_digest</code>, <code>sha256</code>, <code>retention_until</code>) and one typed <code>/_eingang/</code> dropzone give <code>O(1)</code> structural lookup without fuzzy search or RAG. That layout detects manual moves immediately and grows cleanly as teams add capabilities.</li>
+</ul>
+<h3 id="contract-4-delegated-approvals-nexus-modulesv1-and-decision-intelligence">Contract 4: Delegated Approvals, <code>nexus-modules/v1</code>, and Decision Intelligence<a class="heading-anchor" href="#contract-4-delegated-approvals-nexus-modulesv1-and-decision-intelligence" aria-label="Link to section">#</a></h3>
+<p>External systems never duplicate approval walls or run unconstrained models on high-risk writes:</p>
+<ul>
+<li><strong>Werkbank Hold v3 delegation (<code>[EXISTS TODAY]</code>):</strong> Four-eyes approvals route to <code>POST /v1/hold-v3-{open,inspect,challenge,answer}</code> (<code>hold.rs:277–556</code>, <code>apps/bff/hold_v3.go:43–58, 387–595</code>). The kernel enforces <code>nexus_channel == &quot;first-party&quot;</code>, <code>WYSIWYS</code> <code>delta_digest</code>, <code>UV=true</code>, mandatory rejection reasons, and <code>crossOrigin != true</code> (<code>kernel-core/src/hold.rs:786, 854</code>, <code>webauthn.rs:107–118, 296</code>).</li>
+<li><strong>Optional views (<code>nexus-modules/v1</code>, <code>[EXISTS TODAY]</code>):</strong> <code>apps/bff/modules.go:27, 619–688</code> mounts external apps in two disjoint modes. Mode <code>kind: &quot;external&quot;</code> forbids an <code>upstream</code> proxy (<code>apps/bff/modules.go:628–630</code>) and suits read-only inspection plus deep-links into <code>Werkbank</code> without cross-origin <code>WebAuthn</code>. Mode <code>kind: &quot;route&quot;</code> proxies <code>/v1/werkbank/modules/&lt;id&gt;</code> over <code>SPIFFE</code> <code>mTLS</code> on the first-party origin for native Hold v3 signing.</li>
+<li><strong>Decision Intelligence (<code>typesafe/v1</code>, <code>[EXISTS TODAY]</code> port / <code>[TARGET PATTERN / EXTENSION]</code> companion):</strong> Recurring decisions connect to standalone <code>nexus-decision-intelligence</code> over <code>Estimate</code> (<code>case.rs:27–55</code>, <code>ports.rs:466–499</code>) in integer basis points (<code>0..=10_000</code>). <code>kernel-load/src/decision.rs:319–321, 342</code> rejects <code>person == true</code> and caps model outcomes strictly at <code>max_risk_class &lt;= 1</code>.</li>
+</ul>
+<h3 id="narrow-m365-graph-wif-edge-shim-exception-target-pattern--extension">Narrow M365 Graph WIF Edge-Shim Exception (<code>[TARGET PATTERN / EXTENSION]</code>)<a class="heading-anchor" href="#narrow-m365-graph-wif-edge-shim-exception-target-pattern--extension" aria-label="Link to section">#</a></h3>
+<p>Owned, co-designed, and partner systems federate directly through Contracts 1–4. Only immovable hyperscaler SaaS such as Microsoft 365 uses one thin RFC 7523 <code>RS256</code> <code>OIDC</code> WIF edge-shim translating Nexus Protocol to Microsoft Graph:</p>
+<div class="table-wrap table-compact"><table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Enforced Control in the M365 Edge-Shim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zero Azure cloud infra</strong></td>
+<td>Uses base M365 Entra ID App Registrations + RFC 7523 <code>jwt-bearer</code> FICs (<code>aud: api:/<wbr>/<wbr>AzureADTokenExchange</code>, proven in <code>keycloak/<wbr>client.go:32, 189–249</code>) with zero Azure VMs, subscriptions, or stored secrets.</td>
+</tr>
+<tr>
+<td><strong>Split Reader / Writer zones</strong></td>
+<td>Separates <code>cgw-m365-reader</code> and <code>cgw-m365-writer</code> <code>SPIFFE</code> subjects; <code>cgw-m365-writer</code> checks live Gate keys, <code>AuthEpoch</code>, payload SHA-256, and single-use WAL before every Graph write.</td>
+</tr>
+<tr>
+<td><strong>SharePoint (<code>Sites.Selected</code>)</strong></td>
+<td>Bans <code>Sites.*.All</code> and <code>Files.*.All</code>; reconciles <code>quickXorHash</code> + <code>size</code> + <code>itemId</code> and writes Ricardian PDFs to <code>Canonical Filing</code> paths while humans drop external drafts into <code>/<wbr>_eingang/<wbr></code>.</td>
+</tr>
+<tr>
+<td><strong>Exchange (RBAC ONLY)</strong></td>
+<td>Bans all Entra <code>Mail.*</code> grants; scopes dedicated shared mailboxes with Exchange RBAC, <code>Prefer: IdType=&quot;ImmutableId&quot;</code>, and WAL-backed send reconciliation.</td>
+</tr>
+<tr>
+<td><strong><code>B3A</code> statutory exclusion</strong></td>
+<td>Drops <code>betriebsrat</code>, <code>sbv</code>, and <code>jav</code> content before <code>POST /<wbr>v1/<wbr>inbound</code> (<code>keycloak/<wbr>authority.go:23–63</code>) so zero <code>B3A</code> content enters <code>kern.journal</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
 <h2 id="key-takeaways-6">Key Takeaways<a class="heading-anchor" href="#key-takeaways-6" aria-label="Link to section">#</a></h2>
 <ul>
 <li><strong>Isolated confirmation origins and Hold v3 <code>WebAuthn</code>:</strong> <code>isolatedConfirmationOrigin: true</code>, <code>nexus_channel == &quot;first-party&quot;</code>, direct-from-kernel <code>WYSIWYS</code>, <code>UV=true</code>, neutral defaults, and mandatory reject reasons seal approvals.</li>
@@ -7046,6 +7111,7 @@ Subsystem-to-repository map, <code>A1</code>–<code>P1</code> proof matrix, lin
 <li><strong>Live 5-tab <code>/mitglieder</code> and 13 EN5 pages:</strong> Loopback <code>Werkbank</code> (<code>127.0.0.1:8082</code>) and 45-route <code>apps/bff</code> (<code>16 MiB</code> proxy) drive Prove &amp; Compare, grants, <code>Vertretung</code>, and project units. They also project <code>Normen-Linse</code>, <code>Lattice</code>, and <code>Meine Zeit</code>.</li>
 <li><strong>Constrained agents and CLIs:</strong> <code>apps/mcp</code> (<code>2025-11-25</code>/<code>2026-07-28</code>) and <code>apps/cli</code> enforce 10 meta-tools, RFC 8705/<code>DPoP</code> binding, PG18 <code>LOGGED</code> nonces, <code>StandingOperational ∩ JWT</code> OBO ceilings, and <code>RiskClass 1</code> commits.</li>
 <li><strong>Off-Stream upload isolation:</strong> <code>intake-broker</code> and zero-egress <code>dokument-leser</code> (<code>C9</code>, <code>UX-2b</code>) enforce <code>&lt;= 10 MiB</code> tickets, refuse <code>/stream/*</code>, and persist files before <code>POST /v1/begin</code>. See <a href="#b7-auditor-ready-berechtigungskonzept-and-verfahrensdokumentation-summary">Appendix B.7</a> for the auditor-ready <code>Berechtigungskonzept</code>.</li>
+<li><strong>Protocol-first external federation:</strong> External systems connect through four open contracts: <code>AuthEpoch</code>, offline <code>&lt; 1 ms</code> <code>GateReceipt</code>, OpenAPI/<code>SHACL</code>/<code>Ricardian Template</code>s/<code>Canonical Filing</code>, and Hold v3/<code>nexus-modules/v1</code>/<code>typesafe/v1</code>. Only immovable SaaS uses the zero-Azure M365 WIF edge-shim.</li>
 </ul>
 
   </div>
@@ -9955,7 +10021,7 @@ Subsystem-to-repository map, <code>A1</code>–<code>P1</code> proof matrix, lin
 </ul>
 <hr />
 <h2 id="106-cross-repository-connections">10.6 Cross-Repository Connections<a class="heading-anchor" href="#106-cross-repository-connections" aria-label="Link to section">#</a></h2>
-<p><code>nexus_iac</code> anchors the five-repo DAG. It pulls digest pins from <code>nexus_v2</code> and <code>nexus-workspaces</code> and sends <code>installation.yaml</code> to <code>Forgejo</code> through PRs. <code>OpenTofu</code> never writes to Git.</p>
+<p><code>nexus_iac</code> anchors the five-repo DAG. It pulls digest pins from <code>nexus_v2</code> and <code>nexus-workspaces</code> and sends <code>installation.yaml</code> to <code>Forgejo</code> through PRs. <code>OpenTofu</code> never writes to Git. External services and companion platforms federate directly through the four open contracts in <a href="#068-nexus-federation-protocol-for-external-systems">Chapter 06.8</a> rather than adding central credential proxies. Only immovable SaaS such as Microsoft 365 uses the target RFC 7523 OIDC WIF edge-shim, which needs zero Azure cloud infrastructure (<code>docs/nexus-federation-protocol.md</code>).</p>
 <div class="table-wrap table-compact"><table>
 <thead>
 <tr>
@@ -10132,6 +10198,12 @@ Subsystem-to-repository map, <code>A1</code>–<code>P1</code> proof matrix, lin
 <td>This declaration maps capability actions and object types to an external system adapter, retry policy, and idempotency rule.</td>
 </tr>
 <tr>
+<td><code>Canonical Filing</code></td>
+<td><code>nexus-docs</code>, <code>nexus-enterprise</code></td>
+<td>deterministic path filing</td>
+<td>This capability-driven filing rule computes zero-PII storage paths from ontology keys, revisions, template IDs, and content hashes.</td>
+</tr>
+<tr>
 <td><code>Cell</code></td>
 <td><code>nexus_v2</code></td>
 <td>kernel cell</td>
@@ -10148,6 +10220,12 @@ Subsystem-to-repository map, <code>A1</code>–<code>P1</code> proof matrix, lin
 <td><code>nexus_v2</code></td>
 <td>change gate</td>
 <td>This deterministic kernel evaluator grades each effect or change by <code>RiskClass</code> and writes a signed decision record.</td>
+</tr>
+<tr>
+<td><code>GateReceipt</code></td>
+<td><code>nexus_v2</code>, <code>nexus-enterprise</code></td>
+<td>signed gate receipt</td>
+<td>This Ed25519-signed kernel record binds one mutation to its idempotency key, action name, binding target, and canonical payload hash.</td>
 </tr>
 <tr>
 <td><code>Hold</code></td>
@@ -10286,6 +10364,12 @@ Subsystem-to-repository map, <code>A1</code>–<code>P1</code> proof matrix, lin
 <td><code>nexus_v2</code>, <code>nexus-normen</code></td>
 <td>relaxed envelope</td>
 <td>This mathematical relaxation lifts a higher-layer envelope under signed <code>OpeningFrame</code> corridors for <code>ProfileMonotonicity</code> checks.</td>
+</tr>
+<tr>
+<td><code>Ricardian Template</code></td>
+<td><code>nexus-docs</code>, <code>nexus-enterprise</code></td>
+<td>versioned legal template</td>
+<td>This immutable, SHACL-typed template renders bit-exact legal documents from structured state and pins data, template, and PDF digests.</td>
 </tr>
 <tr>
 <td><code>Ring</code></td>
@@ -11522,6 +11606,13 @@ Subsystem-to-repository map, <code>A1</code>–<code>P1</code> proof matrix, lin
 <td><code>nexus_iac/<wbr>ledger/<wbr></code>, <code>nexus-workspaces/<wbr>harness/<wbr>budget_differential.py</code></td>
 <td>dbt DuckDB fixture tests (<code>sql_test.py</code>, <code>publish_test.py</code>); exact rational <code>budget_differential.py</code> cross-repo verification</td>
 </tr>
+<tr>
+<td>Nexus Federation Protocol wire anchors</td>
+<td><code>nexus_v2</code>, <code>nexus-enterprise</code>, <code>nexus-normen</code>, <code>nexus-docs</code></td>
+<td><code>docs/<wbr>nexus-federation-protocol.md</code>, <a href="#068-nexus-federation-protocol-for-external-systems">Chapter 06.8</a></td>
+<td><code>kernel-node/<wbr>src/<wbr>{authority_api,adapter,hold,lib}.rs</code>, <code>kernel-core/<wbr>src/<wbr>{dsse,case,binding}.rs</code>, <code>apps/<wbr>bff/<wbr>{modules,hold_v3}.go</code>, <code>apps/<wbr>adapters/<wbr>internal/<wbr>protocol/<wbr>server.go</code>, <code>normen_api/<wbr>unit_bindings.py</code></td>
+<td>Live <code>POST /<wbr>v1/<wbr>authority/<wbr>directory</code>, offline Ed25519 <code>GateReceipt</code>, Hold v3 <code>UV=true</code>, <code>nexus-modules/<wbr>v1</code>, <code>typesafe/<wbr>v1</code> <code>Estimate</code>; external verifier SDK, <code>Ricardian Template</code>s, <code>Canonical Filing</code>, and M365 WIF edge-shim stay target extensions</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="b3-verification-claim-taxonomy-and-kernel-property-matrix">B.3 Verification Claim Taxonomy and Kernel Property Matrix<a class="heading-anchor" href="#b3-verification-claim-taxonomy-and-kernel-property-matrix" aria-label="Link to section">#</a></h2>
@@ -12100,6 +12191,7 @@ Subsystem-to-repository map, <code>A1</code>–<code>P1</code> proof matrix, lin
 <li><strong>Parked and spec-only items (<code>nexus_v2</code>, <code>nexus-normen</code>):</strong> The zkVM half of <code>OD-NG-07</code>, <code>zkSoDProof</code>, BBS+, <code>SMT-256</code> (<code>OD-NS-05</code>), and Store-1 DBSP (<code>OD-NS-06</code>) stay parked. <code>HitPolicy::DefaultDag</code> (<code>OD-NS-02</code>) and offline attenuated tokens (<code>OD-NS-11</code>) also stay parked. Archived specs <code>nexus_v2/research/{16,17,18}-*.md</code> stay specification-only beyond the <code>#373</code> baseline and its three dormant Spec-17 form hooks (<code>PrincipalKind::Agent</code>, <code>AgentLedger</code>, <code>agent_mediated</code>).</li>
 <li><strong>Unverified live AWS components (<code>nexus_iac</code>, <code>nexus-workspaces</code>, <code>nexus-normen</code>):</strong> The <code>2026-11-27</code> probe (<code>471c766</code>) ran <code>nexus_v2@125cc96f</code> and omitted <code>0e625a6</code> (<code>0.2.17</code>) and host chart <code>0.1.57</code>. Live runs omit Store-2 <code>authorityStore</code>, <code>charts/normen</code>, <code>PgBouncer</code> <code>1.26.0</code>, and <code>pgbouncer-enterprise</code>. They also omit the <code>rule_store</code> Sync hooks, <code>infra/witness</code> Wave-4 replay, <code>Cilium</code> L7 chaining, <code>aws_kms</code> <code>SPIRE</code> keys, and live terminal probes.</li>
 <li><strong>Main branch merge gate:</strong> GitHub branch protection does not enforce merge rules automatically across the repositories. Coordinators enforce green CI checks and independent non-author reviews before every merge.</li>
+<li><strong>Target federation extensions (<a href="#068-nexus-federation-protocol-for-external-systems">Chapter 06.8</a>):</strong> Core endpoints (<code>POST /v1/authority/directory</code>, <code>/act</code> <code>GateReceipt</code>, Hold v3, <code>nexus-modules/v1</code>, <code>Estimate</code>) run today. The reusable <code>Nexus Gate Verifier</code> SDK/sidecar, <code>Ricardian Template</code> renderer with <code>Canonical Filing</code>, and standalone <code>nexus-decision-intelligence</code> companion remain target extensions. The zero-Azure M365 Graph WIF edge-shim also stays outside the five-repository <code>2026-12-04</code> baseline.</li>
 </ul>
 <h2 id="b7-auditor-ready-berechtigungskonzept-and-verfahrensdokumentation-summary">B.7 Auditor-Ready <code>Berechtigungskonzept</code> and <code>Verfahrensdokumentation</code> Summary<a class="heading-anchor" href="#b7-auditor-ready-berechtigungskonzept-and-verfahrensdokumentation-summary" aria-label="Link to section">#</a></h2>
 <p>External auditors, works councils (<code>Betriebsrat</code>), and data protection officers (<code>DPO</code>) inspect six mandatory control domains across Nexus. Those controls address <code>GoBD</code>, <code>IDW PS 330</code>, <code>GDPR Art. 17/25/32</code>, and <code>BetrVG §§ 21–25, 87 Abs. 1 Nr. 6</code>. Every claim below maps directly to verified source code and automated checks across the five repositories:</p>
